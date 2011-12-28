@@ -1,0 +1,38 @@
+Umlaut is a ruby gem (re-useable library) that functions as a Rails engine. 
+
+## Umlaut is an engine gem
+
+This means that you will have a local Rails app unique to you, and that app will use the Umlaut gem to provide Umlaut functionality.  In basic cases, there won't be much actually in your local app other than some configuration, and perhaps a few over-rides of Umlaut functionality.  Umlaut is a pretty heavy weight gem, trying to use it in an existing app that does a whole lot of non-Umlaut related stuff may or may not work and is probably for advanced users. It's distributed as a gem mainly to allow you to keep local overrides and customizations seperate from the shared Umlaut distro, and allow you to easily upgrade to future versions of Umlaut within your local app. 
+
+## Pre-requisites (for the ruby neophyte)
+
+Umlaut is developed for unix/linux, it is unlikely to work on a Windows server. 
+
+Your system needs ruby installed -- ruby 1.9.2 or 1.9.3 are recommended, but it works under 1.8.7 too. (rvm)[http://beginrescueend.com/] is one easy way to install ruby. 
+
+You will need 'rubygems' installed; 1.9.x should come with rubygems, for 1.8.7 you may need to install it seperate. After installing (or if it came with your installation), you probably want to ensure you are up to date by running `sudo gem update --system`
+
+Umlaut is developed for mysql. It may work with other databases, but Umlaut's use of threaded concurrency causes problems with some ruby database adapter code not written for concurrency. mysql seems to be working. The 'sqlite3' database probably won't work, _even under development_ -- sqlite3 via ruby does not tolerate threaded concurrency well (or it may depend on how sqlite3 or it's ruby adapter were compiled, but I haven't had much luck with it). 
+
+## Install
+
+Install the rails gem (rails 3.1+ required). Create a new empty rails app.  Name it anything you like, but do _not_ name it `umlaut`, that name will end up conflicting with the umlaut gem. 
+
+    $ sudo gem install rails
+    $ rails new my_app_name
+
+Edit the './Gemfile' in your new app to include Umlaut
+
+    # inside ./Gemfile
+    gem "umlaut"
+
+Now install your app's dependencies (including Umlaut) with bundler:
+
+   $ cd my_app_name
+   $ bundle install
+
+Now run the install 'generator' script built into Umlaut. This script will add a couple files to your app, as well as make some modifications to several files that were already there in your empty rails app. If you want to see exactly what it does, consider adding your blank app to a source control repo before running the install generator, then you can diff!
+       
+    # still with working directory my_app_name
+    rails generate umlaut:install
+
