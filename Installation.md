@@ -21,6 +21,7 @@ This means that you will have a local Rails app unique to you, and that app will
 Install the rails gem (rails 3.1+ required). Create a new empty rails app.  Name it anything you like, but do _not_ name it `umlaut`, that name will end up conflicting with the umlaut gem. 
 
     $ sudo gem install rails
+    # sudo may not be needed in an rvm install of ruby
     $ rails new my_app_name
 
 Edit the './Gemfile' in your new app to include Umlaut
