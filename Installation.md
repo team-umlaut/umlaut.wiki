@@ -1,3 +1,5 @@
+(This page for Umlaut 3.0, still in alpha.) 
+
 Umlaut is a ruby gem (re-useable library) that functions as a Rails engine. 
 
 ## Umlaut is an engine gem
