@@ -28,8 +28,8 @@ Edit the './Gemfile' in your new app to include Umlaut
 
 Now install your app's dependencies (including Umlaut) with bundler:
 
-   $ cd my_app_name
-   $ bundle install
+    $ cd my_app_name
+    $ bundle install
 
 Now run the install 'generator' script built into Umlaut. This script will add a couple files to your app, as well as make some modifications to several files that were already there in your empty rails app. If you want to see exactly what it does, consider adding your blank app to a source control repo before running the install generator, then you can diff!
        
