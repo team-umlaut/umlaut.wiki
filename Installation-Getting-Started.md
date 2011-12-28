@@ -41,3 +41,24 @@ Now run the install 'generator' script built into Umlaut. This script will add a
     # still with working directory my_app_name
     rails generate umlaut:install
 
+You now have a basic Umlaut installed, but you'll need to at least set up a database, and may want to configure more. 
+
+## Initial Configuration
+
+
+### database 
+In your app, there is a 'config/database.yml'. This standard file for Rails apps sets your database connection details. 
+
+Use of a mysql database with the 'mysql2' adapter is strongly encouraged for Umlaut. The Umlaut install generator gives you a template in config/database.yml.  You'll want to create a mysql database somewhere, and then set up the connection details in config/database.yml -- to begin with, only connection details for the 'development' environment are needed. 
+
+Then, from the app root directory, run:
+
+    $ rake db:migrate
+
+to create umlaut's schema in your database. 
+
+### config
+
+In your local app, the Umlaut install generator added a `./app/controllers/umlaut_controller.rb`.  Some configuration can be done here, there are commented-out samples waiting for you. 
+
+But the main meat of Umlaut configuration is which _service plugins_ are enabled for your Umlaut installation. 
