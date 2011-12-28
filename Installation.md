@@ -59,6 +59,18 @@ to create umlaut's schema in your database.
 
 ### config
 
-In your local app, the Umlaut install generator added a `./app/controllers/umlaut_controller.rb`.  Some configuration can be done here, there are commented-out samples waiting for you. 
 
-But the main meat of Umlaut configuration is which _service plugins_ are enabled for your Umlaut installation. 
+The main meat of Umlaut configuration is which _service plugins_ are enabled for your Umlaut installation. This is configured in the file `./config/umlaut_services.yml`; the install generator gave you a sample.  Many of the plugins require either local connection details (eg, base url for your SFX), or private api keys (eg for Amazon and Google). Templates for configuring such service plugins are there for you, but they are initially disabled. There are only a few services that actually can work out of the box without any local configuration, but a few of these are initially turned on for you. 
+
+There is a bit more configuration you can do of local application name and some other values. In your local app, the Umlaut install generator added a `./app/controllers/umlaut_controller.rb`.  Some configuration can be done here, there are commented-out samples waiting for you. 
+
+## Starting the app
+
+You can now start your local Umlaut app in the standard Rails way by executing, from the app's directory:
+    
+    $ rails server [-p port]
+
+This is not the way you'd deploy an Umlaut app in production, but serves to test things out and ensure the app is working. Here's an openurl which will (at the time of this writing) give you some results even with just the un-edited umlaut_services.yml installed by Umlaut:
+
+    http://yourserver:3000/resolve?genre=book&title=Fairy%20Tales&au=Andersen
+
