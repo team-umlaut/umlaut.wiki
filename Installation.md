@@ -2,6 +2,8 @@
 
 Umlaut is a ruby gem (re-useable library) that functions as a Rails engine. 
 
+This guide includes as an audience people newish to ruby. 
+
 ## Umlaut is an engine gem
 
 This means that you will have a local Rails app unique to you, and that app will use the Umlaut gem to provide Umlaut functionality.  In basic cases, there won't be much actually in your local app other than some configuration, and perhaps a few over-rides of Umlaut functionality.  Umlaut is a pretty heavy weight gem, trying to use it in an existing app that does a whole lot of non-Umlaut related stuff may or may not work and is probably for advanced users. It's distributed as a gem mainly to allow you to keep local overrides and customizations seperate from the shared Umlaut distro, and allow you to easily upgrade to future versions of Umlaut within your local app. 
