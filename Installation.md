@@ -82,6 +82,7 @@ The out of the box Umlaut should now start up (although it won't do too much), b
     * At present, 'search' functions are only supported by direct connection to SFX db. Other methods may be provided later. 
     * SFX4 is default, if you have SFX3 you can tell Umlaut that in `./app/controllers/umlaut_controller.rb` however. 
     * It is strongly recommended you manually create a new MySQL account in the SFX MySQL db, one with read-only permissions. It's not a good idea to use one of the existing standard SFX instance MySQL accounts, as they have write-permissions too. 
+    * You can still use the main part of Umlaut without an SFX database connection, just not 'search'/A-Z functionality.
 
 ## Starting the app
 
@@ -95,4 +96,4 @@ Here's an openurl which will (at the time of this writing) give you some results
 
     http://yourserver:3000/resolve?genre=book&title=Fairy%20Tales&au=Andersen
 
-Note that Umlaut's link resolver action is mounted at `/resolve`
+Note that Umlaut's link resolver action is mounted at `/resolve`. By default the '/' path on Umlaut is the 'search' function, if you are not using the search function you could change this to redirect somewhere else or something perhaps. 
