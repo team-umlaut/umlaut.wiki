@@ -108,4 +108,4 @@ Future versions of Umlaut may change what happens in nightly maintenance, but th
 
 # Upgrading
 
-(For upgrading from Umlaut 2.x to 3.0, see [Upgrading From Umlaut 2.x]
+(For upgrading from Umlaut 2.x to 3.0, see [[Upgrading From Umlaut 2.x]]
