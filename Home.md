@@ -1,1 +1,1 @@
-See (list of wiki pages)
+See [list of wiki pages](./_pages)
