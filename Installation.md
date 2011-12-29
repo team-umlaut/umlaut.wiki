@@ -97,3 +97,11 @@ Here's an openurl which will (at the time of this writing) give you some results
     http://yourserver:3000/resolve?genre=book&title=Fairy%20Tales&au=Andersen
 
 Note that Umlaut's link resolver action is mounted at `/resolve`. By default the '/' path on Umlaut is the 'search' function, if you are not using the search function you could change this to redirect somewhere else or something perhaps. 
+
+## Nightly maintenance
+
+Umlaut provides a _rake task_ to perform some regular maintenance, mainly cleaning old data out of the database.  Recommended you run this nightly, you can put it into a cronjob like this (yes, it requires the 'cd' I'm afraid):
+
+    cd /path/to/your/umlaut/app && rake umlaut:nightly_maintenance
+
+Future versions of Umlaut may change what happens in nightly maintenance, but this will still be the right command, you won't have to touch it. ([source code](https://github.com/team-umlaut/umlaut/blob/umlaut3dev/lib/tasks/umlaut.rake))
