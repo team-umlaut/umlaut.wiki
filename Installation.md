@@ -78,10 +78,10 @@ The out of the box Umlaut should now start up (although it won't do too much), b
 * There is a bit more configuration you can do of local application name and some other values. In your local app, the Umlaut install generator added a `./app/controllers/umlaut_controller.rb`.  Some configuration can be done here, there are commented-out samples waiting for you. 
 
 * For 'search' (A-Z list) behavior, you need a direct MySQL connection to the SFX database. 
-** This is set up in config/database.yml, the generator left hints for you. 
-** At present, 'search' functions are only supported by direct connection to SFX db. Other methods may be provided later. 
-** SFX4 is default, if you have SFX3 you can tell Umlaut that in `./app/controllers/umlaut_controller.rb` however. 
-** It is strongly recommended you manually create a new MySQL account in the SFX MySQL db, one with read-only permissions. It's not a good idea to use one of the existing standard SFX instance MySQL accounts, as they have write-permissions too. 
+    * This is set up in config/database.yml, the generator left hints for you. 
+    * At present, 'search' functions are only supported by direct connection to SFX db. Other methods may be provided later. 
+    * SFX4 is default, if you have SFX3 you can tell Umlaut that in `./app/controllers/umlaut_controller.rb` however. 
+    * It is strongly recommended you manually create a new MySQL account in the SFX MySQL db, one with read-only permissions. It's not a good idea to use one of the existing standard SFX instance MySQL accounts, as they have write-permissions too. 
 
 ## Starting the app
 
