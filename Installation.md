@@ -106,6 +106,29 @@ Umlaut provides a _rake task_ to perform some regular maintenance, mainly cleani
 
 Future versions of Umlaut may change what happens in nightly maintenance, but this will still be the right command, you won't have to touch it. ([source code](https://github.com/team-umlaut/umlaut/blob/umlaut3dev/lib/tasks/umlaut.rake))
 
-# Upgrading
+# Upgrading/Updating Umlaut
 
-(For upgrading from Umlaut 2.x to 3.0, see [[Upgrading From Umlaut 2.x]]
+(For upgrading from Umlaut 2.x to 3.0, see [[Upgrading From Umlaut 2.x]])
+
+*Note* During 3.x alpha period, alpha testers probably should update to latest alpha Umlaut 3.x very regularly, as it may be changing frequently. 
+
+To upgrade your local app to use the latest version of Umlaut, simply run:
+
+    $ bundle update umlaut
+
+Assuming your Gemfile listed umlaut as a dependency with no version constraints, your local `Gemfile.lock` will be updated to the latest umlaut release, and your app will use that. (You may also want to lock umlaut dependency to [version constraints](http://docs.rubygems.org/read/chapter/16#page74) in your Gemfile instead, to require explicit changes to Gemfile before [`bundle update`](http://gembundler.com/man/bundle-update.1.html)  will install an arbitrary latest release)
+
+Okay, now your app is using the latest version of Umlaut, but what if the new version of Umlaut needs changes to your database, or other changes in your local file?
+
+To install any new Umlaut database migrations in your local app and then run them, after updating to a new version of Umlaut, run:
+
+    $ rails generate umlaut:install --only migrations
+    $ rake db:migrate
+
+Or you can re-run the entire umlaut:install generator for the new version, to see if there's anything else the new version of Umlaut suggests for your local app. The umlaut:install generator is intended to be re-runnable multiple times, but may have some bugs there; to be safe, best if you have your local app in source control of some kind, run the generator then look at the diff to see what it changed, keeping or discarding changes as seem appropriate. 
+
+    $ rails generate umlaut:install
+
+(This may install new migrations too, so `rake db:migrate` after the full umlaut:install may be called for). 
+
+In general, aside from migrations, Umlaut will try not to require changes in your local app for new versions. (Although during alpha period that may not be true).  Of course, if you've written extensive local modifications or local code that integrates with Umlaut, it's possible a new version will break it, and the umlaut:install generator won't neccesarily alert you to that, you'll just have to test. 
