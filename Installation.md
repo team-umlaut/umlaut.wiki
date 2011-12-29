@@ -26,7 +26,7 @@ Install the rails gem (rails 3.1+ required). Create a new empty rails app using 
     # sudo may not be needed in an rvm install of ruby
     $ rails new my_app_name -d mysql
 
-Edit the './Gemfile' in your new app to include Umlaut
+Edit the ['./Gemfile'](http://gembundler.com/gemfile.html) in your new app to include Umlaut
 
     # inside ./Gemfile
     gem "umlaut"
