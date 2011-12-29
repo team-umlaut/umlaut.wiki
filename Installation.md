@@ -20,18 +20,24 @@ This means that you will have a local Rails app unique to you, and that app will
 
 ## Install
 
-Install the rails gem (rails 3.1+ required). Create a new empty rails app.  Name it anything you like, but do _not_ name it `umlaut`, that name will end up conflicting with the umlaut gem. 
+Install the rails gem (rails 3.1+ required). Create a new empty rails app using mysql database setup template.  Name it anything you like, but do _not_ name it `umlaut`, that name will end up conflicting with the umlaut gem. 
 
     $ sudo gem install rails
     # sudo may not be needed in an rvm install of ruby
-    $ rails new my_app_name
+    $ rails new my_app_name -d mysql
 
 Edit the './Gemfile' in your new app to include Umlaut
 
     # inside ./Gemfile
     gem "umlaut"
 
-Now install your app's dependencies (including Umlaut) with bundler:
+On Linux, you also need to add a Javascript runtime gem to your Gemfile. (Rails 3.1 [asset pipeline feature](http://guides.rubyonrails.org/asset_pipeline.html) needs a JS runtime. On Windows or OSX, Rails can usually find an OS-provided one. On Linux, you usually need to add one, therubyracer is a popular way to do it. Oddly, you seem to need the JS runtime even to run generators, as in the Umlaut install generator in the next step). 
+
+    # inside ./Gemfile
+    gem 'therubyracer'
+
+
+Now install your all the dependencies newly listed in your Gemfile (including Umlaut) with bundler:
 
     $ cd my_app_name
     $ bundle install
