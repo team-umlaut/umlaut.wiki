@@ -105,3 +105,7 @@ Umlaut provides a _rake task_ to perform some regular maintenance, mainly cleani
     cd /path/to/your/umlaut/app && rake umlaut:nightly_maintenance
 
 Future versions of Umlaut may change what happens in nightly maintenance, but this will still be the right command, you won't have to touch it. ([source code](https://github.com/team-umlaut/umlaut/blob/umlaut3dev/lib/tasks/umlaut.rake))
+
+# Upgrading
+
+(For upgrading from Umlaut 2.x to 3.0, see [Upgrading From Umlaut 2.x]
