@@ -26,6 +26,12 @@ Install the rails gem (rails 3.1+ required). Create a new empty rails app using 
     # sudo may not be needed in an rvm install of ruby
     $ rails new my_app_name -d mysql
 
+`cd my_app_name` into your newly created blank Rails app, all further commands will be from there. 
+
+You need to delete the default static front page Rails generates, because it gets in the way:
+
+    $ rm public/index.html
+
 Edit the ['./Gemfile'](http://gembundler.com/gemfile.html) in your new app to include Umlaut
 
     # inside ./Gemfile
