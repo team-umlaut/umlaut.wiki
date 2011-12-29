@@ -95,3 +95,4 @@ Here's an openurl which will (at the time of this writing) give you some results
 
     http://yourserver:3000/resolve?genre=book&title=Fairy%20Tales&au=Andersen
 
+Note that Umlaut's link resolver action is mounted at `/resolve`
