@@ -1,1 +1,1 @@
-Welcome to the umlaut wiki!
+See (list of wiki pages)
