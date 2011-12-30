@@ -102,7 +102,7 @@ Note that Umlaut's link resolver action is mounted at `/resolve`. By default the
 
 ## Nightly maintenance
 
-Umlaut provides a _rake task_ to perform some regular maintenance, mainly cleaning old data out of the database.  Recommended you run this nightly, you can put it into a cronjob like this (yes, it requires the 'cd' I'm afraid):
+Umlaut provides a _[rake](http://guides.rubyonrails.org/command_line.html#rake) task_ to perform some regular maintenance, mainly cleaning old data out of the database.  Recommended you run this nightly, you can put it into a cronjob like this (yes, it requires the 'cd' I'm afraid):
 
     cd /path/to/your/umlaut_app && rake umlaut:nightly_maintenance
 
