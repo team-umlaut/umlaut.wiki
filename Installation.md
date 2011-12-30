@@ -59,7 +59,7 @@ You now have a basic Umlaut installed, but you'll need to at least set up a data
 
 
 ### database 
-In your app, there is a 'config/database.yml'. This standard file for Rails apps sets your database connection details. 
+In your app, there is a `./config/database.yml`. This standard file for Rails apps sets your database connection details. 
 
 Use of a mysql database with the 'mysql2' adapter is strongly encouraged for Umlaut. The Umlaut install generator gives you a template in config/database.yml.  You'll want to create an empty mysql database somewhere, and then set up the connection details in config/database.yml -- to begin with, only connection details for the 'development' environment are needed. 
 
