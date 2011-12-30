@@ -84,6 +84,8 @@ The out of the box Umlaut should now start up (although it won't do too much), b
     * It is strongly recommended you manually create a new MySQL account in the SFX MySQL db, one with read-only permissions. It's not a good idea to use one of the existing standard SFX instance MySQL accounts, as they have write-permissions too. 
     * You can still use the main part of Umlaut without an SFX database connection, just not 'search'/A-Z functionality.
 
+See also [[Customizing UI]]
+
 ## Starting the app
 
 You can now start your local Umlaut app in the standard Rails way by executing, from the app's directory:
