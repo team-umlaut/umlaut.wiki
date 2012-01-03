@@ -8,9 +8,34 @@ Here are some ways Umlaut can be customized by your local app.
 
 ## Customize CSS
 
-A large amount of look and feel changes can actually be done purely with custom CSS. 
+A large amount of look and feel changes can actually be done purely with custom CSS, over-riding Umlaut's styles.  
 
-For instance, to 
+(The Umlaut CSS is unfortunately currently a bit messy. TODO is refactoring it to be neater, perhaps using SCSS for dynamicly generated CSS with variables for colors and such. But you can still over-ride it as is). 
+
+For instance here's how to replace the textual header with a local image. We will make use of the Rails 3.1 [asset pipeline](http://guides.rubyonrails.org/asset_pipeline.html), which assembles our CSS.  Assuming you have an `./app/assets/application.css` with the line `*= require_tree .` in it. 
+
+Put your local image in, say,  `./app/assets/images/my_header.png`
+
+Create a file in your local `./app/assets/stylesheets`, any name you want but ending in `css.erb`, say `umlaut_override.css.erb`, containing:
+      .umlaut .header h1 {
+        /* hide text for visual browsers but leave readable by screen
+           readers, we're going to provide a background img for visual
+           instead */
+         position:absolute;
+         left:-10000px;
+         top:auto;
+         width:1px;
+         height:1px;
+         overflow:hidden;
+      }
+
+     
+      .umlaut .header {
+         background: url(<%= asset_path 'my_header.png' %>) no-repeat;
+         height: 36px; /* height of your image, need to make room */
+      }
+
+You could use other CSS background position attributes and change the height if you want a bit of space around your image.     
 
 ## Local Rails layout
 
