@@ -75,7 +75,7 @@ Umlaut has a suite of API's to make this possible.  There exists an XML/JSON [AP
 
 But what has proven more useful is instead Umlaut services which deliver _html snippets_, individual chunks of HTML representing sections in an Umlaut page.  These complete HTML sections can then be placed onto a web page of another application. 
 
-There is an XML/JSON api for these html snippets. But generally, what you'll use is instead a [JQuery Content Utility] which will let you place Umlaut content on a page in very few lines of JQuery, with hooks to allow custom transformation and placement logic. All you need to add Umlaut content to another app's item detail page with the JQuery utility is:
+There is an XML/JSON api for these html snippets. But generally, what you'll use is instead Umlaut's [[JQuery Content Utility]] which will let you place Umlaut content on a page in very few lines of JQuery, with hooks to allow custom transformation and placement logic. All you need to add Umlaut content to another app's item detail page with the JQuery utility is:
 
 * Ability to add javascript to that page
 * Ability for Javascript to get or construct an OpenURL representing the item of interest
