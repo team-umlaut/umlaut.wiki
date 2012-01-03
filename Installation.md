@@ -38,21 +38,18 @@ You need to delete the default static front page Rails generates, because it get
 
 Edit the ['./Gemfile'](http://gembundler.com/gemfile.html) in your new app to include Umlaut
 
-```bash
     # inside ./Gemfile
     gem "umlaut"
-```
+
 
 On Linux, you also need to add a Javascript runtime gem to your Gemfile. (Rails 3.1 [asset pipeline feature](http://guides.rubyonrails.org/asset_pipeline.html) needs a JS runtime. On Windows or OSX, Rails can usually find an OS-provided one. On Linux, you usually need to add one, therubyracer is a popular way to do it. Oddly, you seem to need the JS runtime even to run generators, as in the Umlaut install generator in the next step). 
 
-```bash
     # inside ./Gemfile
     gem 'therubyracer'
-```
 
 Now install your all the dependencies newly listed in your Gemfile (including Umlaut) with bundler:
 
-```bash
+```sh
     $ cd my_app_name
     $ bundle install
 ```
