@@ -33,9 +33,9 @@ One of the most important services for most environments is full text availabili
 * Metadata about the item of interest ('cited by', similar items, abstract, cover image, etc)
 
 
-Or anything else an Umlaut service plugin is written for. Umlaut provides a plugin architecture to make it easy to add additional sources of information. See [[Writing a Service Plugin]]. 
+Or anything else an Umlaut service plugin is written for. Umlaut uses service plugins to look up such services from multiple sources -- Umlaut has no knowledge base of it's own.  Umlaut provides a plugin architecture to make it easy to add additional sources of information. See [[Writing a Service Plugin]]. 
 
-Umlaut aggregates all these services in a single place, and can also embed all these aggregated services to other apps (see below). Umlaut rationalizes your architecture, a single application responsible for 'last mile' services. 
+Umlaut aggregates all these services in a single place,  and can also embed all these aggregated services to other apps (see below). Umlaut rationalizes your architecture, a single application responsible for 'last mile' services. 
 
 Umlaut has a somewhat sophisticated (and unfortunately sometimes complex under the hood) architecture allowing services to be executed concurrently in waves, to try to minimize user wait time even when consulting many external sources, and allow some results to be shown while other results are still coming in. 
 
