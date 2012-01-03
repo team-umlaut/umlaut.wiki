@@ -8,7 +8,7 @@ Better, although a bit buzzword laden:
 
 Let's take those clauses apart to get at what Umlaut is:
 
-## Last Mile, Specific Citation
+### Last Mile, Specific Citation
 
 Umlaut is not concerned with the search/discovery part of user research. Umlaut's role begins when a particular item has been identified, with a citation in machine-accessible form (ie, title, author, journal, page number, etc., all in seperate elements). 
 
