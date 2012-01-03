@@ -64,6 +64,10 @@ To use a local layout, in your local `./app/controllers/umlaut_controller.rb`, s
 
 Or any other named local layout. 
 
+Note that the default layout includes some debugging links in footer already, triggered by inclusion in your UmlautController config of:
+
+* `test_resolve_base` ("[T]" link to configured test resolver for current page)
+* `sfx.sfx_base_url` ("[S]" link to native SFX results for current page)
     
 
 ## 'Section' configuration
