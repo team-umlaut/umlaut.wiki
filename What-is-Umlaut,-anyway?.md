@@ -79,3 +79,12 @@ There is an XML/JSON api for these html snippets. But generally, what you'll use
 
 This shows how Umlaut is a key infrastructural component, that keeps you from having to implement the same things on multiple platforms.  With an Umlaut set up [consuming many services and delivering to multiple platforms](http://bibwild.files.wordpress.com/2010/09/presentation.pdf#page=8), adding a new service is something you do once in Umlaut, and it shows up on all platforms delivered to.  Delivering to a new platform is something you do once, and it'll get all future services you add automatically too.  Umlaut's role as a service aggregator really shines there. 
 
+## Try it out
+
+(To be done, a screencast. Interested in seeing it? Let me know). 
+
+One easy way to see what Umlaut can do is to use [Google Scholar](http://scholar.google.com/), setting an Umlaut implementer institution as a "Library Links" [preference](http://scholar.google.com/scholar_preferences).  My own institution is "Johns Hopkins University" -- check that as a preference, now search for things on Google Scholar, and click on the "Find It @ JH" link to be redirected to Umlaut. Try it for both article and monograph hits. Look for the more subtle 'Find It @ JH' link in the row of links underneath a hit as well as as the prominent right-column link. 
+
+## Why not just use SFX?
+
+
