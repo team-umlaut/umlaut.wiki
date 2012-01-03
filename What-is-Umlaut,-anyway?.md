@@ -1,4 +1,4 @@
-Umlaut is software for libraries (you know the kind with books), which deals with advertising services for specific known citations. 
+Umlaut is software for libraries (you know the kind with books), which deals with advertising services for specific known citations. It runs as Ruby on Rails application via an engine gem. 
 
 Umlaut could be called an 'open source front-end for a link resolver', and that describes Umlaut's historical origin and one of it's prime use cases. But in using and further developing Umlaut, I've come to realize that it has a more general purpose, as a new kind of infrastructural component. 
 
@@ -6,3 +6,37 @@ Better, although a bit buzzword laden:
 
 >  Umlaut is a *just-in-time* *aggregator* of  *"last mile" specific citation* services, taking *input as OpenURL*, and providing both an *HTML UI* and an *api suite* for embedding Umlaut services in other applications."
 
+Let's take those clauses apart to get at what Umlaut is:
+
+## Last Mile, Specific Citation
+
+Umlaut is not concerned with the search/discovery part of user research. Umlaut's role begins when a particular item has been identified, with a citation in machine-accessible form (ie, title, author, journal, page number, etc., all in seperate elements). 
+
+Umlaut's role is to provide the user with _services_ that apply to the item of interest. Services provided by the hosting institution, licensed by the hosting institution, or free services the hosting institution wishes to advertise/recommend to it's users. 
+
+Umlaut strives to supply links that take the user in as few clicks as possible to the service listed, without ever listing 'blind links' that you first have to click on to find out whether they are available. Umlaut pre-checks things when neccesary to only list services, with any needed contextual info, such that the user knows what they get when they click on it. Save the time of the user. 
+
+### Aggregator
+
+One of the most important services for most environments is full text availability. Other services can include:
+
+*  ILL 
+* local document delivery
+* location/availability information for physical copies in the library
+* 'search inside' the item, even if no full text available
+* Metadata about the item of interest ('cited by', similar items, abstract, cover image, etc)
+
+
+Or anything else an Umlaut service plugin is written for. Umlaut provides a plugin architecture to make it easy to add additional sources of information. See [Writing a Service Plugin]. 
+
+### Just In Time
+
+In the current library tech environment, in order to show all these services to a user, multiple sources of information likely need to be consulted. 
+
+A prime source of information is of course your local link resolver knowledge base product. However, many of us have information relevant to specific item services which in the 'catalog' but not in the link resolver knowledge base. 
+
+There are other sources of information which are not local at all -- for instance, finding out if there is a full text copy in Google Books, Internet Archive, or HathiTrust; or if there is a limited preview from Amazon.  You likely haven't loaded all this information about third party free resources in the local catalog (it's not entirely clear how to do so in a standard machine-accessible way), and you shouldn't need to in order to advertise them to users. 
+
+Umlaut has no 'knowledge base' of it's own -- instead it calls out to other sources, using APIs, to determine service availability. Including local knowledge bases (catalog, link resolver), and third party remote knowledge bases (Amazon, Google, etc).  Umlaut gets this information 'just in time', 'on demand', as a request for a particular item of interest comes in. 
+
+Any source that has a suitable API, an Umlaut service plug-in can be written for. 
