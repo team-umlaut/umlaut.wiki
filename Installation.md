@@ -33,7 +33,7 @@ Install the rails gem (rails 3.1+ required). Create a new empty rails app using 
 You need to delete the default static front page Rails generates, because it gets in the way:
 
 ```bash
-$ rm public/index.html
+    $ rm public/index.html
 ```
 
 Edit the ['./Gemfile'](http://gembundler.com/gemfile.html) in your new app to include Umlaut
