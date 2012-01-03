@@ -87,7 +87,14 @@ You can customize the section configuration in UmlautController, by editing the 
     ```
 
 * Delete sections entirely (prob don't need to do this, you might want to change visibility logic instead)
-* Re-order sections
+*   Re-order sections
+
+    A method is provided on the resolve_sections array to re-order sections by :div id. For instance, to make the :document_delivery section come before the :holdings section:
+
+    ```ruby
+    resolve_sections.ensure_order!("document_delivery", "holding")        
+    ```
+
 * Add new sections (advanced topic, probably only needed if you are writing custom service plugins, and maybe not even then)
 * Change over configuration regarding visibility logic and others. For complete documentation of options available, see [generated docs for SectionRenderer](http://rubydoc.info/github/team-umlaut/umlaut/master/SectionRenderer)
 
