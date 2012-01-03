@@ -1,1 +1,1 @@
-See [list of wiki pages](wiki/_pages)
+Get started with [[Installation]], or see [list of all wiki pages](wiki/_pages)
