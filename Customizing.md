@@ -6,7 +6,7 @@ You should never edit code in Umlaut gem source for purely local use, there shou
 
 Here are some ways Umlaut can be customized by your local app. 
 
-# Customize CSS
+## Customize CSS
 
 A large amount of look and feel changes can actually be done purely with custom CSS. 
 
