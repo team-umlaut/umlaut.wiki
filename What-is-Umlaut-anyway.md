@@ -45,7 +45,7 @@ A prime source of information is of course your local link resolver knowledge ba
 
 There are other sources of information which are not local at all -- for instance, finding out if there is a full text copy in Google Books, Internet Archive, or HathiTrust; or if there is a limited preview from Amazon.  You likely haven't loaded all this information about third party free resources in the local catalog (it's not entirely clear how to do so in a standard machine-accessible way), and you shouldn't need to in order to advertise them to users. 
 
-Umlaut has no 'knowledge base' of it's own -- instead it calls out to other sources, using APIs, to determine service availability. Including local knowledge bases (catalog, link resolver), and third party remote knowledge bases (Amazon, Google, etc).  Umlaut gets this information 'just in time', 'on demand', as a request for a particular item of interest comes in. 
+**Umlaut has no 'knowledge base' of it's own** -- instead it calls out to other sources, using APIs, to determine service availability. Including local knowledge bases (catalog, link resolver), and third party remote knowledge bases (Amazon, Google, etc).  Umlaut gets this information 'just in time', 'on demand', as a request for a particular item of interest comes in. 
 
 Any source that has a suitable API, an Umlaut service plug-in can be written for. 
 
