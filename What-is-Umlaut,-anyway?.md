@@ -6,6 +6,8 @@ Better, although a bit buzzword laden:
 
 >  **Umlaut is a just-in-time aggregator of  "last mile" specific citation services, taking input as OpenURL, and providing an HTML UI as well as an api suite for embedding Umlaut services in other applications.**
 
+(In truth, that's just a generalization of what your OpenURL Link Resolver does now, but considered from a different more flexible vantage). 
+
 Let's take those clauses apart to get at what Umlaut is:
 
 ### Last Mile, Specific Citation
