@@ -40,6 +40,10 @@ You could use other CSS background position attributes and change the height if 
 
 ## Local Rails layout
 
+A Rails 'layout' is a wrapper template providing standard HTML wrapper markup, headers, footers, etc. By default, Umlaut pages use a built-in Umlaut layout inside Umlaut gem source at `./app/views/layouts/umlaut.html.erb`. 
+
+If you need more customization than you can get from CSS alone (custom navbar, removing or altering layout of permalink url, etc), you can provide your own local layout file instead. 
+
 ## 'Section' configuration
 
 ## Write custom local service plugin
