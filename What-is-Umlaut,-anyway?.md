@@ -4,7 +4,7 @@ Umlaut could be called an 'open source front-end for a link resolver', and that 
 
 Better, although a bit buzzword laden:
 
->  Umlaut is a *just-in-time* *aggregator* of  *"last mile" specific citation* services, taking *input as OpenURL*, and providing both an *HTML UI* and an *api suite* for embedding Umlaut services in other applications."
+>  __Umlaut is a *just-in-time* *aggregator* of  *"last mile" specific citation* services, taking *input as OpenURL*, and providing both an *HTML UI* and an *api suite* for embedding Umlaut services in other applications.__
 
 Let's take those clauses apart to get at what Umlaut is:
 
