@@ -10,7 +10,7 @@ Better, although a bit buzzword laden:
 
 (In truth, that's just a generalization of what your OpenURL Link Resolver does now, but considered from a different more flexible vantage). 
 
-Let's take those clauses apart to get at what Umlaut is:
+Let's take some of those buzzwords apart to get at what Umlaut is:
 
 ### Last Mile, Specific Citation
 
