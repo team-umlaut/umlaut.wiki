@@ -81,6 +81,8 @@ There is an XML/JSON api for these html snippets. But generally, what you'll use
 
 This shows how Umlaut is a key infrastructural component, that keeps you from having to implement the same things on multiple platforms.  With an Umlaut set up [consuming many services and delivering to multiple platforms](http://bibwild.files.wordpress.com/2010/09/presentation.pdf#page=8), adding a new service is something you do once in Umlaut, and it shows up on all platforms delivered to.  Delivering to a new platform is something you do once, and it'll get all future services you add automatically too.  Umlaut's role as a service aggregator really shines there. 
 
+I embed Umlaut services into item detail pages on my catalog and federated search product. Future ideas include a LibX-like browser addition that might embed Umlaut service html even onto third party pages. 
+
 ## Try it out
 
 (To be done, a screencast. Interested in seeing it? Let me know). 
@@ -89,4 +91,16 @@ One easy way to see what Umlaut can do is to use [Google Scholar](http://scholar
 
 ## Why not just use SFX?
 
+Some people who already have the SFX OpenURL link resolver product, ask: _okay, but why not just trick SFX out to do all these things, it's very customizable, you probably could_. 
 
+Indeed, you probably could. Here is why I chose not to, decoupling the functionality I wanted from SFX, instead:
+
+* Many of the functions I wanted would require 'plugins' on SFX. Writing plugins in SFX is a little bit tricky, and not enjoyable to me. 
+* Plugin results are not generally available in SFX's own API, thus not supporting the possibility of using SFX, like I do Umlaut, as a central aggregator of services distributed to multiple platforms. 
+* SFX does not have an architecture like Umlaut's for supporting multi-threaded concurrent/background execution of fetches from third party sources, which I wanted to better support more sources of info with a responsive UI. 
+* If you tried to custom build extensive functionality into SFX, you are really tying yourself into the SFX platform. 
+    * If Ex Libris replaces SFX with a future product, or a future version of SFX on a different architecture, all your work is going to need to be redone. 
+    * If you decide to switch to a different link resolver, perhaps because a different product has a better knowledge base, all your work is going to have to be redone (and it may or may not be possible to do so, depending on the product)
+    * Instead, with the Umlaut approach, we have _decoupled_ our front end service aggregator from our link resolver knowledge base.  We still (at present) use SFX -- for it's _knowledge base_, not it's interface, or any other value added services SFX provides.  We have an Umlaut service plugin for SFX, to consult it's knowledge base. If we later switch to a different link resolver knowledge base provider (from EL or any vendor), we simply have to write a new service plugin (and it needs to provide a suitable API to make that possible), we don't need to rewrite any other service plugins, nor do we need to rewrite any code for embedding Umlaut services in other applications like our catalog; and our users should not even notice the change much. We can evaluate our link resolver knowledge base options solely on the quality of the knowledge base (as well as price, performance, etc), and pick best of breed there, without needing to worry about the native link resolver API etc. At least that's the idea. 
+
+Of course, there are always trade-offs and downsides. The risk to choosing Umlaut here is the same as many open source projects: You are running an application not supported by a vendor, you will need to host and maintain this application yourself, you will need to count on a volunteer community to maintain and enhance the product, or have in-house capacity to do so.  But keep in mind that if you added so much local custom code and templates to SFX to do what Umlaut does, you'd have a lot of non-vendor-supported code that route too. 
