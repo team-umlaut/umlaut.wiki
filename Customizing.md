@@ -11,3 +11,13 @@ Here are some ways Umlaut can be customized by your local app.
 A large amount of look and feel changes can actually be done purely with custom CSS. 
 
 For instance, to 
+
+## Local Rails layout
+
+## 'Section' configuration
+
+## Write custom local service plugin
+
+Writing a custom local service plugin should be pretty much the same process as writing an official Umlaut distro service plugin, the source will just live in your local app instead of in shared Umlaut distro codebase.  Unless you have a local service whose functionality is really quite unique to your environment, consider contributing it back to Umlaut. 
+
+See [Writing a Service Plugin] (tbd)
