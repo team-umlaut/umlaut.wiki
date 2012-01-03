@@ -32,28 +32,37 @@ Install the rails gem (rails 3.1+ required). Create a new empty rails app using 
 
 You need to delete the default static front page Rails generates, because it gets in the way:
 
+```bash
     $ rm public/index.html
+```
 
 Edit the ['./Gemfile'](http://gembundler.com/gemfile.html) in your new app to include Umlaut
 
+```bash
     # inside ./Gemfile
     gem "umlaut"
+```
 
 On Linux, you also need to add a Javascript runtime gem to your Gemfile. (Rails 3.1 [asset pipeline feature](http://guides.rubyonrails.org/asset_pipeline.html) needs a JS runtime. On Windows or OSX, Rails can usually find an OS-provided one. On Linux, you usually need to add one, therubyracer is a popular way to do it. Oddly, you seem to need the JS runtime even to run generators, as in the Umlaut install generator in the next step). 
 
+```bash
     # inside ./Gemfile
     gem 'therubyracer'
-
+```
 
 Now install your all the dependencies newly listed in your Gemfile (including Umlaut) with bundler:
 
+```bash
     $ cd my_app_name
     $ bundle install
+```
 
 Now run the install 'generator' script built into Umlaut. This script will add a couple files to your app, as well as make some modifications to several files that were already there in your empty rails app. If you want to see exactly what it does, consider adding your blank app to a source control repo before running the install generator, then you can diff!
-       
+
+```bash       
     # still with working directory my_app_name
     $ rails generate umlaut:install
+```
 
 You now have a basic Umlaut installed, but you'll need to at least set up a database, and may want to configure more. 
 
@@ -67,7 +76,9 @@ Use of a mysql database with the 'mysql2' adapter is strongly encouraged for Uml
 
 Then, from the app root directory, run:
 
+```bash
     $ rake db:migrate
+```
 
 to create umlaut's schema in your database. 
 
@@ -91,8 +102,10 @@ See also [[Customizing]]
 ## Starting the app
 
 You can now start your local Umlaut app in the standard Rails way by executing, from the app's directory:
-    
+
+```bash    
     $ rails server [-p port]
+```
 
 This is not the way you'd deploy an Umlaut app in production, but serves to test things out and ensure the app is working. 
 
@@ -106,7 +119,9 @@ Note that Umlaut's link resolver action is mounted at `/resolve`. By default the
 
 Umlaut provides a _[rake](http://guides.rubyonrails.org/command_line.html#rake) task_ to perform some regular maintenance, mainly cleaning old data out of the database.  Recommended you run this nightly, you can put it into a cronjob like this (yes, it requires the 'cd' I'm afraid):
 
+```bash
     cd /path/to/your/umlaut_app && rake umlaut:nightly_maintenance
+```
 
 Future versions of Umlaut may change what happens in nightly maintenance, but this will still be the right command, you won't have to touch it. ([source code](https://github.com/team-umlaut/umlaut/blob/umlaut3dev/lib/tasks/umlaut.rake))
 
@@ -120,7 +135,9 @@ No downtime or interruption to users are intended to occur during nightly_mainte
 
 To upgrade your local app to use the latest version of Umlaut, simply run:
 
+```bash
     $ bundle update umlaut
+```
 
 Assuming your Gemfile listed umlaut as a dependency with no version constraints, your local `Gemfile.lock` will be updated to the latest umlaut release, and your app will use that. (You may also want to lock umlaut dependency to [version constraints](http://docs.rubygems.org/read/chapter/16#page74) in your Gemfile instead, to require explicit changes to Gemfile before [`bundle update`](http://gembundler.com/man/bundle-update.1.html)  will install an arbitrary latest release)
 
@@ -128,12 +145,16 @@ Okay, now your app is using the latest version of Umlaut, but what if the new ve
 
 To install any new Umlaut database migrations in your local app and then run them, after updating to a new version of Umlaut, run:
 
+```bash
     $ rails generate umlaut:install --only migrations
     $ rake db:migrate
+```
 
 Or you can re-run the entire umlaut:install generator for the new version, to see if there's anything else the new version of Umlaut suggests for your local app. The umlaut:install generator is intended to be re-runnable multiple times, but may have some bugs there; to be safe, best if you have your local app in source control of some kind, run the generator then look at the diff to see what it changed, keeping or discarding changes as seem appropriate. 
 
+```bash
     $ rails generate umlaut:install
+```
 
 (This may install new migrations too, so `rake db:migrate` after the full umlaut:install may be called for). 
 
