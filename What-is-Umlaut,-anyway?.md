@@ -29,7 +29,7 @@ One of the most important services for most environments is full text availabili
 
 Or anything else an Umlaut service plugin is written for. Umlaut provides a plugin architecture to make it easy to add additional sources of information. See [Writing a Service Plugin]. 
 
-Umlaut has a somewhat sophisticated (and unfortunately sometimes complex under the hood) architecture allowing services to be executed concurrently in waves, to try to minimize user wait time even when consulting many external sources. 
+Umlaut has a somewhat sophisticated (and unfortunately sometimes complex under the hood) architecture allowing services to be executed concurrently in waves, to try to minimize user wait time even when consulting many external sources, and allow some results to be shown while other results are still coming in. 
 
 ### Just In Time
 
@@ -63,4 +63,13 @@ This is exactly what Umlaut is for. (You can change OpenURL base url configurati
 
 Once you have Umlaut aggregating 'just in time' specific item services from multiple sources, one starts to realize that there are other interfaces where known items with machine-actionable descriptions exist, and you might want to embed these aggregated services there. 
 
-Umlaut has a suite of API's to make this possible.  There exists an XML/JSON [API] that delivers everything in an Umlaut response
+Umlaut has a suite of API's to make this possible.  There exists an XML/JSON [API] that delivers everything in an Umlaut response in machine-actionable format. 
+
+But what has proven more useful is instead Umlaut services which deliver _html snippets_, individual chunks of HTML representing sections in an Umlaut page.  These complete HTML sections can then be placed onto a web page of another application. 
+
+There is an XML/JSON api for these html snippets. But generally, what you'll use is instead a [JQuery Content Utility] which will let you place Umlaut content on a page in very few lines of JQuery, with hooks to allow custom transformation and placement logic. All you need to add Umlaut content to another app's item detail page with the JQuery utility is:
+
+* Ability to add javascript to that page
+* Ability for Javascript to get or construct an OpenURL representing the item of interest
+* Ability to use JQuery selectors or other javascript DOM logic to determine where on page to place each section. 
+
