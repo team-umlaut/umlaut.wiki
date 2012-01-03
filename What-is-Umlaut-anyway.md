@@ -51,7 +51,7 @@ Any source that has a suitable API, an Umlaut service plug-in can be written for
 
 Umlaut takes it's input (citations described in a machine-actionable way) as an [OpenURL](http://www.niso.org/standards/z39-88-2004), specifically an OpenURL using one of the 'traditional' scholarly item formats. (*:book, *:journal and *:dissertation from the [registered metadata formats](http://alcme.oclc.org/openurl/servlet/OAIHandler?verb=ListRecords&metadataPrefix=oai_dc&set=Core:Metadata+Formats))
 
-OpenURL is not neccesarily a format I advocate. As a standard, I think it ended up over-abstracted and over-engineered and difficult to work with in 1.0. 
+OpenURL is not neccesarily a format I advocate in general, or am a huge fan of. As a standard, I think it ended up over-abstracted and over-engineered and difficult to work with in it's 1.0 incarnation.  
 
 In part, Umlaut uses OpenURL because of it's legacy (and still important use case) as a front-end for an OpenURL link resolver knowledge base, it lessens impedence to use the same input schema for Umlaut as a link resolver it will talk to. 
 
