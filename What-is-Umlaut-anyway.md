@@ -67,7 +67,7 @@ This is exactly what Umlaut is for. (You can change OpenURL base url configurati
 
 A properly set up and localized Umlaut will serve just as well as the 'front door' for monographs as it does for journal articles, and you may wish to point additional configurable third party platforms at it that weren't previously pointed at your link resolver. (eg "ISBN" searches from LibX or WorldCat to Umlaut, etc.)
 
-### APIs, Aggregation Again
+### APIs, the other end of aggregation
 
 Once you have Umlaut aggregating 'just in time' specific item services from multiple sources, one starts to realize that there are other interfaces where known items with machine-actionable descriptions exist, and you might want to embed these aggregated services there. 
 
