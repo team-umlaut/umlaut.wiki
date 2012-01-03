@@ -81,15 +81,15 @@ You can customize the section configuration in UmlautController, by editing the 
 *   Change section titles or short description prompts for a section, eg:
 
     ```ruby
-        fulltext = resolve_sections.find {|s| s[:div_id] == "fulltext"}
-        fulltext[:section_title] = "Digital Fulltext"
-        fulltext[:section_prompt] = "Available from various sources"
+    fulltext = resolve_sections.find {|s| s[:div_id] == "fulltext"}
+    fulltext[:section_title] = "Digital Fulltext"
+    fulltext[:section_prompt] = "Available from various sources"
     ```
 
 * Delete sections entirely (prob don't need to do this, you might want to change visibility logic instead)
 * Re-order sections
 * Add new sections (advanced topic, probably only needed if you are writing custom service plugins, and maybe not even then)
-* Change over configuration regarding visibility logic and others. 
+* Change over configuration regarding visibility logic and others. For complete documentation of options available, see [generated docs for SectionRenderer](http://rubydoc.info/github/team-umlaut/umlaut/master/SectionRenderer)
 
 ## Write custom local service plugin
 
