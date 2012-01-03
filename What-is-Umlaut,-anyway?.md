@@ -77,3 +77,5 @@ There is an XML/JSON api for these html snippets. But generally, what you'll use
 * Ability for Javascript to get or construct an OpenURL representing the item of interest
 * Ability to use JQuery selectors or other javascript DOM logic to determine where on page to place each section. 
 
+This shows how Umlaut is a key infrastructural component, that keeps you from having to implement the same things on multiple platforms.  With an Umlaut set up [consuming many services and delivering to multiple platforms](http://bibwild.files.wordpress.com/2010/09/presentation.pdf#page=8), adding a new service is something you do once in Umlaut, and it shows up on all platforms delivered to.  Delivering to a new platform is something you do once, and it'll get all future services you add automatically too.  Umlaut's role as a service aggregator really shines there. 
+
