@@ -41,7 +41,7 @@ Umlaut has a somewhat sophisticated (and unfortunately sometimes complex under t
 
 In the current library tech environment, in order to show all these services to a user, multiple sources of information likely need to be consulted. 
 
-A prime source of information is of course your local link resolver knowledge base product. However, many of us have information relevant to specific item services which in the 'catalog' but not in the link resolver knowledge base. 
+A prime source of information is of course your local link resolver knowledge base product. However, many of us have information relevant to specific item services which are in the local 'catalog' database but not in the link resolver knowledge base. 
 
 There are other sources of information which are not local at all -- for instance, finding out if there is a full text copy in Google Books, Internet Archive, or HathiTrust; or if there is a limited preview from Amazon.  You likely haven't loaded all this information about third party free resources in the local catalog (it's not entirely clear how to do so in a standard machine-accessible way), and you shouldn't need to in order to advertise them to users. 
 
