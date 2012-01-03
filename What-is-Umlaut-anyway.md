@@ -89,6 +89,8 @@ I embed Umlaut services into item detail pages on my catalog and federated searc
 
 One easy way to see what Umlaut can do is to use [Google Scholar](http://scholar.google.com/), setting an Umlaut implementer institution as a "Library Links" [preference](http://scholar.google.com/scholar_preferences).  My own institution is "Johns Hopkins University" -- check that as a preference, now search for things on Google Scholar, and click on the "Find It @ JH" link to be redirected to Umlaut. Try it for both article and monograph hits. Look for the more subtle 'Find It @ JH' link in the row of links underneath a hit as well as as the prominent right-column link. 
 
+You can also just go ahead and install Umlaut, point it at your SFX, possibly configure other services that require API keys, and see what you think: [[Installation]]
+
 ## Why not just use SFX?
 
 Some people who already have the SFX OpenURL link resolver product, ask: _okay, but why not just trick SFX out to do all these things, it's very customizable, you probably could_. 
