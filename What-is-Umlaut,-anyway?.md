@@ -29,6 +29,8 @@ One of the most important services for most environments is full text availabili
 
 Or anything else an Umlaut service plugin is written for. Umlaut provides a plugin architecture to make it easy to add additional sources of information. See [Writing a Service Plugin]. 
 
+Umlaut has a somewhat sophisticated (and unfortunately sometimes complex under the hood) architecture allowing services to be executed concurrently in waves, to try to minimize user wait time even when consulting many external sources. 
+
 ### Just In Time
 
 In the current library tech environment, in order to show all these services to a user, multiple sources of information likely need to be consulted. 
@@ -40,3 +42,25 @@ There are other sources of information which are not local at all -- for instanc
 Umlaut has no 'knowledge base' of it's own -- instead it calls out to other sources, using APIs, to determine service availability. Including local knowledge bases (catalog, link resolver), and third party remote knowledge bases (Amazon, Google, etc).  Umlaut gets this information 'just in time', 'on demand', as a request for a particular item of interest comes in. 
 
 Any source that has a suitable API, an Umlaut service plug-in can be written for. 
+
+### OpenURL input
+
+Umlaut takes it's input (citations described in a machine-actionable way) as an [OpenURL](http://www.niso.org/standards/z39-88-2004), specifically an OpenURL using one of the 'traditional' scholarly item formats. (*:book, *:journal and *:dissertation from the [registered metadata formats](http://alcme.oclc.org/openurl/servlet/OAIHandler?verb=ListRecords&metadataPrefix=oai_dc&set=Core:Metadata+Formats))
+
+OpenURL is not neccesarily a format I advocate. As a standard, I think it ended up over-abstracted and over-engineered and difficult to work with in 1.0. 
+
+In part, Umlaut uses OpenURL because of it's legacy (and still important use case) as a front-end for an OpenURL link resolver knowledge base, it lessens impedence to use the same input schema for Umlaut as a link resolver it will talk to. 
+
+But OpenURL also comes with a huge 'external' advantage -- the large installed base of platforms that support linking out to a local institutional OpenURL resolver...
+
+### HTML Interface
+
+Most libraries (at least academic), already have a whole bunch of third party sites generating OpenURL links pointing to a local institutional service. You can point all these to an Umlaut installation instead to make Umlaut the 'front door' to your libraries services for items identified elsewhere. 
+
+This is exactly what Umlaut is for. (You can change OpenURL base url configuration at every service, or just change your DNS so the already registered URL points at Umlaut now). 
+
+### APIs, Aggregation Again
+
+Once you have Umlaut aggregating 'just in time' specific item services from multiple sources, one starts to realize that there are other interfaces where known items with machine-actionable descriptions exist, and you might want to embed these aggregated services there. 
+
+Umlaut has a suite of API's to make this possible.  There exists an XML/JSON [API] that delivers everything in an Umlaut response
