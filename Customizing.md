@@ -38,11 +38,21 @@ Create a file in your local `./app/assets/stylesheets`, any name you want but en
 
 You could use other CSS background position attributes and change the height if you want a bit of space around your image.     
 
+You could also turn off Umlaut stock CSS entirely by removing the `require umlaut` line from your local `./app/assets/stylesheets/application.css`, but then you'd have to provide a lot of CSS yourself to have Umlaut elements display usably. 
+
 ## Local Rails layout
 
 A Rails 'layout' is a wrapper template providing standard HTML wrapper markup, headers, footers, etc. By default, Umlaut pages use a built-in Umlaut layout inside Umlaut gem source at `./app/views/layouts/umlaut.html.erb`. 
 
 If you need more customization than you can get from CSS alone (custom navbar, removing or altering layout of permalink url, etc), you can provide your own local layout file instead. 
+
+Your default Rails app already includes a helper at `./app/views/layouts/application.html.erb`, you can start there, but you'll want to include a few things from the standard umlaut helper to get full functionality. See the source:
+
+* Wrap the `yield` in a div with classes "umlaut container" for umlaut stock CSS to apply properly. 
+
+Then in your local `./app/controllers/umlaut_controller.rb`, set:
+
+    
 
 ## 'Section' configuration
 
