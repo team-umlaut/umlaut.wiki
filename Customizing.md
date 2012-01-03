@@ -42,7 +42,7 @@ You could also turn off Umlaut stock CSS entirely by removing the `require umlau
 
 ## Local Rails layout
 
-A Rails 'layout' is a wrapper template providing standard HTML wrapper markup, headers, footers, etc. By default, Umlaut pages use a built-in Umlaut layout inside Umlaut gem source at `./app/views/layouts/umlaut.html.erb`. 
+A [Rails 'layout'](http://guides.rubyonrails.org/layouts_and_rendering.html) is a wrapper template providing standard HTML wrapper markup, headers, footers, etc. By default, Umlaut pages use a built-in Umlaut layout inside Umlaut gem source at `./app/views/layouts/umlaut.html.erb`. 
 
 If you need more customization than you can get from CSS alone (custom navbar, removing or altering layout of permalink url, etc), you can provide your own local layout file instead. 
 
