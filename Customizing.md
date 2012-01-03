@@ -37,6 +37,8 @@ Create a file in your local `./app/assets/stylesheets`, any name you want but en
       }
 ```
 
+The `<%= %>` business is ERB (note how the file ends in .erb), allowing us to call out to a ruby function to generate an inward-pointing url to your image. 
+
 You could use other CSS background position attributes and change the height if you want a bit of space around your image.     
 
 You could also turn off Umlaut stock CSS entirely by removing the `require umlaut` line from your local `./app/assets/stylesheets/application.css`, but then you'd have to provide a lot of CSS yourself to have Umlaut elements display usably. 
