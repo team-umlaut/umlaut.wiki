@@ -31,7 +31,7 @@ One of the most important services for most environments is full text availabili
 * Metadata about the item of interest ('cited by', similar items, abstract, cover image, etc)
 
 
-Or anything else an Umlaut service plugin is written for. Umlaut provides a plugin architecture to make it easy to add additional sources of information. See [Writing a Service Plugin]. 
+Or anything else an Umlaut service plugin is written for. Umlaut provides a plugin architecture to make it easy to add additional sources of information. See [[Writing a Service Plugin]]. 
 
 Umlaut has a somewhat sophisticated (and unfortunately sometimes complex under the hood) architecture allowing services to be executed concurrently in waves, to try to minimize user wait time even when consulting many external sources, and allow some results to be shown while other results are still coming in. 
 
