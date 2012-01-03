@@ -4,7 +4,12 @@ In general, you should find the smallest, cleanest, most "surgical" way of speci
 
 You should never edit code in Umlaut gem source for purely local use, there should always be a way to customize Umlaut behavior in your local app using the standard distro un-modified gem. If there's not, we should fix/refactor Umlaut so there is.  The only reason to edit Umlaut gem code is to write something to contribute back to Umlaut as a bug fix or new feature. Or to just generally experiment and see how Umlaut works. But we recommend running an app based on a locally modified version of Umlaut -- unless you really want to create a local fork. 
 
+
 Here are some ways Umlaut can be customized by your local app. 
+
+## Configuration
+
+Umlaut's configuration generally lives in `./config/umlaut_services.yml` (for service plugins) and `./app/controller/umlaut_controller.rb` for other configuration key/values. See [[Installation]] 'configuration' section for an overview, or look in those files in your local app, generated there by umlaut installer. 
 
 ## Customize CSS
 
