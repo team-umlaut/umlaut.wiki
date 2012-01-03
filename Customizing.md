@@ -78,11 +78,10 @@ These sections are used for placing content on the HTML page, and are also used 
 
 You can customize the section configuration in UmlautController, by editing the default array to:
 * Change section titles or short description prompts for a section, eg:
-    ```ruby
         fulltext = resolve_sections.find {|s| s[:div_id] == "fulltext"}
         fulltext[:section_title] = "Digital Fulltext"
         fulltext[:section_prompt] = "Available from various sources"
-    ```
+
 
 * Delete sections entirely (prob don't need to do this, you might want to change visibility logic instead)
 * Re-order sections
