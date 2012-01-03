@@ -72,6 +72,23 @@ Note that the default layout includes some debugging links in footer already, tr
 
 ## 'Section' configuration
 
+Umlaut uses it's own system for declaratively specifying HTML sections that appear on the resolve page. This is not a standard Rails thing, it's Umlaut's invention. 
+
+These sections are used for placing content on the HTML page, and are also used for returning content from Umlaut's [[API]]s and the [[JQuery Content Utility]].
+
+You can customize the section configuration in UmlautController, by editing the default array to:
+* Change section titles or short description prompts for a section, eg:
+    ```ruby
+        fulltext = resolve_sections.find {|s| s[:div_id] == "fulltext"}
+        fulltext[:section_title] = "Digital Fulltext"
+        fulltext[:section_prompt] = "Available from various sources"
+    ```
+
+* Delete sections entirely (prob don't need to do this, you might want to change visibility logic instead)
+* Re-order sections
+* Add new sections (advanced topic, probably only needed if you are writing custom service plugins, and maybe not even then)
+* Change over configuration regarding visibility logic and others. 
+
 ## Write custom local service plugin
 
 Writing a custom local service plugin should be pretty much the same process as writing an official Umlaut distro service plugin, the source will just live in your local app instead of in shared Umlaut distro codebase.  Unless you have a local service whose functionality is really quite unique to your environment, consider contributing it back to Umlaut. 
