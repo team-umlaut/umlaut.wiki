@@ -46,7 +46,7 @@ A Rails 'layout' is a wrapper template providing standard HTML wrapper markup, h
 
 If you need more customization than you can get from CSS alone (custom navbar, removing or altering layout of permalink url, etc), you can provide your own local layout file instead. 
 
-Your default Rails app already includes a helper at `./app/views/layouts/application.html.erb`, you can start there, but you'll want to include a few things from the standard umlaut helper to get full functionality. See the source:
+Your default Rails app already includes a helper at `./app/views/layouts/application.html.erb`, you can start there, but you'll want to include a few things from the standard umlaut helper ([see source](https://github.com/team-umlaut/umlaut/blob/umlaut3dev/app/views/layouts/umlaut.html.erb)) to get full functionality:
 
 * Include `render_umlaut_head_content` in <head> section to get some automatic umlaut functionality like OpenSearch auto-discovery links. 
 * Wrap the `yield` in a div with classes "umlaut container" for umlaut stock CSS to apply properly. 
