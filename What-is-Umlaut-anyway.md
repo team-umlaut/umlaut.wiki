@@ -2,7 +2,9 @@
 
 Umlaut is software for libraries (you know the kind with books), which deals with advertising services for specific known citations. It runs as Ruby on Rails application via an engine gem. 
 
-Umlaut could be called an 'open source front-end for a link resolver', and that describes Umlaut's historical origin and one of it's prime use cases. But in using and further developing Umlaut, I've come to realize that it has a more general purpose, as a new kind of infrastructural component. 
+Umlaut could be called an 'open source front-end for a link resolver' -- Umlaut accepts requests in OpenURL format, but has no knowledge base of it's own, it can be used as a front-end for an existing knowledge base. (Currently SFX, but other plugins can be written). 
+
+And that describes Umlaut's historical origin and one of it's prime use cases. But in using and further developing Umlaut, I've come to realize that it has a more general purpose, as a new kind of infrastructural component. 
 
 Better, although a bit buzzword laden:
 
