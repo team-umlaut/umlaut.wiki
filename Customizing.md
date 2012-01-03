@@ -48,9 +48,18 @@ If you need more customization than you can get from CSS alone (custom navbar, r
 
 Your default Rails app already includes a helper at `./app/views/layouts/application.html.erb`, you can start there, but you'll want to include a few things from the standard umlaut helper to get full functionality. See the source:
 
+* Include `render_umlaut_head_content` in <head> section to get some automatic umlaut functionality like OpenSearch auto-discovery links. 
 * Wrap the `yield` in a div with classes "umlaut container" for umlaut stock CSS to apply properly. 
+* Optionally include permalink as demonstrated in stock umlaut layout. 
+* Optionally set a header and html <title> using umlaut logic as demonstrated in the umlaut stock layout. 
+* Include a 'footer' div to make current CSS apply correctly; footer div can optionally include some standard umlaut functionality, such as a 'credits' line and some debugging links, as demonstrated in the stock umlaut layout. 
 
-Then in your local `./app/controllers/umlaut_controller.rb`, set:
+
+To use a local layout, in your local `./app/controllers/umlaut_controller.rb`, set:
+
+    layout "application"
+
+Or any other named local layout. 
 
     
 
