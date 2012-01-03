@@ -59,7 +59,7 @@ But OpenURL also comes with a huge 'external' advantage -- the large installed b
 
 ### HTML Interface
 
-Most libraries (at least academic), already have a whole bunch of third party sites generating OpenURL links pointing to a local institutional service. You can point all these to an Umlaut installation instead to **make Umlaut the 'front door' to your libraries services for items identified elsewhere.**
+Most libraries (at least academic), already have a whole bunch of third party sites generating OpenURL links pointing to a local institutional service. You can point all these to an Umlaut installation instead to **make Umlaut the 'front door' to your library's services for items identified elsewhere.**
 
 This is exactly what Umlaut is for. (You can change OpenURL base url configuration at every service, or just change your DNS so the already registered URL points at Umlaut now). 
 
