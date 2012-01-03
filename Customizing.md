@@ -17,6 +17,7 @@ For instance here's how to replace the textual header with a local image. We wil
 Put your local image in, say,  `./app/assets/images/my_header.png`
 
 Create a file in your local `./app/assets/stylesheets`, any name you want but ending in `css.erb`, say `umlaut_override.css.erb`, containing:
+
       .umlaut .header h1 {
         /* hide text for visual browsers but leave readable by screen
            readers, we're going to provide a background img for visual
