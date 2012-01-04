@@ -122,12 +122,8 @@ The `<responses>` block contains 0 or more `<type_group>` blocks. Each type_grou
   <display_name>Abstract</display_name>
   <display_name_plural>Abstracts</display_name_plural>
   <complete>true</complete>
-  <response>
-     ...
-  </response>
-  <response>
-     ...
-  <response>
+  <response>...</response>
+  <response>...</response>
   ...
 </type>
 ```
