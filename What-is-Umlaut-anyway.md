@@ -73,7 +73,7 @@ A properly set up and localized Umlaut will serve just as well as the 'front doo
 
 Once you have Umlaut aggregating 'just in time' specific item services from multiple sources, one starts to realize that there are other interfaces where known items with machine-actionable descriptions exist, and you might want to embed these aggregated services there. 
 
-Umlaut has a suite of API's to make this possible.  There exists an XML/JSON [API] that delivers everything in an Umlaut response in machine-actionable format. 
+Umlaut has a suite of API's to make this possible.  There exists an XML/JSON [[API]] that delivers everything in an Umlaut response in machine-actionable format. 
 
 But what has proven more useful is instead Umlaut services which deliver _html snippets_, individual chunks of HTML representing sections in an Umlaut page.  These complete HTML sections can then be placed onto a web page of another application. 
 
