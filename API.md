@@ -93,11 +93,11 @@ This block provides information on the internal service plug-ins involved in thi
 
 `<status>` can be one of:
 
-* in_progress : Currently executing
-* queued : Background service which is queued up, but not yet running. 
-* succesful : completed succesfully (may or may not have generated any responses)
-* failed_fatal:  A fatal error condition was encountered, for instance a bug in Umlaut code. 
-* failed_temporary: An error condition was encountered, but Umlaut _may_ try to run the service again, the error was not fatal, for instance an external service timed out. 
+* `in_progress` : Currently executing
+* `queued` : Background service which is queued up, but not yet running. 
+* `succesful` : completed succesfully (may or may not have generated any responses)
+* `failed_fatal`:  A fatal error condition was encountered, for instance a bug in Umlaut code. 
+* `failed_temporary`: An error condition was encountered, but Umlaut _may_ try to run the service again, the error was not fatal, for instance an external service timed out. 
 
 These constants are defined in app/models/dispatched_service.rb
 
