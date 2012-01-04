@@ -39,6 +39,8 @@ Umlaut aggregates all these services in a single place,  and can also embed all 
 
 Umlaut has a somewhat sophisticated (and unfortunately sometimes complex under the hood) architecture allowing services to be executed concurrently in waves, to try to minimize user wait time even when consulting many external sources, and allow some results to be shown while other results are still coming in. 
 
+*note*: To really utilize Umlaut, you're going to want a service plugin to your OPAC/ILS with physical availability and document delivery. Umlaut only comes with built in services for a very limited set of OPAC/ILS however, at present. You'll prob have to write one. [[Writing a Service Plugin]]
+
 ### Just In Time
 
 In the current library tech environment, in order to show all these services to a user, multiple sources of information likely need to be consulted. 
