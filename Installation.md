@@ -2,7 +2,7 @@
 
 Umlaut is a ruby gem (re-useable library) that functions as a Rails engine. 
 
-This guide includes as an audience people newish to ruby. 
+This guide includes as an audience people newish to ruby. Installation and Getting Started. 
 
 ## Umlaut is an engine gem
 
