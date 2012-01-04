@@ -28,7 +28,9 @@ Umlaut continues to run services in the background that can generate responses a
 
 ### in_progress
 
-An `<in_progress> block will be present if and only if  `<complete>` is `false`.  It provides information on completion status, and how to refresh the response for more information prepared in the background. For more information, see the documentation in [[Data API Response]], the block is the same here.
+An `<in_progress>` block will be present if and only if  `<complete>` is `false`.  It provides information on completion status, and how to refresh the response for more information prepared in the background. For more information, see the documentation in [[Data API Response]], the block is the same here.
+
+Among other things, it includes a URL you should use to call back for a more complete response as Umlaut's resolution progresses. 
 
 
 ### html_section
