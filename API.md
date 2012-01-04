@@ -92,6 +92,7 @@ This block will only be present when `<complete>` is `false`.
 This block provides information on the internal service plug-ins involved in this Umlaut request, and what their status is. In most cases, an API client will not need this information. 
 
 `<status>` can be one of:
+
 * in_progress : Currently executing
 * queued : Background service which is queued up, but not yet running. 
 * succesful : completed succesfully (may or may not have generated any responses)
