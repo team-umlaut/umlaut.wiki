@@ -1,4 +1,6 @@
-Umlaut has a full http API response for a /resolve action, containing pretty much all the information there is about the request, in XML or JSON. 
+Umlaut has a full http API response for a `/resolve action`, containing pretty much all the information there is about the request, in XML or JSON. 
+
+*note*: The JSON version is a bit wonky, as internally we start with XML and automatically convert to JSON. If I were to start over, I'd start with JSON, and convert to simpler attribute-less XML instead. 
 
 However, for most cases, this is overkill, and you probably want the [[HTML Snippet Response API]], or the [[JQuery Content Utility]].  But if you really do want the full API response, read on. 
 
@@ -158,13 +160,5 @@ You should instead use the `<umlaut_passthrough_url>` element. This will contain
 When this URL is accessed, Umlaut will **redirect** the user to the actual destination--after calculating that destination, and applying any proxy or other filters, etc. In some cases it may end up redirecting to the same destination as `<url>`, but in other cases it may be somewhat different, or may work even if `<url>` was not present.
 
 **Please use the umlaut_passthrough_url for linking.**
-
-## Complete Example Responses
-
-### In Progress: XML
-
-
-
-
 
 
