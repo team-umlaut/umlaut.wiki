@@ -100,7 +100,7 @@ This block provides information on the internal service plug-ins involved in thi
 
 These constants are defined in app/models/dispatched_service.rb
 
-If the `<status>` is `failed_fatal` or `failed_temporary`, there may be error information in an <exception_info> block.
+If the `<status>` is `failed_fatal` or `failed_temporary`, there may be error information in an `<exception_info>` block.
 
 ```xml
       <status>failed_temporary</status>
