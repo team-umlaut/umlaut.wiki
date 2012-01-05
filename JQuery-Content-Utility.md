@@ -167,7 +167,7 @@ Complete on a given section is called after there are no more updates for that s
 ```
 
 
-### HtmlUpdate.complete(updater_obj) ====
+### HtmlUpdate.complete(updater_obj)
 
 ```javascript
   updater.complete = function() {
