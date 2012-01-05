@@ -45,13 +45,13 @@ What are the downsides?
 
 So you're not an Umlaut committer, but you'd like to submit a change back to Umlaut. 
 
-[Fork in github](http://help.github.com/fork-a-repo/), create a new "feature" branch in your forked github, and commit your changes there. 
+* [Fork in github](http://help.github.com/fork-a-repo/), create a new "feature" branch in your forked github, and commit your changes there. 
 
-Then submit a [github pull request](http://help.github.com/send-pull-requests/) back to Umlaut.  See also http://www.mikeball.us/blog/how-to-contribute-to-a-project-hosted-on-github
+* Then submit a [github pull request](http://help.github.com/send-pull-requests/) back to Umlaut.  See also http://www.mikeball.us/blog/how-to-contribute-to-a-project-hosted-on-github
 
-Small single purpose pull requests are better than massive conglomerations. If you need massive changes, try to break them into steps and submit pull requests for smaller changes at a time. 
+* Small single purpose pull requests are better than massive conglomerations. If you need massive changes, try to break them into steps and submit pull requests for smaller changes at a time. 
 
-Please feel free to ask for feedback on the umlaut listserv on your general approach before embarking on a massive change, to make sure you're working in a direction likely to be accepted. 
+* Please feel free to ask for feedback on the umlaut listserv on your general approach before embarking on a massive change, to make sure you're working in a direction likely to be accepted. 
 
 Once you've contributed a quality change or two to Umlaut, odds are we'll make you a committer. 
 
