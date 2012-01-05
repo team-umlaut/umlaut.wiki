@@ -146,12 +146,15 @@ Similar to `before_update`, but called after the html has been placed in the DOM
 ```javascript
    updater.add_section_target({umlaut_section_id: "fulltext", selector:"#my_fulltext", 
             after_update: function(html, count) {
+               // assume we're inserting this on the page in a div.something that
+               // is hidden. Show that div if we have non-zero responses included
+               // in the snippet. 
                if (count !=0 ) {
                  $(html).closest("div.something").show();
                }
             }
    });
-```javascript
+```
 
 
 ### SectionTarget.complete(target_obj)
