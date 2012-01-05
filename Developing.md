@@ -6,7 +6,21 @@ Or you may just want to explore the source and maybe even edit it experimentally
 
 (**Please note:** You can edit Umlaut code to contribute a patch back to Umlaut, or experimentally. But you should not need to run your application live against locally edited Umlaut source code. If you do so, you have locally forked Umlaut, and it will make upgrading to future versions of Umlaut difficult. It should be possible to make any local changes you need with local configuration or over-rides located in your local app. If there's something that needs to be easier... well, that's indeed a reason to fix Umlaut to make it easier and contribute your fix back to Umlaut!)
 
+So ordinarily when you install Umlaut into a local app, the actual Umlaut source is off in your system (or rvm, etc) gem repository, which is not a place you'd want to edit it. 
 
+You can use git to check out a copy of Umlaut source wherever you want from your github repo. But Umlaut's a gem, you can't actually run it to test it. How do you run an application against an arbitrary local umlaut version in your file system?
+
+Two ways:
+
+*   In any arbitrary umlaut-using local app, you can simply point it to a local checkout of Umlaut in the app's Gemfile, using the :path option. Relative paths are fine. 
+
+    gem 'umlaut', :path => '../umlaut'
+
+    You wouldn't want to actually deploy or run an app in production like this, it's best to deploy against actual released versions of Umlaut. But for testing and experimentation and development. 
+
+*   The umlaut source comes with a very basic dummy app in `./test/dummy`.  There's no database.yml though. Create one, pointing to a local mysql database, run `rake db:migrate`, and you can just start the dummy app running against the checkout of umlaut in the directory that contains it. Edit the `./config/umlaut_services.yml` if you want, etc. 
+
+    This dummy app was actually created by the `rails plugin new` generator for purpose of running automated tests against, see below. 
 
 
 ## Testing
