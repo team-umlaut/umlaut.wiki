@@ -179,6 +179,7 @@ Complete on a given section is called after there are no more updates for that s
 
 For clarity, this example has some javascript source inline in a <script> tag, the code that specifies how content is to be loaded. That javascript code could of course instead be in an external js file referenced by a script src.
 
+
 ```html
 <html>
 
@@ -282,6 +283,7 @@ jQuery(function($) {
   });
 </script>
 
+
 </head>
 
 <body>
@@ -292,6 +294,7 @@ jQuery(function($) {
 <div class="my_full_text">
 Replace me.
 </div>
+
 
 <h2>More Stuff</h2>
 <div class="stuff">
@@ -304,7 +307,5 @@ This will be shown only if it actually contains content.
 
 </body>
 
-
 </html>
 ```
-
