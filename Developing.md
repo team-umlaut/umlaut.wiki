@@ -11,9 +11,9 @@ Or you can just
 
 So you're not an Umlaut committer, but you'd like to submit a change back to Umlaut. 
 
-Fork in github, create a new "feature" branch in your forked github, and commit your changes there. 
+[Fork in github](http://help.github.com/fork-a-repo/), create a new "feature" branch in your forked github, and commit your changes there. 
 
-Then submit a github pull request back to Umlaut.  
+Then submit a [github pull request](http://help.github.com/send-pull-requests/) back to Umlaut.  See also http://www.mikeball.us/blog/how-to-contribute-to-a-project-hosted-on-github
 
 Small single purpose pull requests are better than massive conglomerations. If you need massive changes, try to break them into steps and submit pull requests for smaller changes at a time. 
 
