@@ -25,6 +25,6 @@ Add this to an environment file, such as ./environments/development.rb
 
 ```ruby
 config.active_record.logger = nil
-```ruby
+```
 
 
