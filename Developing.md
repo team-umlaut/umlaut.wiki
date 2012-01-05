@@ -14,7 +14,7 @@ Two ways:
 
 *   In any arbitrary umlaut-using local app, you can simply point it to a local checkout of Umlaut in the app's Gemfile, using the :path option. Relative paths are fine. 
 
-    gem 'umlaut', :path => '../umlaut'
+        gem 'umlaut', :path => '../umlaut'
 
     You wouldn't want to actually deploy or run an app in production like this, it's best to deploy against actual released versions of Umlaut. But for testing and experimentation and development. 
 
