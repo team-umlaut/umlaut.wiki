@@ -3,7 +3,7 @@ So you want to write code in Umlaut gem itself.
 First, note that you may not have to for localization. The most common thing you'd want to do is add a new Service Plugin. You can add a new service plugin solely in your local app, and reference it in your umlaut_services.yml.  However, if it's possibly useful to someone else, it would be great if you contributed it back to Umlaut, 
 
 
-# Releasing an Umlaut gem
+## Releasing an Umlaut gem
 
 Generally only done by project lead or what have you. Needs to have permissions set on rubygems for the `umlaut` gem. 
 
