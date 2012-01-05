@@ -55,7 +55,7 @@ Currently, expand/contract toggles are actually the only js behavior supported o
 
 Now we start with the code you actually write to specify how to place Umlaut content on the page. 
 
-This code can be directly on the page in a <script> tag, or somewhere else referenced by a <script> tag, just ordinary javascript here. 
+This code can be directly on the page in a `<script>` tag, or somewhere else referenced by a `<script>` tag, just ordinary javascript here. 
 
 You need to instantiate an Umlaut.HtmlUpdater, and tell it your Umlaut base url, and a context object key-encoded-value query parameter string. If you already have an OpenURL link on the page, it may be convenient to pull the context object out of that, see Complete Example below. 
 
