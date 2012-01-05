@@ -7,7 +7,7 @@ The helper will update your page at DOM locations you specify (via JQuery select
 
 ## Requirements
 
-* You need to have the ability to add html <script> tags referencing external js files to the page you'd like to Embed Umlaut content in. 
+* You need to have the ability to add html `<script>` tags referencing external js files to the page you'd like to Embed Umlaut content in. 
 
 * You also need to be able to somehow make an OpenURL Context Object representing the thing you'd like to load Umlaut content for, and pass this to the Javascript.  If an OpenURL link is already on your HTML somewhere, Javascript can easily pull the 'context object' out of this (see example). 
 
