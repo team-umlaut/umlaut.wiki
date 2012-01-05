@@ -16,7 +16,7 @@ Set to "false" to override umlaut's configuration for conditionally skipping the
 
 Set to the name(s) of Umlaut service types (comma delimited), to force menu skipping (direct linking) for the first response found from any of the service types named. 
 
-## umlaut.response_format===
+## umlaut.response_format
 
 Generally used for API requests, value can be "xml", "json", or "jsonp". In case of jsonp, umlaut.jsonp=jsFunctionName can be used to determine the js function name that will be generated with the [jsonp output](http://ajaxian.com/archives/jsonp-json-with-padding)
 
