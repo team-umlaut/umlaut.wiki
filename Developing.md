@@ -11,6 +11,22 @@ Or you may just want to explore the source and maybe even edit it experimentally
 
 ## Testing
 
+## Release a service plugin in a seperate gem?
+
+Umlaut comes with a bunch of service plugins included. 
+
+You/we could instead release one or more service plugins as _seperate_ gems, that depend on Umlaut. A user would need to install the umlaut_crazy_service gem, and then they'd have access to service plugin same as anything else. No special magic, the seperate gem just needs to depend on umlaut in it's gemspec, and include a class defining a service per Umlaut conventions. 
+
+Why might you want to do this?
+
+* The service has a lot of dependencies that we don't want core umlaut to need to depend on
+* You want to be able to release updates to the service plugin on it's own release schedule, not tied to updates of umlaut. 
+* You want to control the service yourself and do whatever you want with it, not subject to other umlaut developers ideas. Or you want/need to release it under a different license. 
+
+What are the downsides?
+
+* A bit more apparatus to work with as a developer, a bit more confusing as a developer (not so much as a user), a bit more work to make sure the independent gem keeps working with Umlaut as umlaut evolves, keep track of what versions of Umlaut your independent gem works with, etc. 
+
 ## Submitting a change
 
 So you're not an Umlaut committer, but you'd like to submit a change back to Umlaut. 
