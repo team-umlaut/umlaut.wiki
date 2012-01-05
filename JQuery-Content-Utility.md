@@ -82,7 +82,7 @@ In the simplest case, you can simply supply an umlaut section in the "umlaut_sec
 
 The exact umlaut sections available may depend on your Umlaut configuration (resolve_sections config key, see SectionRenderer and UmlautConfigurable). 
 
-The selector argument can actually be any JQuery selector. By default, the first item on the page that matches this selector will have it's content entirely replaced by the specified umlaut section. However, you can also supply a "position" argument of "before", "after", "append", or "prepend", and the umlaut section will instead be inserted before or after the element matching your selector, or prepended or appended to the element's children. 
+The selector argument can actually be any JQuery selector. By default, the first item on the page that matches this selector will have it's content entirely replaced by the specified umlaut section. However, you can also supply a `position` argument of `before`, `after`, `append`, or `prepend`, and the umlaut section will instead be inserted before or after the element matching your selector, or prepended or appended to the element's children. 
 
 ```javascript
   updater.add_section_target({ 
