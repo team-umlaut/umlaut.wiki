@@ -23,7 +23,34 @@ Two ways:
     This dummy app was actually created by the `rails plugin new` generator for purpose of running automated tests against, see below. 
 
 
-## Testing
+## (Automated) Testing
+
+Sorry, Umlaut doesn't contain much in the way of automated testing, and what is there may or may not be passing. This is unfortunate, we know. 
+
+This situation comes about through a combination of: Umlaut's long history, including beginnings with no tests and many major architectural (such as through Rails versions since 1.x!) that broke the tests that were there; general developer laziness; and some genuine difficulty in figuring out how to easily test something like Umlaut that relies on so many localized external services (Umlaut doesn't do much at all by itself, it just calls out to various things that are local or require private API keys). 
+
+Nevertheless, we'd love to have some better test coverage. So we can't say that tests are really required for commits, but they're definitely a good idea. 
+
+### Dummy app
+
+We used rails 3.1 `rails plugin new` generator to create a gem plugin skeleton for Umlaut. One thing this did was create a `./test/dummy` dummy app in umlaut source. This is meant for running tests against. Tests you write in `/test/*` will run against the dummy app. The dummy app can have configuration customized (with those changes committed) if needed to exersize certain features (although changing config 'live' and temporarily in a test itself would be preferable where feasible). 
+
+The dummy app doesn't have a `database.yml`, you'll need to add one pointing at a local mysql (not sqlite3, umlaut won't work against sqlite3). 
+
+### Test::Unit/Minitest please
+
+Please use straight Test::Unit and/or Minitest.  Please do not use rspec, cucumber, etc. Put tests in `./test`.  There's already a `rake test` to run all tests. 
+
+### Tests should pass for everyone
+
+Tests should pass for everyone with a straight umlaut checkout without modifying any files but adding a database.yml. 
+
+Please don't add tests that raise or fail without a private API key or access to a private server. Exactly how to do this is unclear. The [VCR](https://github.com/myronmarston/vcr) gem may come in handy, but we haven't tried it much yet -- potentially, you could use VCR to record HTTP responses run against private/authenticated services, but then store them in the dummy app (commit to repo), so other people can run tests against those 'mock' responses.  We'd want to figure out a way for someone with access to the neccesary third party platforms to choose to run against 'live' too (for only specified services?) (and then commit the new versions of the responses back to repo if they want). There's some stuff to figure out, yeah. 
+
+If you really must write tests that require private api keys or access to private servers to pass, then I guess that's better than no tests at all, but figure out a way to:
+
+* clearly document where the developer should put those private api keys or local server URLs to get tests to pass. 
+* Keep from interfering with running the rest of the test suite for a developer who does not have that private information filled out. Ideally tests that require it would output a clear 'skipped' or 'pending' message (explaining what needs to be configured to run them_ rather than failing. In no cases should they raise exceptions in such a way that prevents the rest of the test suite from continuing. 
 
 ## Release a service plugin in a seperate gem?
 
