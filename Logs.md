@@ -12,7 +12,7 @@ Unfortunately, Rails by default does not actually include the severity of logged
 
 You can install the Rails gem jrochkind wrote, https://github.com/jrochkind/formatted_rails_logger, to have Rails log with severity. 
 
-Then you might want to periodically grep your log file for ERROR|WARN|FATAL to see if there are any problems going on you should know about. 
+Then you might want to periodically grep your log file for `ERROR|WARN|FATAL` to see if there are any problems going on you should know about. 
 
 (TODO: We could hypothetically write an admin interface which shows you any recent failed service executions, as failed services are also recorded in the database dispatched_services table (staying there until that table is purged by nightly_maintenance task).  Is there interest? )
 
