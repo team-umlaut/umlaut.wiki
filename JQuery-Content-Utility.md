@@ -27,7 +27,7 @@ If JQuery isn't already loaded on the page, you need to load it. The Google CDN 
   <script type="text/javascript">
       jQuery.noConflict();
   </script>
-```html
+```
 
 
 
