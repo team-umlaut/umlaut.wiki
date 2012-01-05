@@ -177,7 +177,7 @@ Complete on a given section is called after there are no more updates for that s
 
 # Complete Example
 
-For clarity, this example has some javascript source inline in a <script> tag, the code that specifies how content is to be loaded. That javascript code could of course instead be in an external js file referenced by a script src.
+For clarity, this example has some javascript source inline in a `<script>` tag, the code that specifies how content is to be loaded. That javascript code could of course instead be in an external js file referenced by a script src.
 
 
 ```html
