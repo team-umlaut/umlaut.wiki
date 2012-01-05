@@ -179,6 +179,7 @@ Complete on a given section is called after there are no more updates for that s
 
 For clarity, this example has some javascript source inline in a `<script>` tag, the code that specifies how content is to be loaded. That javascript code could of course instead be in an external js file referenced by a `<script src="url">`.
 
+You should be able to save this entire example in a file, replace $UMLAUT_BASE with the base url for an Umlaut installation, and have a working example. 
 
 ```html
 <html>
