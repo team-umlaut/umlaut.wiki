@@ -1,7 +1,25 @@
 So you want to write code in Umlaut gem itself. 
 
-First, note that you may not have to for localization. The most common thing you'd want to do is add a new Service Plugin. You can add a new service plugin solely in your local app, and reference it in your umlaut_services.yml.  However, if it's possibly useful to someone else, it would be great if you contributed it back to Umlaut, 
+First, note that you may not have to for localization. The most common thing you'd want to do is add a new Service Plugin. You can add a new service plugin solely in your local app, and reference it in your umlaut_services.yml.  However, if it's possibly useful to someone else, it would be great if you contributed it back to Umlaut, and that would require editing Umlaut source. 
 
+Or you can just 
+
+
+## Testing
+
+## Submitting a change
+
+So you're not an Umlaut committer, but you'd like to submit a change back to Umlaut. 
+
+Fork in github, create a new "feature" branch in your forked github, and commit your changes there. 
+
+Then submit a github pull request back to Umlaut.  
+
+Small single purpose pull requests are better than massive conglomerations. If you need massive changes, try to break them into steps and submit pull requests for smaller changes at a time. 
+
+Please feel free to ask for feedback on the umlaut listserv on your general approach before embarking on a massive change, to make sure you're working in a direction likely to be accepted. 
+
+Once you've contributed a quality change or two to Umlaut, odds are we'll make you a committer. 
 
 ## Releasing an Umlaut gem
 
