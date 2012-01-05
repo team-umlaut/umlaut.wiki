@@ -185,13 +185,15 @@ For clarity, this example has some javascript source inline in a `<script>` tag,
 
 <head>
   
-  <script type="text/javascript" src="$UMLAUT_BASE/javascripts/jquery/jquery-1.4.2.min.js"></script>
+  <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js"></script>
   <script type="text/javascript">
-     jQuery.noConflict();
+    jQuery.noConflict();
   </script>
   
-  <script type="text/javascript" src="$UMLAUT_BASE/javascripts/jquery/umlaut/update_html.js"></script>
+  <!-- load the Umlaut.HtmlUpdater object-->
+  <script type="text/javascript" src="$UMLAUT_BASE/assets/umlaut/update_html.js"></script>
   
+  <!--load Umlaut JS behaviors for HTML snippets we might place in page -->
   <script type="text/javascript" src="$UMLAUT_BASE/js_helper/loader"></script>
 
 <script type="text/javascript">
