@@ -122,8 +122,11 @@ There is currently also one callback on the HtmlUpdater as a whole, for when the
     selector: ".sidebar", 
     position: "append", 
     before_update: function(html, count) {
+     //hide the section heading on the snippet, we don't want it
      $(html).find(".section_heading h3").hide();
 
+     //add the snippet to page only if there are more than zero
+     // SearchResponses included
      return (count > 0);
     }
   });
