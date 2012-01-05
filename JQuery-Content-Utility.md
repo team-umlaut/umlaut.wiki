@@ -39,7 +39,7 @@ If JQuery isn't already loaded on the page, you need to load it. The Google CDN 
 
 
 
-=== Optionally, load Umlaut Javascript UI Behaviors ===
+## Optionally, load Umlaut Javascript UI Behaviors
 
 HTML loaded in by the HtmlUpdater may include javascript behaviors when displayed in Umlaut, such as expand/contract toggles.   You can choose to load JS files providing those behaviors into your local app. If you don't, certain links will degrade to linking out to Umlaut, but everything should still work fine. 
 
