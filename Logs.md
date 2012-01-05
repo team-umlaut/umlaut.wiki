@@ -17,7 +17,7 @@ Then you might want to periodically grep your log file for ERROR|WARN|FATAL to s
 (TODO: We could hypothetically write an admin interface which shows you any recent failed service executions, as failed services are also recorded in the database dispatched_services table (staying there until that table is purged by nightly_maintenance task).  Is there interest? )
 
 
-## Turn off database logging in development==
+## Turn off database logging in development
 
 The database logging turned on in development is rather verbose. It's by default not present in a production environment, but sometimes you want to turn it off in development so you can examine the other logging, such as umlaut's own service logging. 
 
