@@ -127,7 +127,7 @@ There is currently also one callback on the HtmlUpdater as a whole, for when the
      return (count > 0);
     }
   });
-```javascript
+```
 
 
 Called before the Umlaut html is actually on the page, you can use it to modify the HTML before it gets added to the page. `count` is a JS integer count of how many items are included in the section; sometimes you may wish to hide the whole section from the page if there are 0 items; returning `false` from before_update will cause the HtmlUpdater to *not* place the block on the page. 
