@@ -4,6 +4,7 @@ An Umlaut service plugin (sometimes called a 'service adapter' or just a 'servic
 * Add a *ServiceResponse*, representing a unit of content to deliver to the user. 
 
 Examples of service plugins bundled with Umlaut:
+
 * Amazon: Consult Amazon for isbn in Referent, enhance local citation with author/title if needed, add ServiceResponses for links to 'search inside', 'limited preview', and/or link to Amazon page. 
 * SFX: Send incoming OpenURL on to SFX, look at SFX XML api response in order to enhance umlaut referent and add ServiceResponses for some or all of SFX responses. 
 * Scopus:  Look up doi, or author/article/journal citation info in Scopus API, add ServiceResponse for "X articles cite this", linking to Scopus "cited by" page, with "X" filled in to proper number. 
