@@ -16,7 +16,7 @@ So let's get to what a Service plugin looks like.
 
 At the moment, a Service plugin must sub-class [Service](http://rubydoc.info/github/team-umlaut/umlaut/master/Service). It should implement a #service_types_generated method returning an array of string ServiceTypeValues (see Umlaut service_types.yml for list of service types) for the types of ServiceResponses this plugin might return. 
 
-The config parameters set in the umlaut_services.yml file will be set as instance variables in the instantiated object of your class. You can implement #initialize(), and set default values before or after calling #super. 
+The config parameters set in the umlaut_services.yml file will be set as instance variables in the instantiated object of your class. You can implement #initialize(), and set default values before or after calling #super.  Document what config keys your service takes and what they mean, you can use any arbitrary keys you want (or no keys at all). 
 
 You can also use the `required_config_params` class method to mark certain umlaut_services.yml config parameters as required -- Umlaut will error on startup if they're not given. 
 
@@ -50,7 +50,17 @@ class WidgetService < Service
 end
 ```
 
+A new instance of your Service class will be instantiated for every execution, so you can feel free to store state information unique to the request/execution in iVars. 
+
+You are welcome to look at existing services as models, but don't assume they are best practices, many of them are hacky old code, as Umlaut has evolved. If you see a better way to structure the code, don't feel bound to copy what's there. 
+
 # Looking at current Referent
+
+You'll generally need to look at the existing Referent to get elements of the current citation, to build a query to your external service, or even to decide if there's enough information avail to bother querying the external service. (Maybe you need an ISBN, and will do nothing without one, no prob). 
+
+The `handle(request)` invokation will pass in an Umlaut request object. 
+
+You can look at 
 
 # Enhancing Referent
 
