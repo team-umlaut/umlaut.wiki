@@ -22,6 +22,8 @@ Two ways:
 
     This dummy app was actually created by the `rails plugin new` generator for purpose of running automated tests against, see below. 
 
+**Note**: Until we cut over, Umlaut 3.x is in the github repo in `umlaut3dev` branch, master is still umlaut 2.x at the moment. 
+
 
 ## (Automated) Testing
 
