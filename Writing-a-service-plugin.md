@@ -1,0 +1,27 @@
+An Umlaut service plugin (sometimes called a 'service adapter' or just a 'service') is a plugin that, based on the current citation (the Request's *Referent*), (usually) consults an external third party service of some sort (usually over an HTTP api), and then does one or both of:
+
+* Enhance the citation metadata (_Referent_) for the current request, with additional metadata from the third party. 
+* Add a *ServiceResponse*, representing a unit of content to deliver to the user. 
+
+Examples of service plugins bundled with Umlaut:
+* Amazon: Consult Amazon for isbn in Referent, enhance local citation with author/title if needed, add ServiceResponses for links to 'search inside', 'limited preview', and/or link to Amazon page. 
+* SFX: Send incoming OpenURL on to SFX, look at SFX XML api response in order to enhance umlaut referent and add ServiceResponses for some or all of SFX responses. 
+* Scopus:  Look up doi, or author/article/journal citation info in Scopus API, add ServiceResponse for "X articles cite this", linking to Scopus "cited by" page, with "X" filled in to proper number. 
+
+A service plugin is just a ruby class in a file somewhere, that implements the right api for a service plugin. Umlaut itself comes with a bunch of service plugins in `./lib/service_adapters` in Umlaut source. When you're developing a new plugin, it can simply be in your local app, perhaps in `./lib`.  Although unless it's really of purely local interest, we hope you contribute it back to Umlaut core when it's finished enough to be useful. Alternately, service plugins could even in theory be distributed in their own seperate gems, although we haven't done that yet. See [[Developing]] for more info. 
+
+So let's get to what a Service plugin looks like. 
+
+## Service apparatus
+
+At the moment, a Service plugin must sub-class [Service](http://rubydoc.info/github/team-umlaut/umlaut/master/Service). It should implement a #service_types_generated method returning an array of string ServiceTypeValues (see Umlaut service_types.yml for list of service types) for the types of ServiceResponses this plugin might return. 
+
+The config parameters set in the umlaut_services.yml file will be set as instance variables in the instantiated object of your class. You can implement #initialize(), and set default values before or after calling #super. 
+
+You can also use the `required_config_params` class method to mark certain umlaut_services.yml config parameters as required -- Umlaut will error on startup if they're not given. 
+
+The service implements a #handle method to do it's actual work. The #handle method must return a value indicating succesful completion (or not).  Returning `true` means succesful completion (doesn't neccesarily mean the service did anything, it may have succesfully decided there wasn't enough information in the Referent to do anything). `true` is actually a shortcut for 
+
+```ruby
+class WidgetService < Service
+   def 
