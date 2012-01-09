@@ -82,10 +82,10 @@ Umlaut's got a MetadataHelper helper mix-in modules to make it easier to extract
   class WidgetService < Service
     include MetadataHelper
 
-    ....
+    #....
 
     def handle(request)
-      ...
+      #...
 
       isbn = get_isbn(request.referent)
       issn = get_issn(request.referent)
@@ -99,10 +99,10 @@ Umlaut's got a MetadataHelper helper mix-in modules to make it easier to extract
       author_query = get_search_creator(request.referent)
       title_query = get_normalized_title(request.referent) # this method has a buncha options
     
-      ...
+      #...
    end
  end
-
+```
 
 
 # Enhancing Referent
