@@ -189,7 +189,7 @@ Note how the implementation calls to #super for default handling of any ServiceR
 
 Use [nokogiri](http://nokogiri.org/) for XML parsing. (already included as Umlaut dependency)
 
-Use [multi_json](https://github.com/intridea/multi_json) MultiJson.decode for JSON parsing (don't set the MultiJson.engine in service plugin code, use whatever is already configured or default for app). (Already included as Umlaut dependency)
+Use [multi_json](https://github.com/intridea/multi_json) MultiJson.decode for JSON parsing. (Already included as Umlaut dependency)
 
 For making HTTP calls... there's too many options in ruby, I have yet to pick one as Umlaut reccommended. Do what works best for you. A library based on Net::HTTP (or raw Net::HTTP itself) is preferred, in case we eventually want to use [VCR](https://github.com/myronmarston/vcr) for testing. [HTTPClient](https://github.com/nahi/httpclient) is my own current recommendation, although it's not currently included as an Umlaut dependency. 
 
