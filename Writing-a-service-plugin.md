@@ -78,7 +78,7 @@ Values passed in an OpenURL as URI identifiers are instead available from `reque
 
 Umlaut's got a MetadataHelper helper mix-in modules to make it easier to extract what you want from a Referent, where certain things can be stored in several possible places, especially when one of them is a URI identifier. Take a look at the source (for some reason not included in generated docs as I write this). 
 
-```
+```ruby
   class WidgetService < Service
     include MetadataHelper
 
