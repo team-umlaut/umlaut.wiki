@@ -108,6 +108,27 @@ Umlaut's got a MetadataHelper helper mix-in modules to make it easier to extract
 
 # Enhancing Referent
 
+One thing you might want to do is enhance Umlaut's Referent citation with info you get from third party service. For one example, maybe the incoming OpenURL only had an ISSN.  SFX will generally provide journal title in it's response, it would be useful to enhance the Umlaut Referent with this journal title. 
+
+The #enhance_referent method on Umlaut's Referent can be used to add a key/value. By default, it will only add if no existing value exists for that key, it won't overwrite:
+
+    request.referent.enhance_referent("jtitle", sfx_metadata["journal_title"])
+
+You can pass an option to overwrite existing values too, although it ends up being something you usually don't want to do.  (sorry for the weird method signature, there's some intervening params that aren't really useful, so we just pad em with nil):
+
+   request.referent.enhance_referent("jtitle", sfx_metadata["journal_title"], nil, nil, :overwrite => true)
+
+If you're going to be calling #enhance_referent a bunch of times, some idiosyncracies with Umlaut's internal implementation interactions with multi-threaded concurrency and ActiveRecord probably make it more efficient to wrap in an ActiveRecord with_connection:
+
+```ruby
+ActiveRecord::Base.connection_pool.with_connection do
+   request.referent.enhance_referent("title", title)
+   request.referent.enhance_referent("au", author)
+   request.referent.enhance_referent("date", date)
+   #...
+end
+```
+
 # Adding ServiceResponses
 
 # Clickable links
