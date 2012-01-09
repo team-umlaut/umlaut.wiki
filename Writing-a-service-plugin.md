@@ -57,7 +57,7 @@ Use [nokogiri](http://nokogiri.org/) for XML parsing. (already included as Umlau
 
 Use [multi_json](https://github.com/intridea/multi_json) for JSON parsing. (Already included as Umlaut dependency)
 
-For making HTTP calls... there's too many options in ruby, I have yet to pick one as Umlaut reccommended. Do what works best for you. A library based on Net::HTTP (or raw Net::HTTP itself) is preferred, in case we eventually want to use VCR for testing. [HTTPClient](https://github.com/nahi/httpclient) is my own current recommendation, although it's not currently included as an Umlaut dependency. 
+For making HTTP calls... there's too many options in ruby, I have yet to pick one as Umlaut reccommended. Do what works best for you. A library based on Net::HTTP (or raw Net::HTTP itself) is preferred, in case we eventually want to use [VCR](https://github.com/myronmarston/vcr) for testing. [HTTPClient](https://github.com/nahi/httpclient) is my own current recommendation, although it's not currently included as an Umlaut dependency. 
 
 If you use additional gems not already included as an Umlaut dependency:
 
