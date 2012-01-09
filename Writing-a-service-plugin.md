@@ -9,7 +9,9 @@ Examples of service plugins bundled with Umlaut:
 * SFX: Send incoming OpenURL on to SFX, look at SFX XML api response in order to enhance umlaut referent and add ServiceResponses for some or all of SFX responses. 
 * Scopus:  Look up doi, or author/article/journal citation info in Scopus API, add ServiceResponse for "X articles cite this", linking to Scopus "cited by" page, with "X" filled in to proper number. 
 
-A service plugin is just a ruby class in a file somewhere, that implements the right api for a service plugin. Umlaut itself comes with a bunch of service plugins in `./lib/service_adapters` in Umlaut source. When you're developing a new plugin, it can simply be in your local app, perhaps in `./lib`.  Although unless it's really of purely local interest, we hope you contribute it back to Umlaut core when it's finished enough to be useful. Alternately, service plugins could even in theory be distributed in their own seperate gems, although we haven't done that yet. See [[Developing]] for more info. 
+A service plugin is just a ruby class in a file somewhere, that implements the right api for a service plugin. Umlaut itself comes with a bunch of service plugins in `./lib/service_adapters` in Umlaut source. When you're developing a new plugin, it can simply be in your local app, perhaps in `./lib`.  Although unless it's really of purely local interest, we hope you contribute it back to Umlaut core when it's finished enough to be useful. Alternately, service plugins could even in theory be distributed in their own seperate gems, although we haven't done that yet.
+
+Please be sure to see [[Developing]] wiki page for more info. 
 
 So let's get to what a Service plugin looks like. 
 
@@ -129,9 +131,59 @@ ActiveRecord::Base.connection_pool.with_connection do
 end
 ```
 
+You can also use `request.referent.add_identifier(uri)` and `request.referent.delete_identifier(uri)` to add and remove URI identifiers sent in OpenURL `rft_id`.
+
 # Adding ServiceResponses
 
+A [ServiceResponse](http://rubydoc.info/github/team-umlaut/umlaut/master/ServiceResponse) represents, generally, an element of content to be displayed to the user. Each ServiceResponse has a `type` associated with it ('fulltext', 'table_of_contents', 'holding', etc). The possible types are held in `service_type_values.yml` in umlaut source, and also generally referred to in the `resolve_sections` config declaring the page layout. 
+
+A Service plugin when executed can potentially create many ServiceResponses, of different types even. 
+
+The method used to add a ServiceResponse is `request.add_service_response` which takes a hash of key/values. 
+
+Required keys are `:service_type_value` with a service type, and :service, which you can pass `self` into, in a Service plugin. 
+
+There are some other standard keys, and some others conventional to particular service types. See the [ServiceResponse](http://rubydoc.info/github/team-umlaut/umlaut/master/ServiceResponse) generated documentation for conventional key listing. 
+
+```ruby
+request.add_service_response(
+  :service => self,
+  :service_type_value => 'fulltext',
+  :display_text => "Link to magic fulltext",
+  :notes => "Magic fulltext is magic.",
+  :url => "http://magic.example.com/magic/12345"
+)
+```
+
 # Clickable links
+
+Fulltext ServiceResponses, and many other types too, are associated with a single clickable link. 
+
+The easiest way to provide this link is to pass it in as a `:url` key when creating the ServiceResponse, as above. 
+
+However, you can also delay calculation of the destination URL until after the user has actually clicked on it. This can be used for expensive to calculate URLs (maybe require a seperate API call to some external service), or sometimes for URLs where you need some info from the submit action to calculate the destination. 
+
+For this situation, you can instead define a `#response_url` method in your Service plugin that will be called by Umlaut after a click on the ServiceResponse. You could put a base URL in `:url` in the ServiceResponse to be added onto dynamically later, although you don't have to. 
+
+For instance, here's how the HathiTrust service calculates the 'deep link' into a set of 'search inside' results, for a term entered by the user in Umlaut. 
+
+```ruby
+ # Handle search_inside
+  def response_url(service_response, submitted_params)
+    if ( ! (service_response.service_type_value.name == "search_inside" ))
+      return super(service_response, submitted_params)
+    else
+      base = service_response[:url]      
+      query = CGI.escape(submitted_params["query"] || "")
+      url = base + "&q1=#{query}"
+
+      return url
+    end
+  end
+```
+
+Note how the implementation calls to #super for default handling of any ServiceResponse that's of a type *other* than `:search_inside`. The default implementation simply sends the user to service_response[:url]. 
+
 
 # Dependencies/Conventional gems
 
