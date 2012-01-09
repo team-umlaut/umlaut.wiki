@@ -12,7 +12,7 @@ A service plugin is just a ruby class in a file somewhere, that implements the r
 
 So let's get to what a Service plugin looks like. 
 
-## Service apparatus
+# Service apparatus
 
 At the moment, a Service plugin must sub-class [Service](http://rubydoc.info/github/team-umlaut/umlaut/master/Service). It should implement a #service_types_generated method returning an array of string ServiceTypeValues (see Umlaut service_types.yml for list of service types) for the types of ServiceResponses this plugin might return. 
 
@@ -51,7 +51,7 @@ end
 ```
 
 
-## Dependencies/Conventional gems
+# Dependencies/Conventional gems
 
 Use [nokogiri](http://nokogiri.org/) for XML parsing. (already included as Umlaut dependency)
 
