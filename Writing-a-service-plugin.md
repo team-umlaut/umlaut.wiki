@@ -60,7 +60,50 @@ You'll generally need to look at the existing Referent to get elements of the cu
 
 The `handle(request)` invokation will pass in an Umlaut request object. 
 
-You can look at 
+Look at `request.referent.metadata` to get a Hash of key/values for the Referent citation. The keys are generally keys from the [OpenURL book/journal/dissertation kev formats](http://alcme.oclc.org/openurl/servlet/OAIHandler?verb=ListRecords&metadataPrefix=oai_dc&set=Core:Metadata+Formats). 
+
+At the moment, the #metadata call is slightly expensive, so call it once and store it in a var:
+
+```ruby
+  metadata = request.referent.metadata
+  metadata['atitle']
+  metadata['jtitle']
+  metadata['au']
+  metadata['aufirst']
+  metadata['spage']
+  etc
+```
+
+Values passed in an OpenURL as URI identifiers are instead available from `request.referent.identifiers`. 
+
+Umlaut's got a MetadataHelper helper mix-in modules to make it easier to extract what you want from a Referent, where certain things can be stored in several possible places, especially when one of them is a URI identifier. Take a look at the source (for some reason not included in generated docs as I write this). 
+
+```
+  class WidgetService < Service
+    include MetadataHelper
+
+    ....
+
+    def handle(request)
+      ...
+
+      isbn = get_isbn(request.referent)
+      issn = get_issn(request.referent)
+      doi  = get_doi(request.referent)
+      year = get_year(request.referent)
+      pmid = get_pmid(request.referent)
+      title_is_serial = title_is_serial?(request.referent)
+
+      # and a couple useful for getting possibly useful normalized
+      # query terms for external searches
+      author_query = get_search_creator(request.referent)
+      title_query = get_normalized_title(request.referent) # this method has a buncha options
+    
+      ...
+   end
+ end
+
+
 
 # Enhancing Referent
 
