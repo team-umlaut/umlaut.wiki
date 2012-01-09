@@ -50,6 +50,13 @@ class WidgetService < Service
 end
 ```
 
+# Looking at current Referent
+
+# Enhancing Referent
+
+# Adding ServiceResponses
+
+# Clickable links
 
 # Dependencies/Conventional gems
 
