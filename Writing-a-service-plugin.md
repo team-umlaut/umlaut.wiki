@@ -24,4 +24,28 @@ The service implements a #handle method to do it's actual work. The #handle meth
 
 ```ruby
 class WidgetService < Service
-   def 
+   required_config_param :api_key, :other_api_key
+
+   def service_types_generated
+      return ['fulltext', 'table_of_contents', 'highlighted_link']
+   end
+
+   def initialize
+     @app_name = "Some University Widget Factory" # default
+     super  # will over-write defaults
+     # normalization or validity checking of all config values could
+     # be done after super
+   end
+
+   # The argument is an Umlaut Request object representing an OpenURL request
+   # to Umlaut. It also captures things like the complete original HTTP env
+   # the request was made under. 
+   # http://rubydoc.info/github/team-umlaut/umlaut/master/Request
+   def handle(request)
+     # no-op for now
+     
+     # and return 'success'
+     return true
+   end
+end
+```
