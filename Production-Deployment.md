@@ -12,7 +12,9 @@ If you look in your `./config/database.yml`, you'll see you (potentially) have a
 
 When you ran `rake db:migrate` to create the Umlaut db schema, it by default ran under the `development` app environment. To create the app's schema in the configured production database, you set the `RAILS_ENV` env variable before running the command, like so:
 
-    RAILS_ENV=production rake db:migrate
+```bash
+RAILS_ENV=production rake db:migrate
+```
 
 * If you have installed a new version of Umlaut with new schema changes, you can run this again. 
 * But it may be tricky to do that in production with zero downtime, although it can be done with very minimal downtime. Run the migrations in the new version of the app, then immediately restart the app (see below under Passenger). 
