@@ -88,7 +88,9 @@ Some other useful stuff about passenger:
 
 Umlaut does use multi-threaded concurrency under the hood, including with ActiveRecord. This *seems* to work fine with Passenger, and probably should work fine with other deployment options, but something to be aware of. 
 
-It's not ideal or typical for Rails apps to use multi-threaded concurrency the way Umlaut does, but it still seems to jrochkind to be the best solution to Umlaut's particular problem space. 
+It's not ideal or typical for Rails apps to use multi-threaded concurrency the way Umlaut does, but it still seems to jrochkind to be the best feasible solution to Umlaut's particular problem space. 
+
+At any given point, there could be background threads running in Umlaut performing background service plugins. I am not sure if passenger restart will keep from shutting down an instance until bg threads complete, or will shut down killing bg threads.  Umlaut should be fairly tolerant of background service plugin threads dying unexpectedly. Effected requests waiting on bg responses (with spinners in UI) will time them out after configured `background_service_timeout`, and note in errors section that they've been timed out; if the request is reloaded after configured `requeue_failedtemporary_services_in`, those service plugins should be re-executed. 
 
 ## Number of instances
 
