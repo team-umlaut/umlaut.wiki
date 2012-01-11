@@ -63,13 +63,13 @@ You _would not_ want to actual deploy in production by starting with `rails serv
 
 One popular pretty easy to set up Rails production deployment mechanism is to use [Passenger](http://www.modrails.com/). 
 
-That's what jrochkind uses. 
+That's what jrochkind uses. There are certainly other ways to deploy Rails apps too, but Passenger is an easy and popular one. 
 
 Passenger is an add-on to a web server, either apache or nginx. If you already have plans for an apache server on your production host or are generally more comfortable with apache, it's fine to go with that. (that's what jrochkind uses). If you have no preference, some people find nginx to be more performant and simpler. (There's also 'passenger standalone' which basically uses an embedded nginx). 
 
 Here's the [Complete Passenger User's Guide](http://www.modrails.com/documentation/Users%20guide%20Apache.html) for apache version. 
 
-Installing passenger and setting up your app to deploy under it is pretty simple. 
+Installing passenger and setting up your app to deploy under it is fairly straightforward. 
 
 Some other useful stuff about passenger:
 
