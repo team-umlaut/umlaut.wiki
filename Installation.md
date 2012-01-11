@@ -104,7 +104,7 @@ You can now start your local Umlaut app in the standard Rails way by executing, 
     $ rails server [-p port]
 ```
 
-This is not the way you'd deploy an Umlaut app in production, but serves to test things out and ensure the app is working. 
+This is not the way you'd deploy an Umlaut app in production, but serves to test things out and ensure the app is working. See [[Production Deployment]].
 
 Here's an openurl which will (at the time of this writing) give you some results (from Internet Archive, and WorldCat Identities) even with out of the box Umlaut install without edits to default `umlaut_services.yml`.
 
