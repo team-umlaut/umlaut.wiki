@@ -4,7 +4,7 @@ We'll cover some basics of Rails 'environments', mention Passenger as one easy w
 
 # Rails environments
 
-Rails apps are set up to be run under a number of 'environments' -- by default, `development`, `test`, and `production`. See more at the [Rails Getting Started Guide](http://guides.rubyonrails.org/getting_started.html).
+Rails apps are set up to be run under a number of 'environments' -- by default, _development_, _test_, and _production_. See more at the [Rails Getting Started Guide](http://guides.rubyonrails.org/getting_started.html).
 
 ## Databases
 
