@@ -100,7 +100,13 @@ Either way, this might mean you need more running instances in your cluster (for
 
 ## Number of connections to your database
 
+Umlaut's use of concurrency with ActiveRecord, and the way ActiveRecord handles multi-threading, means that an individual app instance needs to be configured with a large number of connections to the database server in the connection pool. Configured with `pool:` key in `database.yml`, jrochkind actually uses '30'. 
 
+In a deployment environment, there will be generally multiple instances of the app running, each of which needs that number of connections. 
+
+You should ensure your mysql server is [configured to support sufficient connections](http://dev.mysql.com/doc/refman/5.5/en/too-many-connections.html). For instance, if there can be 10 umlaut instances running each with a connection pool of 30, that would require 300 connections to the mysql server (plus whatever is required by additional applications using that server). 
+
+Sorry about this. 
 
 ## Service Logging
 
