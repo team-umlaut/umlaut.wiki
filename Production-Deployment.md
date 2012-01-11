@@ -37,8 +37,6 @@ In development, for convenience, the asset pipeline compiles assets on demand, a
 
 If you run `rake assets:precompile` in your app, it will compile assets to `./public/assets`.  You can run this in your app on the production server/location, or you can run it in another location and copy `./public/assets` over to production location. (This way you wouldn't need a JS runtime at all on production server, as far as the asset pipeline is concerned). 
 
-Alternately, you can set `config.assets.compile = true` in your `./config/environments/production.rb` to tell the app that, even in production, be willing to compile assets on demand if a precompiled assets is not present. I _think_ this will be a performance hit only on _first_ time an asset is requested (basically first request to a (re-)deployed app), and subsequent requests should be the same as if you had precompiled assets. 
-
 Some people use a tool call [Capistrano](https://github.com/capistrano/capistrano/wiki) for automating Rails app deployment process, including things like precompiling assets when you deploy. jrochkind has never gotten into capistrano, finding the learning curve not worth whatever time it would save him for his relatively simple deploy process. But some people swear by it for Rails apps. 
 
 ## Testing setup under production environment
