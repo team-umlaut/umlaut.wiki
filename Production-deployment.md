@@ -4,7 +4,7 @@ We'll cover some basics of Rails 'environments', mention Passenger as one easy w
 
 # Rails environments
 
-Rails apps are set up to be run under a number of 'environments' -- by default, `development`, `test`, and `production`. 
+Rails apps are set up to be run under a number of 'environments' -- by default, `development`, `test`, and `production`. See more at the [Rails Getting Started Guide](http://guides.rubyonrails.org/getting_started.html).
 
 If you look in your `./config/database.yml`, you'll see you (potentially) have a database defined for each environment. You'd generally want a different db for development and production, not share the same db. 
 
