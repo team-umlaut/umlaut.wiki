@@ -19,4 +19,30 @@ When you ran `rake db:migrate` to create the Umlaut db schema, it by default ran
 
 ## Config
 
+As in all standard Rails apps, some environment-specific config can be found in `./config/environments/development.rb` or `./config/environments/production.rb`, respectively.  You can look in there to see how standard Rails apps are configured differently in development vs production, and change settings if desired. 
+
+(You can create your own new environment, like 'staging', pretty much simply by creating a ./config/environments/staging.rb and referencing a db in ./config/database.yml). 
+
+
+
+## Asset Pipeline
+
 ## Testing setup under production environment
+
+# Passenger
+
+restart with `touch ./tmp/restart.txt`. 
+
+passenger-status
+
+set number of instances started up. 
+
+# Umlaut-Specific Concerns
+
+number of instances
+
+database connections
+
+concurrency
+
+service logging
