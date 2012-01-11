@@ -84,12 +84,29 @@ Some other useful stuff about passenger:
 
 # Umlaut-Specific Concerns
 
-number of instances
+## Concurrency
 
-database connections
+Umlaut does use multi-threaded concurrency under the hood, including with ActiveRecord. This *seems* to work fine with Passenger, and probably should work fine with other deployment options, but something to be aware of. 
 
-concurrency
+It's not ideal or typical for Rails apps to use multi-threaded concurrency the way Umlaut does, but it still seems to jrochkind to be the best solution to Umlaut's particular problem space. 
 
-service logging
+## Number of instances
 
-nightly_maintenance
+Umlaut's requests are somewhat slow, probably mostly because an Umlaut request depends on slow external third party APIs. (But it's certainly possible some of this is Umlaut's fault in particular, perhaps with concurrency). 
+
+Either way, this might mean you need more running instances in your cluster (for instance max or min instances configured with Passenger) than you might expect for an ideal/model/typical Rails app. 
+
+## Number of connections to your database
+
+
+
+## Service Logging
+
+Umlaut outputs some unusual lines regarding tracking Service plugin execution to the logs. See [[Logs]]
+
+## Nightly maintenance
+
+Don't forget to run the nightly maintenance rake task in your production instance too. It will load a bit of data from SFX (if so configured to do so), as well as delete old un-needed data from production databases. A cronjob exec line might look like:
+
+    cd /my/installed/production/umlaut_app && RAILS_ENV=production rake umlaut:nightly_maintenance
+
