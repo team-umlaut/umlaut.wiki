@@ -29,7 +29,7 @@ In other places where you need to decide inline what to do based on environment,
 
 ## Asset Pipeline
 
-Rails 3.1+ plus apps by default use an Asset Pipeline (see [Rails Guide](http://guides.rubyonrails.org/asset_pipeline.html)) to compile/aggregate CSS and JS before delivery to the browser. 
+Rails 3.1+ plus apps by default use an Asset Pipeline (see [Rails Guide](http://guides.rubyonrails.org/asset_pipeline.html)) to compile, aggregate, and fingerprint CSS, JS, and images, before delivery to the browser. 
 
 The asset pipeline compilation process requires a JS runtime -- the `gem 'therubyracer'` line in your Gemfile is one way to make one available to the app, if there wasn't a host-installed JS runtime findable by rails. 
 
@@ -43,13 +43,44 @@ Some people use a tool call [Capistrano](https://github.com/capistrano/capistran
 
 ## Testing setup under production environment
 
+To make sure your app is functioning properly under it's "production" environment, you can test things out by running:
+
+```bash
+rails server -e production
+```
+
+from your app directory.  Except you'll need to do one thing first, in `./config/environments/production.rb` change to:
+
+```ruby
+  config.serve_static_assets =  true
+```
+
+(In a normal production deployment, you'd have a web server like apache or nginx serving static assets (images, css, js) over HTTP. Which is generally more efficient/performant than having the rails app do so. But when you start directly with `rails server`, we need to tell the rails server to do so.)
+
+You _would not_ want to actual deploy in production by starting with `rails server`, but it's a way to make sure everything is set up right that may be different in production vs development. (production db, compiled assets, etc)
+
 # Passenger
 
-restart with `touch ./tmp/restart.txt`. 
+One popular pretty easy to set up Rails production deployment mechanism is to use [Passenger](http://www.modrails.com/). 
 
-passenger-status
+That's what jrochkind uses. 
 
-set number of instances started up. 
+Passenger is an add-on to a web server, either apache or nginx. If you already have plans for an apache server on your production host or are generally more comfortable with apache, it's fine to go with that. (that's what jrochkind uses). If you have no preference, some people find nginx to be more performant and simpler. (There's also 'passenger standalone' which basically uses an embedded nginx). 
+
+Here's the [Complete Passenger User's Guide](http://www.modrails.com/documentation/Users%20guide%20Apache.html) for apache version. 
+
+Installing passenger and setting up your app to deploy under it is pretty simple. 
+
+Some other useful stuff about passenger:
+
+* One way to restart a running app deployed under passenger is by `touch ./tmp/restart.txt` in your app. Touched timestamp on restart.txt will tell Passenger to restart the app. You might want to do this after you deploy a new version, for instance. 
+
+* Passenger will start up multiple instances of your app as needed to handle load. The `passenger-status` command (may need to run with `sudo`) will give you some status information on how many processes are currently running and what they're doing. 
+
+* While Passenger will automatically start up more instances as needed, it takes time to spin up a new instance, and there is a max number of instances configured. If `passenger-status` gives you a sense of how many instances you typically need, you can set [Passenger config settings](http://www.modrails.com/documentation/Users%20guide%20Apache.html#_resource_control_and_optimization_options) to determine whether and how many instances are automatically started up even before the first request, and the maximum number of instances Passenger is willing to spin up. 
+
+* You can set up Passenger to deploy your app to a sub-uri of your web host, rather than taking over the whole web host at root URI.  See [deploying Rails to a sub uri](http://www.modrails.com/documentation/Users%20guide%20Apache.html#deploying_rails_to_sub_uri) in Pasenger apache docs. However, as of this writing (Rails 3.1.3), there is a bug in Rails where the asset pipeline won't work properly in this scenario. It's possible to locally "monkey patch" Rails in your app to work in this scenario, see for instance [this stack overflow](http://stackoverflow.com/questions/8791862/rails-asset-pipeline-sub-uri-deployment-with-path-prefix-image-tag). 
+
 
 # Umlaut-Specific Concerns
 
