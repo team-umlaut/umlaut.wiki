@@ -25,9 +25,11 @@ As in all standard Rails apps, some environment-specific config can be found in 
 
 (You can create your own new environment, like 'staging', pretty much simply by creating a ./config/environments/staging.rb and referencing a db in ./config/database.yml). 
 
-
+In other places where you need to decide inline what to do based on environment, you can check the `Rails.env` variable, which will have a string in it. For instance, maybe in config in `./app/controllers/UmlautController`.  Not ideal, but it works. 
 
 ## Asset Pipeline
+
+The Rails asset pipeline 
 
 ## Testing setup under production environment
 
@@ -48,3 +50,5 @@ database connections
 concurrency
 
 service logging
+
+nightly_maintenance
