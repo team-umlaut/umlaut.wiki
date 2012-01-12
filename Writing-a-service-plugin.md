@@ -30,7 +30,7 @@ class WidgetService < Service
    required_config_param :api_key, :other_api_key
 
    def service_types_generated
-      return ['fulltext', 'table_of_contents', 'highlighted_link']
+      return [ ServiceTypeValue['fulltext'], ServiceTypeValue['table_of_contents'], ServiceTypeValue['highlighted_link']]
    end
 
    def initialize
