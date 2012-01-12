@@ -23,7 +23,7 @@ The config parameters set in the umlaut_services.yml file will be set as instanc
 
 You can also use the `required_config_params` class method to mark certain umlaut_services.yml config parameters as required -- Umlaut will error on startup if they're not given. 
 
-The service implements a #handle method to do it's actual work. The #handle method must return a value indicating succesful completion (or not).  Returning `true` means succesful completion (doesn't neccesarily mean the service did anything, it may have succesfully decided there wasn't enough information in the Referent to do anything). `true` is actually a shortcut for 
+The service implements a #handle method to do it's actual work. The #handle method must return a value indicating succesful completion (or not), using request.dispatched.   Returning `true` means succesful completion (doesn't neccesarily mean the service did anything, it may have succesfully decided there wasn't enough information in the Referent to do anything). `true` is actually a shortcut for 
 
 ```ruby
 class WidgetService < Service
@@ -48,7 +48,7 @@ class WidgetService < Service
      # no-op for now
      
      # and return 'success'
-     return true
+     return request.dispatched(self, true)
    end
 end
 ```
