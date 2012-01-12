@@ -51,4 +51,10 @@ I am considering writing a web admin layer for viewing recent failed services wi
 
 # Service Logging
 
-TODO
+Umlaut will log when each service wave (priority) begins and ends, and elapsed time, and how long each service within a wave takes to execute. 
+
+This can be useful for jrochkind trying to investigate Umlaut performance, or for you trying to figure out if you should arrange your services in waves differently for better overall responsiveness. 
+
+By default, this is only on in development, but you can turn it on or off altogether with Umlaut config (in UmlautController), `log_service_timing [true|false]`. 
+
+It will be output with ansi terminal colors, as yellow, to make finding it in the logs easier -- by default only when Rails app standard `config.colorize_logging` is true, which is generally in development and not production. 
