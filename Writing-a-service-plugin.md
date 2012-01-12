@@ -205,4 +205,4 @@ If you use additional gems not already included as an Umlaut dependency:
 
 # Writing a Service Plugin for your ILS/OPAC
 
-Something you will want to do to maximize value of Umlaut to your users. Something that is sadly kind of complicated to do. More tips and advice coming TODO. 
+Something you will want to do to maximize value of Umlaut to your users. Something that is sadly kind of complicated to do. More tips and advice coming TODO. Ask on the listserv to encourage jrochkind to write something. 
