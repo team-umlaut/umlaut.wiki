@@ -146,13 +146,18 @@ Required keys are `:service_type_value` with a service type, and :service, which
 There are some other standard keys, and some others conventional to particular service types. See the [ServiceResponse](http://rubydoc.info/github/team-umlaut/umlaut/master/ServiceResponse) generated documentation for conventional key listing. 
 
 ```ruby
-request.add_service_response(
-  :service => self,
-  :service_type_value => 'fulltext',
-  :display_text => "Link to magic fulltext",
-  :notes => "Magic fulltext is magic.",
-  :url => "http://magic.example.com/magic/12345"
-)
+def handle(request)
+#... Note could also be in another method that has access to the request
+# passed in in #handle, you don't NEED to shove everything into one big method
+  request.add_service_response(
+    :service => self,
+    :service_type_value => 'fulltext',
+    :display_text => "Link to magic fulltext",
+    :notes => "Magic fulltext is magic.",
+    :url => "http://magic.example.com/magic/12345"
+  )
+#...
+end
 ```
 
 # Clickable links
@@ -197,3 +202,7 @@ If you use additional gems not already included as an Umlaut dependency:
 
 * For a service plugin that lives in your local app, just add those gems to your Gemfile!
 * If/when you eventually want to contribute your service back to Umlaut distro, we'd need to add those gems to Umlaut's dependencies -- or decide to distribute your service in a gem of it's own instead. 
+
+# Writing a Service Plugin for your ILS/OPAC
+
+Something you will want to do to maximize value of Umlaut to your users. Something that is sadly kind of complicated to do. More tips and advice coming TODO. 
