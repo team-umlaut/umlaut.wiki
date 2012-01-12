@@ -27,6 +27,28 @@ Add this to an environment file, such as ./environments/development.rb
 config.active_record.logger = nil
 ```
 
+# Service Errors reported in Web interface
+
+If a service fails with an exception, it'll be listed in the 'errors' block in the lower right corner of the screen.
+
+If you click on the tiny "[D]" link in the footer, it will toggle visible some formerly hidden debug info next to that error report. Looking something like, for example:
+
+    technical error information
+    NoMethodError
+    undefined method `inner_text' for nil:NilClass
+    dispatched service id: 1302
+
+If you go directly into your database and look for the DispatchedService object with that id, you will generally find a stack trace and other info about the exception raised, and the status of the service execution. 
+
+```sql
+select * from dispatched_services where id = 1302;
+```
+
+I am considering writing a web admin layer for viewing recent failed services with their context like this, mention if you are interested in seeing it (or writing it!). 
+
+
+
+
 # Service Logging
 
 TODO
