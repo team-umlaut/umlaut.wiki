@@ -15,3 +15,21 @@ Umlaut 3.x should have a new database created for it, it has somewhat different 
 One thing you WILL want to do before transitioning to Umlaut 3.x in production is move all your saved permalinks over to the new database, so permalinks created under Umlaut 2.x still work. We will have a script to do this before final release of umlaut 3.0.0. (Currently in dev, running into some tricks). 
 
 See also [[Customizing]]
+
+# Migrating Permalinks
+
+If you already have an Umlaut 2.x installation, when you move over to Umlaut 3.x, you'll want to migrate your Permalinks from the old database, so they keep resolving properly. 
+
+We provide a rake task to do that. It's a bit hacky. It also takes a long time to run -- on my system, around an hour for 4 million permalinks (you probably don't have as many).  (You could decide to only keep recent permalinks if you want, but Umlaut 2.x does not track when a permalink was last actually accessed). 
+
+1. Set up a connection in `config/database.yml` called 'umlaut2_source'. 
+2. `Add activerecord-import` to your Gemfile, and `bundle install`. 
+3. Run `rake umlaut:migrate_permalinks`
+
+This will take a while, and it may take a lot of CPU. Test it first in a non-production scenario. 
+
+Because it takes a while, we also provide a facility to only migrate permalinks after some pk id. So you can run the whole thing once, with Umlaut 2.x in production. Then, bring Umlaut 2.x down, run the task again to get any more recent permalinks, and bring Umlaut 3.x up in production. 
+
+    rake umlaut:migrate_permalinks FROM_ID=40000232
+
+for instance.  The task always outputs on completion the highest id migrated, so you can use that to migrate only more recent ones the next time.  You could use this feature to intentionally only migrate a more recent portion of your umlaut 2.x permalinks instead of all of them, too. 
