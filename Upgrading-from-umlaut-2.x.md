@@ -23,7 +23,7 @@ If you already have an Umlaut 2.x installation, when you move over to Umlaut 3.x
 We provide a rake task to do that. It's a bit hacky. It also takes a long time to run -- on my system, around an hour for 4 million permalinks (you probably don't have as many).  (You could decide to only keep recent permalinks if you want, but Umlaut 2.x does not track when a permalink was last actually accessed). 
 
 1. Set up a connection in `config/database.yml` called 'umlaut2_source'. 
-2. `Add activerecord-import` to your Gemfile, and `bundle install`. 
+2. Add `activerecord-import` to your Gemfile, and `bundle install`. 
 3. Run `rake umlaut:migrate_permalinks`
 
 This will take a while, and it may take a lot of CPU. Test it first in a non-production scenario. 
