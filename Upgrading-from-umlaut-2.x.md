@@ -26,7 +26,7 @@ We provide a rake task to do that. It's a bit hacky. It also takes a long time t
 2. Add `activerecord-import` to your Gemfile, and `bundle install`. 
 3. Run `rake umlaut:migrate_permalinks`
 
-This will take a while, and it may take a lot of CPU. Test it first in a non-production scenario. 
+This will take a while, and it may take a lot of CPU/memory. Test it first in a non-production scenario. 
 
 Because it takes a while, we also provide a facility to only migrate permalinks after some pk id. So you can run the whole thing once, with Umlaut 2.x in production. Then, bring Umlaut 2.x down, run the task again to get any more recent permalinks, and bring Umlaut 3.x up in production. 
 
