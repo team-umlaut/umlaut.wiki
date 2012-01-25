@@ -27,7 +27,7 @@ Add this to an environment file, such as ./environments/development.rb
 config.active_record.logger = nil
 ```
 
-Rails 3.2 by default turned on 'auto explain logging for long queries'. However, this does not seem to work properly under Umlaut's multi-threaded use of ActiveRecord, and *also* seems to have a bug where it conflicts with disabling the AR log. So you may want to find and comment out this line in `./config/environments/development/rb`, and will have to if you disable active_record_logger as above:
+Rails 3.2 by default turned on 'auto explain logging for long queries'. However, this does not seem to work properly under Umlaut's multi-threaded use of ActiveRecord, and *also* seems to have a bug where it conflicts with disabling the AR log. So you may want to find and comment out this line in `./config/environments/development/rb`, and will have to if you disable active_record_logger as above. Even if you leave AR logging on in general, my impression is that this feature produces false positives in Umlaut due to multi-threaded AR use, and is not useful. 
 
 ```ruby
 #   config.active_record.auto_explain_threshold_in_seconds = 0.5
