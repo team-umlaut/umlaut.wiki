@@ -33,3 +33,5 @@ Because it takes a while, we also provide a facility to only migrate permalinks 
     rake umlaut:migrate_permalinks FROM_ID=40000232
 
 for instance.  The task always outputs on completion the highest id migrated, so you can use that to migrate only more recent ones the next time.  You could use this feature to intentionally only migrate a more recent portion of your umlaut 2.x permalinks instead of all of them, too. 
+
+If you temporarily have an Umlaut instance up for testing, public to users,  that wont' have it's permalinks database ultimately kept, you may want to set config `create_permalinks` to false in UmlautController, to suppress creation of permalinks at all, that won't be persisted long term. 
