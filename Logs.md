@@ -27,6 +27,12 @@ Add this to an environment file, such as ./environments/development.rb
 config.active_record.logger = nil
 ```
 
+Rails 3.2 by default turned on 'auto explain logging for long queries'. However, this does not seem to work properly under Umlaut's multi-threaded use of ActiveRecord, and *also* seems to have a bug where it conflicts with disabling the AR log. So you may want to find and comment out this line in `./config/environments/development/rb`, and will have to if you disable active_record_logger as above:
+
+```ruby
+#   config.active_record.auto_explain_threshold_in_seconds = 0.5
+```
+
 # Service Errors reported in Web interface
 
 If a service fails with an exception, it'll be listed in the 'errors' block in the lower right corner of the screen.
