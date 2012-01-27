@@ -2,7 +2,7 @@ Umlaut has a full http API response for a `/resolve action`, containing pretty m
 
 *note*: The JSON version is a bit wonky, as internally we start with XML and automatically convert to JSON. If I were to start over, I'd start with JSON, and convert to simpler attribute-less XML instead. 
 
-However, for most cases, this is overkill, and you probably want the [[HTML Snippet Response API]], or the [[JQuery Content Utility]].  But if you really do want the full API response, read on. 
+However, for most cases, this is overkill, and you probably want the [[HTML Snippet API Response]], or the [[JQuery Content Utility]].  But if you really do want the full API response, read on. 
 
 ## Accessing the API
 
