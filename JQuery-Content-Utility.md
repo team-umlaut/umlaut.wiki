@@ -195,7 +195,7 @@ You should be able to save this entire example in a file, replace $UMLAUT_BASE w
   <script type="text/javascript" src="$UMLAUT_BASE/assets/umlaut/update_html.js"></script>
   
   <!--load Umlaut JS behaviors for HTML snippets we might place in page -->
-  <script type="text/javascript" src="$UMLAUT_BASE/js_helper/loader"></script>
+  <script type="text/javascript" src="$UMLAUT_BASE/assets/umlaut_ui.js"></script>
 
 <script type="text/javascript">
   
