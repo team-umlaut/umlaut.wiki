@@ -201,7 +201,7 @@ For making HTTP calls... there's too many options in ruby, I have yet to pick on
 If you use additional gems not already included as an Umlaut dependency:
 
 * For a service plugin that lives in your local app, just add those gems to your Gemfile!
-* If/when you eventually want to contribute your service back to Umlaut distro, we'd need to add those gems to Umlaut's dependencies -- or decide to distribute your service in a gem of it's own instead. 
+* If/when you eventually want to contribute your service back to Umlaut distro, we'd need to add those gems to Umlaut's dependencies (listed in umlaut.gemspec in umlaut source)  -- or decide to distribute your service in a gem of it's own instead. 
 
 # Writing a Service Plugin for your ILS/OPAC
 
