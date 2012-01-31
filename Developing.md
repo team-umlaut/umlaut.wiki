@@ -24,6 +24,8 @@ Two ways:
 
 **Note**: Until we cut over, Umlaut 3.x is in the github repo in `umlaut3dev` branch, master is still umlaut 2.x at the moment. 
 
+See also [[Writing a Service Plugin]]
+
 
 ## (Automated) Testing
 
