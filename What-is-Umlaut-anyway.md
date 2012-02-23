@@ -27,7 +27,7 @@ Umlaut strives to supply links that take the user in as few clicks as possible t
 One of the most important services for most environments is full text availability. Other services can include:
 
 *  ILL 
-* local document delivery
+* local print/physical document delivery
 * location/availability information for physical copies in the library
 * 'search inside' the item, even if no full text available
 * Metadata about the item of interest ('cited by', similar items, abstract, cover image, etc)
