@@ -34,4 +34,6 @@ Once you've enabled admin functions (see above), an interactive report is availa
 
 Even if Umlaut code is all functioning properly, a third party API being down or malfunctioning may cause a service error, so it be useful to check this periodically to see how things are doing. A third party API changing their interface or auth requirements in a way no longer compatible with Umlaut code has also been known to happen. And, of course, actual bugs in Umlaut service code are possible too. 
 
+Functions are available for filtering service failure incidents by service_id and text query. 
+
 Stack backtrace to where an exception was raised are sometimes included in error reports here, which can be very useful. 
