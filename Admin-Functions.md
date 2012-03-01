@@ -30,4 +30,6 @@ As an alternative to Umlaut configured admin username/password, you could protec
 
 # Service Error Reports
 
-Once you've enabled admin functions (see above), a report is available of 
+Once you've enabled admin functions (see above), an interactive report is available of recent failures in executing service plugins. At `http://yourumlaut/admin/service_errors`
+
+Even if Umlaut code is all functioning properly, a third party API being down or malfunctioning may cause a service error, so it be useful to check this periodically to see how things are doing. A third party API changing their interface or auth requirements in a way no longer compatible with Umlaut code has also been known to happen. And, of course, actual bugs in Umlaut service code are possible. 
