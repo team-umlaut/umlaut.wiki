@@ -2,7 +2,7 @@ At present Umlaut only has one admin function, and it's kind of experimental at 
 
 It's been an idea to also add some simple statistics, may happen in the future. 
 
-= Activating admin functions
+# Activating admin functions
 
 The admin functions are not accessible by default. This is in part because of unclear issues with protecting admin functions from unauthorized users. We have a bit of protection, but it's not entirely thought through and you need to turn it on manually. 
 
@@ -28,6 +28,6 @@ By default, admin functions will require https access in production environment 
 
 As an alternative to Umlaut configured admin username/password, you could protect at the apache level using any of apache's access control mechanisms, perhaps a local institutional single-sign on limited to certain accounts. 
 
-= Service Error Reports
+# Service Error Reports
 
 Once you've enabled admin functions (see above), a report is available of 
