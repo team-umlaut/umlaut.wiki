@@ -20,3 +20,8 @@ Set to the name(s) of Umlaut service types (comma delimited), to force menu skip
 
 Generally used for API requests, value can be "xml", "json", or "jsonp". In case of jsonp, umlaut.jsonp=jsFunctionName can be used to determine the js function name that will be generated with the [jsonp output](http://ajaxian.com/archives/jsonp-json-with-padding)
 
+## umlaut.force_new_request=true
+
+Ordinarily, if a user with the same cookie-based sessionID requests the exact same OpenURL twice, the existing umlaut Request object will be re-used -- along with it's existing responses.  This is ordinarily a good idea -- it ensures that requests for background service updates hook up with the right request instead of creating a new one, and also in general makes more faster and more efficient responses with browser refresh, back button, or requesting the exact same umlaut page twice. 
+
+However, it can be inconvenient for development, when you need to re-execute a request to see how new versions of service plugins behave.  It can also be a problem when a bug or problem in umlaut services has saved bad data, and users keep getting the bad data on re-request. While there's no general solution for the latter issue, individual people reporting the problem can be given a URL with "&umlaut.force_new_request=true" included to force a re-run of the request, not using cached Umlaut Request object.  This can also be used by developers. 
