@@ -90,6 +90,8 @@ It's not ideal or typical for Rails apps to use multi-threaded concurrency the w
 
 At any given point, there could be background threads running in Umlaut performing background service plugins. I am not sure if passenger restart will keep from shutting down an instance until bg threads complete, or will shut down killing bg threads.  Umlaut should be fairly tolerant of background service plugin threads dying unexpectedly. Effected requests waiting on bg responses (with spinners in UI) will time them out after configured `background_service_timeout`, and note in errors section that they've been timed out; if the request is reloaded after configured `requeue_failedtemporary_services_in`, those service plugins should be re-executed. 
 
+**NOTE WELL** Rails 4 [promises to change some things about how ActiveRecord handles concurrency](https://github.com/rails/rails/pull/5422) that will be disastrous for Umlaut as currently structured, [we'll have to figure out what to do about it when rails4 shows up](http://bibwild.wordpress.com/2012/03/15/activerecord-concurrency-currently-good-news-and-bad/). 
+
 ## Number of instances
 
 Umlaut's requests are somewhat slow, probably mostly because an Umlaut request depends on slow external third party APIs. (But it's certainly possible some of this is Umlaut's fault in particular, perhaps with concurrency). 
@@ -115,4 +117,3 @@ Umlaut outputs some unusual lines regarding tracking Service plugin execution to
 Don't forget to run the nightly maintenance rake task in your production instance too. It will load a bit of data from SFX (if so configured to do so), as well as delete old un-needed data from production databases. A cronjob exec line might look like:
 
     cd /my/installed/production/umlaut_app && RAILS_ENV=production rake umlaut:nightly_maintenance
-
