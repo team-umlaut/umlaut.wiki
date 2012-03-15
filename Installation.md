@@ -18,7 +18,7 @@ This means that you will have a local Rails app unique to you, and that app will
 
 * Umlaut is developed for mysql. It may work with other databases, but Umlaut's use of threaded concurrency causes problems with some ruby database adapter code not written for concurrency. mysql seems to be working. The 'sqlite3' database probably won't work, _even under development_ -- sqlite3 via ruby does not tolerate threaded concurrency well (or it may depend on how sqlite3 or it's ruby adapter were compiled, but I haven't had much luck with it). 
 
-Here are [some instructions from someone else](https://github.com/sstephenson/rbenv) you may find useful in getting ruby and rails installed on a new machine. 
+Here are [some instructions from someone else](https://github.com/sstephenson/rbenv) you may find useful in getting ruby and rails installed on a new machine. However, I disagree with their advise to use rvm 'gemsets' feature, it should not be neccessary. 
 
 ## Install
 
