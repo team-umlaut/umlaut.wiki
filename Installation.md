@@ -12,7 +12,7 @@ This means that you will have a local Rails app unique to you, and that app will
 
 * Umlaut is developed for unix/linux, it is unlikely to work on a Windows server. 
 
-* Your system needs ruby installed -- ruby 1.9.2 or 1.9.3 are recommended, but it works under 1.8.7 too. [rvm](http://beginrescueend.com/) is one easy way to install ruby. Some people prefer [rbenv](https://github.com/sstephenson/rbenv) these days. 
+* Your system needs ruby installed -- ruby 1.9.3 is recommended, but it works under 1.8.7 too. [rvm](http://beginrescueend.com/) is one easy way to install ruby. Some people prefer [rbenv](https://github.com/sstephenson/rbenv) these days. 
 
 * You will need 'rubygems' installed; 1.9.x should come with rubygems, for 1.8.7 you may need to install it seperate. After installing (or if it came with your installation), you probably want to ensure you have an up-to-date rubygems utility by running `sudo gem update --system`
 
