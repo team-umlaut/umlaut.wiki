@@ -64,4 +64,4 @@ By default, this is only on in development, but you can turn it on or off altoge
 
 It will be output with ansi terminal colors, as yellow, to make finding it in the logs easier -- by default only when Rails app standard `config.colorize_logging` is true, which is generally in development and not production. 
 
-**SEE ALSO** An interactive report of recent service values, in [[Admin Functions]]
+**SEE ALSO** An interactive report of recent service errors, in [[Admin Functions]]
