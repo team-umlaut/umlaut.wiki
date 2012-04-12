@@ -24,13 +24,13 @@ We provide a rake task to do that. It's a bit hacky. It also takes a long time t
 
 1. Set up a connection in `config/database.yml` called `umlaut2_source` pointing to your Umlaut 2.x database.  (This can be removed when you are done migrating)
 2. Add `activerecord-import` to your Gemfile, and `bundle install`. 
-3. Run `rake umlaut:migrate_permalinks`
+3. Run `RAILS_ENV=production rake umlaut:migrate_permalinks` (to migrate to your new *production* db)
 
 This will take a while, and it may take a lot of CPU/memory. Test it first in a non-production scenario. 
 
 Because it takes a while, we also provide a facility to only migrate permalinks after some pk id. So you can run the whole thing once, with Umlaut 2.x in production. Then, bring Umlaut 2.x down, run the task again to get any more recent permalinks, and bring Umlaut 3.x up in production. 
 
-    rake umlaut:migrate_permalinks FROM_ID=40000232
+    RAILS_ENV=production rake umlaut:migrate_permalinks FROM_ID=40000232
 
 for instance.  The task always outputs on completion the highest id migrated, so you can use that to migrate only more recent ones the next time.  You could use this feature to intentionally only migrate a more recent portion of your umlaut 2.x permalinks instead of all of them, too. 
 
