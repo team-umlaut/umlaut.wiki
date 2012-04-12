@@ -12,7 +12,7 @@ Some differences:
 
 Umlaut 3.x should have a new database created for it, it has somewhat different schema than Umlaut 2.x, and you should not try to share databases. 
 
-One thing you WILL want to do before transitioning to Umlaut 3.x in production is move all your saved permalinks over to the new database, so permalinks created under Umlaut 2.x still work. We will have a script to do this before final release of umlaut 3.0.0. (Currently in dev, running into some tricks). 
+One thing you WILL want to do before transitioning to Umlaut 3.x in production is move all your saved permalinks over to the new database, so permalinks created under Umlaut 2.x still work. See below. 
 
 See also [[Customizing]]
 
