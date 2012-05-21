@@ -48,6 +48,11 @@ You could use other CSS background position attributes and change the height if 
 
 You could also turn off Umlaut stock CSS entirely by removing the `require umlaut` line from your local `./app/assets/stylesheets/application.css`, but then you'd have to provide a lot of CSS yourself to have Umlaut elements display usably. 
 
+For more information on the Rails Asset Pipeline, please see the [Rails Guide](https://github.com/team-umlaut/umlaut/wiki/Customizing).  
+
+* **Note**:  jrochkind has found that sometimes, in development mode, he needs to delete his _browser's_ cache in order to refresh changes in assets, not sure why, it's not supposed to work this way, an idiosyncracy of the rails asset pipeline. 
+* **Note**: When running a rails app in _production_ mode, you'll have to precompile your assets, and re-precompile them when there are changes. See the Rails Guide. 
+
 ## Local Rails layout
 
 A [Rails 'layout'](http://guides.rubyonrails.org/layouts_and_rendering.html) is a wrapper template providing standard HTML wrapper markup, headers, footers, etc. By default, Umlaut pages use a built-in Umlaut layout inside Umlaut gem source at `./app/views/layouts/umlaut.html.erb`. 
