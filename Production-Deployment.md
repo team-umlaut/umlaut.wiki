@@ -116,3 +116,9 @@ Umlaut outputs some unusual lines regarding tracking Service plugin execution to
 Don't forget to run the nightly maintenance rake task in your production instance too. It will load a bit of data from SFX (if so configured to do so), as well as delete old un-needed data from production databases. A cronjob exec line might look like:
 
     cd /my/installed/production/umlaut_app && RAILS_ENV=production rake umlaut:nightly_maintenance
+
+## Robots.txt
+
+You may wish to include a [robots.txt](http://www.robotstxt.org/) to stop Google (et al) from trying to spider the potentially infinite number of possible citation pages (or the finite but very very high number of titles listed in your A-Z list). 
+
+If you are deploying your app at web server root, just add a file at your application's `./public/robots.txt`
