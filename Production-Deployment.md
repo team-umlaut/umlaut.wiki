@@ -86,11 +86,15 @@ Some other useful stuff about passenger:
 
 Umlaut does use multi-threaded concurrency under the hood, including with ActiveRecord. This *seems* to work fine with Passenger, and probably should work fine with other deployment options, but something to be aware of. 
 
-It's not ideal or typical for Rails apps to use multi-threaded concurrency the way Umlaut does, but it still seems to jrochkind to be the best feasible solution to Umlaut's particular problem space. 
+It's not typical for Rails apps to use multi-threaded concurrency the way Umlaut does, but it still seems to jrochkind to be the best feasible solution to Umlaut's particular problem space. 
 
 At any given point, there could be background threads running in Umlaut performing background service plugins. I am not sure if passenger restart will keep from shutting down an instance until bg threads complete, or will shut down killing bg threads.  Umlaut should be fairly tolerant of background service plugin threads dying unexpectedly. Effected requests waiting on bg responses (with spinners in UI) will time them out after configured `background_service_timeout`, and note in errors section that they've been timed out; if the request is reloaded after configured `requeue_failedtemporary_services_in`, those service plugins should be re-executed. 
 
-**NOTE WELL** Rails 4 [promises to change some things about how ActiveRecord handles concurrency](https://github.com/rails/rails/pull/5422) that will be disastrous for Umlaut as currently structured, [we'll have to figure out what to do about it when rails4 shows up](http://bibwild.wordpress.com/2012/03/15/activerecord-concurrency-currently-good-news-and-bad/). 
+**NOTE WELL** Rails 4 in-development ActiveRecord handling of concurrency is under constant evolution, we'll have to see what happens and how it effects Umlaut. 
+
+## Patch to ActiveRecord ConnectionPool
+
+Be aware, Umlaut replaces ActiveRecord's ConnectionPool implementation with a better one that actually seems to work properly under concurrency. See `./active_record_patch/connection_pool.rb` in Umlaut source. Based on code from https://github.com/rails/rails/pull/6492, 
 
 ## Number of instances
 
@@ -100,7 +104,7 @@ Either way, this might mean you need more running instances in your cluster (for
 
 ## Number of connections to your database
 
-Umlaut's use of concurrency with ActiveRecord, and the way ActiveRecord handles multi-threading, means that an individual app instance needs to be configured with a larger number of connections to the database server in the connection pool than usual. Although with a patch to AR (should not be needed in rails 3.2.3 and later, if 3.2.3 release includes our patch) we don't need THAT many more. 
+Umlaut's use of concurrency with ActiveRecord, and the way ActiveRecord handles multi-threading, means that an individual app instance needs to be configured with a larger number of connections to the database server in the connection pool than usual for a Rails app. 
 
 In a deployment environment, there will be generally multiple instances of the app running, each of which needs that number of connections. 
 
