@@ -157,4 +157,4 @@ Or you can re-run the entire umlaut:install generator for the new version, to se
 
 (This may install new migrations too, so `rake db:migrate` after the full umlaut:install may be called for). 
 
-In general, aside from migrations, Umlaut will try not to require changes in your local app for new versions. (Although during alpha period that may not be true).  Of course, if you've written extensive local modifications or local code that integrates with Umlaut, it's possible a new version will break it, and the umlaut:install generator won't neccesarily alert you to that, you'll just have to test. 
+In general, aside from migrations, Umlaut will try not to require changes in your local app for new versions.  Of course, if you've written extensive local modifications or local code that integrates with Umlaut, it's possible a new version will break it, and the umlaut:install generator won't neccesarily alert you to that, you'll just have to test. 
