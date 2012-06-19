@@ -130,8 +130,6 @@ No downtime or interruption to users are intended to occur during nightly_mainte
 
 (For upgrading from Umlaut 2.x to 3.0, see [[Upgrading From Umlaut 2.x]])
 
-*Note* During 3.x alpha period, alpha testers probably should update to latest alpha Umlaut 3.x very regularly, as it may be changing frequently. 
-
 To upgrade your local app to use the latest version of Umlaut, simply run:
 
 ```bash
