@@ -26,6 +26,10 @@ Two ways:
 
 See also [[Writing a Service Plugin]]
 
+## Coding standards
+
+* Please, straight javascript, no coffeescript. 
+* scss is great though
 
 ## (Automated) Testing
 
