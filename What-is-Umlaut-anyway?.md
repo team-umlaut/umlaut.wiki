@@ -1,5 +1,3 @@
-?
-
 Umlaut is software for libraries (you know the kind with books), which deals with advertising services for specific known citations. It runs as Ruby on Rails application via an engine gem. 
 
 Umlaut could be called an 'open source front-end for a link resolver' -- Umlaut accepts requests in [OpenURL](http://en.wikipedia.org/wiki/OpenURL) format, commonly used in academic licensed databases -- but has no knowledge base of it's own, it can be used as a front-end for an [existing knowledge base](http://en.wikipedia.org/wiki/OpenURL_knowledge_base). (Currently SFX, but other plugins can be written). 
