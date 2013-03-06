@@ -1,1 +1,1 @@
-Get started with [[Installation]], ask [[What is Umlaut anyway]]?,  or see [list of all wiki pages](wiki/_pages)
+Get started with [[Installation]], ask [[What is Umlaut anyway?]],  or see [list of all wiki pages](wiki/_pages)
