@@ -93,6 +93,8 @@ I embed Umlaut services into item detail pages on my catalog and federated searc
 
 ## Try it out
 
+Try Umlaut master branch or Twitter bootstrap branch out on Heroku!
+
 (To be done, a screencast. Interested in seeing it? Let me know). 
 
 One easy way to see what Umlaut can do is to use [Google Scholar](http://scholar.google.com/), setting an Umlaut implementer institution as a "Library Links" [preference](http://scholar.google.com/scholar_preferences).  My own institution is "Johns Hopkins University" -- check that as a preference, now search for things on Google Scholar, and click on the "Find It @ JH" link to be redirected to Umlaut. Try it for both article and monograph hits. Look for the more subtle 'Find It @ JH' link in the row of links underneath a hit as well as as the prominent right-column link. 
