@@ -12,7 +12,7 @@ Specify an Umlaut Referent object to re-use.  Umlaut referent object represents 
 
 Set to "false" to override umlaut's configuration for conditionally skipping the the resolve menu and going straight to content. umlaut.skip_resolve_menu=false forces display of full resolve menu. 
 
-## umlaut.skip_resolve_menu_for_type
+## <a id="umlaut.skip_resolve_menu_for_type"></a>umlaut.skip_resolve_menu_for_type
 
 Set to the name(s) of Umlaut service types (comma delimited), to force menu skipping (direct linking) for the first response found from any of the service types named. 
 
