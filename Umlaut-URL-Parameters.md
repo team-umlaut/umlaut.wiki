@@ -28,4 +28,6 @@ However, it can be inconvenient for development, when you need to re-execute a r
 
 ## umlaut.service_group
 
-A way to specify a set of umlaut services to run for this given request, instead of just using the default services.  Other software may call a feature 'institutions' that has overlapping functionality. For more information, see [Alternate Service Groups]
+**Umlaut 3.1, forthcoming**
+
+A way to specify a set of umlaut services to run for this given request, instead of just using the default services.  Other software may call a feature 'institutions' that has overlapping functionality. For more information, see [[Alternate Service Groups]]
