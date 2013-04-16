@@ -32,15 +32,15 @@ A usual request will use just the services in the `default` group, but ignore th
 
 The umlaut.service_group parameter **is** taken account in Umlaut request caching. If a user requests `/resolve?issn=12345678` and presses reload in their browser, they will generally see the already completed request again.  However, if they request `/resolve?issn=12345678&umlaut.service_group=something`, the request will be re-run with the specified service_group parameter. 
 
-## Permalinks and umlaut.service_group
+### Permalinks and umlaut.service_group
 
 The umlaut.service_group parameter _is_ encoded in a permalink.  If you make the request `/resolve?issn=12345678&umlaut.service_group=foo`, and receive for it the permalink `http://umlaut.tld/go/873` -- requesting that permalink will redirect you to your complete original request, including the umlaut.service_group parameter. 
 
-## Requesting a non-existing service group parameter
+### Requesting a non-existing service group parameter
 
 At the moment, if you issue a request for an umlaut.service_group=no_such_group value that does not exist in your `umlaut_services.yml`, umlaut will just silently ignore it. (Should it raise instead?)
 
-## Custom and implicit service_group lookup
+### Custom and implicit service_group lookup
 
 The built-in feature supports explicitly specifying service groups in the URL. 
 
