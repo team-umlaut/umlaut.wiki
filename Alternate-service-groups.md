@@ -1,6 +1,8 @@
 **Forthcoming in Umlaut 3.1**
 
-You define your Umlaut services in your `./config/umlaut_services.yml`
+*This is a fairly new, somewhat experimental feature. Let us know if you run into any problems, or have any suggestions for improvements.*
+
+So, you have defined your Umlaut services in your `./config/umlaut_services.yml`
 
 At the most basic, you have one single list of services in there, under a top-level key `default`. 
 
@@ -24,12 +26,11 @@ group2:
 
 A usual request will use just the services in the `default` group, but ignore those in `group1` and `group2`. However, you can use the `umlaut.service_group` URL parameter to change which service groups are included. 
 
-The "&umlaut.service_group" parameter can accept either a single group name, a comma-seperated list of group names (with comma URI-escaped in literal URI of course), or be submitted as a Rails-style array parameter.
+The "&umlaut.service_group[]" parameter is used as a Rails-style array parameter, with one or more service group ID arguments. For instance:
 
 * **Add in services from an additional group**, `http://umlaut.tld/resolve?issn=X...&umlaut.service_group=group1`: Will have all the services in `default` _plus_ those listed under `group1`. 
-* **Add in more than one group**, use commas, such as `group1,group2`, except they need to be properly URI-encoded in a query string of course:  `http://umlaut.tld/?resolve?issn=X...&umlaut.service_group=group1%2Cgroup2`, will include default plus _both_ group1 and group2. 
-  * Or use Rails-style array param for multiple values, that works fine too. `[]` is URI-escaped as `"%5B%5D`: `&umlaut.service_group%5B%5D=group1&umalut.service_group%5B%5D=group2`
-* **Turn off default, in favor of another groupor groups**, use the special token `-default` again URL-encoded of course. `http://umlaut.tld/resolve?issn=X...&umlaut.service_group=-default%2Cgroup2`
+* **Add in more than one group**, use Rails-style array param for multiple values, keep in mind that `[]` is URI-escaped as `%5B%5D`. `&umlaut.service_group%5B%5D=group1&umalut.service_group%5B%5D=group2`
+* **Turn off default, in favor of another groupor groups**, use the special token `-default` again URL-encoded of course. `http://umlaut.tld/resolve?issn=X...&umlaut.service_group%5B%5D=-default&umlaut.service_group%5B%5D=group2`
 
 ### Umlaut request caching and umlaut.service_group
 
