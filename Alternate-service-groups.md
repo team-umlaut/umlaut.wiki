@@ -1,4 +1,4 @@
-**Forthcoming in Umlaut 3.1**
+**Under development, not yet available, planned forthcoming in Umlaut 3.1**
 
 *This is a fairly new, somewhat experimental feature. Let us know if you run into any problems, or have any suggestions for improvements.*
 
