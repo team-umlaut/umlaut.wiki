@@ -12,7 +12,7 @@ By default, the service_group called 'default', as well as any other groups with
 
 
 
-~~~yaml
+```yaml
 # This group of services called 'default' is on by default
 # because of it's name:
 default:
@@ -34,7 +34,7 @@ group2:
   services:
    additional_service:
      type: Something
-~~~~
+```
 
 If you want different sets of services to apply to a given request, you can activate other groups, or turn default groups off, using a query parameter `service_group[]=group_name`. Note that it is a Rails-style array param using square brackets; it is repeatable.  In actual literal URLs, the square brackets need to be escaped as `%5B%5D`
 
@@ -67,7 +67,7 @@ It's a bit challenging to do this while maintaining proper functioning of umlaut
 
 The easiest way to add a before_filter that will effect Umlaut's ResolveController, is to add it in your local `./app/umlaut_controller.rb`.  Here's an example that uses the [ip_addr_range_set](https://github.com/jrochkind/ipaddr_range_set) gem to add in a service_group called `local` only for coming from non-routable local IP addresses:
 
-~~~ruby
+```ruby
    # inside UmlautController
     prepend_before_filter :set_service_groups
 
@@ -77,7 +77,7 @@ The easiest way to add a before_filter that will effect Umlaut's ResolveControll
         params["umlaut.service_group"] << "exports" unless params["umlaut.service_group"].include? "exports"
       end 
     end
-~~~
+```
 
 When a service group is implicitly set like this, Umlaut will properly take account of this in it's back-end caching (if, say, someone's IP address changed such that `set_service_groups` made a different determination, and they re-loaded an Umlaut menu -- they'd get a refreshed umlaut page taking account of proper current services).  
 
