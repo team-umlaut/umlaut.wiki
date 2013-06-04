@@ -50,7 +50,7 @@ Currently, expand/contract toggles are actually the only js behavior supported o
   <script type="text/javascript" src="$UMLAUT_BASE/assets/umlaut_ui.js"></script>
 ```
 
-*WARNING* This has turned out to be very painful to support reliably. It may not be tenable long-term. This feature should probably be considered experimental. You may want to simply provide your own expand/contract functionality locally, perhaps copying source from Umlaut, instead of trying to use umlaut_ui.js like this.
+_**WARNING**_ This has turned out to be very painful to support reliably. It may not be tenable long-term. This feature should probably be considered experimental. You may want to simply provide your own expand/contract functionality locally, perhaps copying source from Umlaut, instead of trying to use umlaut_ui.js like this.
 
 
 ## Instantiate an HtmlUpdater
