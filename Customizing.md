@@ -50,7 +50,7 @@ Umlaut provides header and footer in [`./app/views/umlaut/_header.html.erb`](htt
 
 You can provide your own local overrides of these partials, just add a file in your local app at `./app/views/umlaut/_header.html.erb` or `_footer.html.erb`. You might want to copy the original Umlaut source to start with, to see some Umlaut utility functions that may be useful to you. 
 
-
+**Note** The header and footer are used on 'resolve' menu pages, as well as search pages and other Umlaut pages. Any logic involving resolve-specific data or instance variables needs to be guarded  by conditionals that recognize the iVars may not be there. 
 
 ## Local Rails layout
 
