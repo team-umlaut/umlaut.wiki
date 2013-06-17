@@ -38,9 +38,46 @@ For more information on the Rails Asset Pipeline, please see the [Rails Guide](h
 * jrochkind has found that sometimes, in development mode, he needs to delete his _browser's_ cache in order to refresh changes in assets, not sure why, it's not supposed to work this way, an idiosyncracy of the rails asset pipeline. 
 * When running a rails app in _production_ mode, you'll have to precompile your assets, and re-precompile them when there are changes. See the Rails Guide. 
 
-### Customize CSS with SASS variables
+### Customize CSS with SASS variables (Umlaut 3.1+ only)
 
-Umlaut's CSS is written in SASS, using the Rails asset pipeline.  (TODO)
+Umlaut's CSS is written in [Sass](http://sass-lang.com/), compiled with the standard Rails asset pipeline. Umlaut also includes bootstrap in Sass via the [bootstrap-sass](https://github.com/thomas-mcdonald/bootstrap-sass) ruby gem. 
+
+Rather than trying to over-ride styles already defined by Umlaut/Bootstrap in pure CSS, it can be more efficient and maintainable to actually redefine Sass variables in your local app. 
+
+To do that, you need to switch your app's asset pipeline to be importing Umlaut's styles via Sass `@import`. First, remove the `//= require 'umlaut'` from your `application.css`, and instead create a file in your local app `./app/assets/stylesheets/umlaut_local.scss`, and add a line `@import 'umlaut';` to it. 
+
+* You probably already have a `require_tree .` in your application.css, which says to include all the files in your `app/assets/stylesheets`, including this new one you just added. 
+* You've switched from a `require` to the Sass-specific `@import` so you can hook into the Sass compilation to define Sass variables used by Umlaut's styles, and/or use Sass rules defined by Umlaut's styles. 
+* You can call the new file you create anything you want, but do **not** call it `umlaut.scss`, or it'll conflict with umlaut's own style assets. 
+
+Now in your new `umlaut_local.scss`, you can define variables from [Umlaut's sass](https://github.com/team-umlaut/umlaut/blob/master/app/assets/stylesheets/umlaut/_variables.scss) or [Bootstrap's sass](https://github.com/thomas-mcdonald/bootstrap-sass/tree/v2.3.2.0), before the `import`, or use the rules defined by Umlaut after the `import`. 
+
+```scss
+
+// Over-ride Bootstrap variables
+$linkColor: 	blue;
+
+// Over-ride umlaut variables, eg
+$umlautBorderColor:                         #ebb211;
+$umlautBackgroundColor:                     #fffdea;
+$umlautAltBackgroundColor:	            #fcf1d4;
+$umlautHighlightedBackgroundColor:	    white;
+$umlautHighlightedSectionBorderColor:       #dedede;
+$umlautAvailableColor:                      #00CC33;
+$umlautUnavailableColor:                    red;
+
+@import 'umlaut';
+
+// Here, you could define your own styles using Umlaut or Bootstrap Sass
+// variables, or using Sass `@include` or `@import` of mixins or styles
+// defined by Umlaut or Bootstrap.
+```
+
+You might also want to actually redefine or alter mixins or classes defined
+by Umlaut or Bootstrap -- sorry, we're not actually sure the best practices
+for doing that, but please feel free to experiment and let us know, including
+requesting any changes to how Umlaut does things that might make things
+easier. 
 
 ## Custom header and footer templates (Umlaut 3.1+)
 
