@@ -15,7 +15,7 @@ Umlaut's configuration generally lives in `./config/umlaut_services.yml` (for se
 
 A large amount of look and feel changes can actually be done purely with custom CSS, over-riding Umlaut's styles.  
 
-For instance, here's how to change the colors of the Umlaut header (*example works with Umlaut 3.1+*)
+For instance, here's how to change the colors of the Umlaut header ( **example works with Umlaut 3.1+ and later** )
 
 We will make use of the Rails 3.1 [asset pipeline](http://guides.rubyonrails.org/asset_pipeline.html), which assembles our CSS.  Assuming you have an `./app/assets/application.css` with the line `*= require_tree .` in it. 
 
@@ -32,14 +32,31 @@ You could also turn off Umlaut stock CSS entirely by removing the `require umlau
 
 For more information on the Rails Asset Pipeline, please see the [Rails Guide](https://github.com/team-umlaut/umlaut/wiki/Customizing).  
 
-* **Note**:  jrochkind has found that sometimes, in development mode, he needs to delete his _browser's_ cache in order to refresh changes in assets, not sure why, it's not supposed to work this way, an idiosyncracy of the rails asset pipeline. 
-* **Note**: When running a rails app in _production_ mode, you'll have to precompile your assets, and re-precompile them when there are changes. See the Rails Guide. 
+**Notes**
+
+* Umlaut's CSS (included `require umlaut`) automatically includes [Bootstrap](http://twitter.github.io/bootstrap/) too -- Umlaut's CSS is based on bootstrap. The exact version of bootstrap can be controlled locally by what version of the bootstrap-sass gem you are using, updated with bundler or specified in your Gemfile -- subject to any restrictions expressed by the Umlaut gem.  
+* jrochkind has found that sometimes, in development mode, he needs to delete his _browser's_ cache in order to refresh changes in assets, not sure why, it's not supposed to work this way, an idiosyncracy of the rails asset pipeline. 
+* When running a rails app in _production_ mode, you'll have to precompile your assets, and re-precompile them when there are changes. See the Rails Guide. 
+
+### Customize CSS with SASS variables
+
+Umlaut's CSS is written in SASS, using the Rails asset pipeline.  (TODO)
+
+## Custom header and footer templates (Umlaut 3.1+)
+
+To customize the header and footer more fully than through CSS alone, you can provide local custom Rails template partials for the header and footer sections. 
+
+Umlaut provides header and footer in [`./app/views/umlaut/_header.html.erb`](https://github.com/team-umlaut/umlaut/blob/master/app/views/umlaut/_header.html.erb) and _footer.html.erb.  
+
+You can provide your own local overrides of these partials, just add a file in your local app at `./app/views/umlaut/_header.html.erb` or `_footer.html.erb`. You might want to copy the original Umlaut source to start with, to see some Umlaut utility functions that may be useful to you. 
+
+
 
 ## Local Rails layout
 
 A [Rails 'layout'](http://guides.rubyonrails.org/layouts_and_rendering.html) is a wrapper template providing standard HTML wrapper markup, headers, footers, etc. By default, Umlaut pages use a built-in Umlaut layout inside Umlaut gem source at `./app/views/layouts/umlaut.html.erb`. 
 
-If you need more customization than you can get from CSS alone (custom navbar, removing or altering layout of permalink url, etc), you can provide your own local layout file instead. 
+If you need more customization than you can get from CSS alone (custom navbar, removing or altering layout of permalink url, etc), you can provide your own local layout file instead. **NOTE If localizing the header and footer template is sufficient, that is recommended over localizing the entire layout; localizing the layout may create larger forwards compatibility problems with future Umlaut upgrades.**
 
 Your default Rails app already includes a helper at `./app/views/layouts/application.html.erb`, you can start there, but you'll want to include a few things from the standard umlaut helper ([see source](https://github.com/team-umlaut/umlaut/blob/7985717f0613da4363aaf35299a318c550ef1f26/app/views/layouts/umlaut.html.erb)) to get full functionality:
 
