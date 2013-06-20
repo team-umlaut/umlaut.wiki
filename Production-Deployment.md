@@ -41,7 +41,7 @@ Some people use a tool call [Capistrano](https://github.com/capistrano/capistran
 
 ## Testing setup under production environment
 
-To make sure your app is functioning properly under it's "production" environment, you can test things out by running:
+To make sure your app is functioning properly under its "production" environment, you can test things out by running:
 
 ```bash
 rails server -e production
