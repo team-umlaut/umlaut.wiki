@@ -33,7 +33,7 @@ class WidgetService < Service
       return [ ServiceTypeValue['fulltext'], ServiceTypeValue['table_of_contents'], ServiceTypeValue['highlighted_link']]
    end
 
-   def initialize
+   def initialize(config)
      @app_name = "Some University Widget Factory" # default
      super  # will over-write defaults
      # normalization or validity checking of all config values could
