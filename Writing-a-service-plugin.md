@@ -9,7 +9,7 @@ Examples of service plugins bundled with Umlaut:
 * SFX: Send incoming OpenURL on to SFX, look at SFX XML api response in order to enhance umlaut referent and add ServiceResponses for some or all of SFX responses. 
 * Scopus:  Look up doi, or author/article/journal citation info in Scopus API, add ServiceResponse for "X articles cite this", linking to Scopus "cited by" page, with "X" filled in to proper number. 
 
-A service plugin is just a ruby class in a file somewhere, that implements the right api for a service plugin. Umlaut itself comes with a bunch of service plugins in `./lib/service_adapters` in Umlaut source. When you're developing a new plugin, it can simply be in your local app, perhaps in `./lib`.  Although unless it's really of purely local interest, we hope you contribute it back to Umlaut core when it's finished enough to be useful. Alternately, service plugins could even in theory be distributed in their own seperate gems, although we haven't done that yet.
+A service plugin is just a ruby class in a file somewhere, that implements the right api for a service plugin. Umlaut itself comes with a bunch of service plugins in `./lib/service_adapters` in Umlaut source. When you're developing a new plugin, it can simply be in your local app, perhaps in `./lib`.  Although unless it's really of purely local interest, we hope you contribute it back to Umlaut core when it's finished enough to be useful. Alternately, service plugins could even in theory be distributed in their own separate gems, although we haven't done that yet.
 
 Please be sure to see [[Developing]] wiki page for more info. 
 
@@ -23,7 +23,7 @@ The config parameters set in the umlaut_services.yml file will be set as instanc
 
 You can also use the `required_config_params` class method to mark certain umlaut_services.yml config parameters as required -- Umlaut will error on startup if they're not given. 
 
-The service implements a #handle method to do it's actual work. The #handle method must return a value indicating succesful completion (or not), using request.dispatched.   Returning `true` means succesful completion (doesn't neccesarily mean the service did anything, it may have succesfully decided there wasn't enough information in the Referent to do anything). `true` is actually a shortcut for 
+The service implements a #handle method to do it's actual work. The #handle method must return a value indicating successful completion (or not), using request.dispatched.   Returning `true` means successful completion (doesn't necessarily mean the service did anything, it may have successfully decided there wasn't enough information in the Referent to do anything). `true` is actually a shortcut for 
 
 ```ruby
 class WidgetService < Service
