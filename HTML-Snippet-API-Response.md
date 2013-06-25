@@ -8,7 +8,7 @@ If you plan to include it via javascript, you will likely find it even more conv
 
 ## Accessing the API
 
-Supplied via the `resolve/partial_html_sections` actions. Instead of accessing the ordinary resolver base URL, you replace `resolve?` in your query with `resolve/partial_html`, eg `http://umlaut.university.edu/resolve/partial_html?` .  You send the OpenURL context object the same as you would for an ordinary resolve action, in URL or POST XML, etc.  
+Supplied via the `resolve/partial_html_sections` actions. Instead of accessing the ordinary resolver base URL, you replace `resolve?` in your query with `resolve/partial_html_sections`, eg `http://umlaut.university.edu/resolve/partial_html_sections?` .  You send the OpenURL context object the same as you would for an ordinary resolve action, in URL or POST XML, etc.  
 
 By default, the API returns XML. To return json instead, include:
 
