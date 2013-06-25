@@ -1,4 +1,4 @@
-**in Umlaut 3.1 + **
+**in Umlaut 3.1 and following**
 
 *This is a fairly new, somewhat experimental feature. Let us know if you run into any problems, or have any suggestions for improvements.*
 
