@@ -36,13 +36,13 @@ group2:
      type: Something
 ```
 
-If you want different sets of services to apply to a given request, you can activate other groups, or turn default groups off, using a query parameter `service_group[]=group_name`. Note that it is a Rails-style array param using square brackets; it is repeatable.  In actual literal URLs, the square brackets need to be escaped as `%5B%5D`
+If you want different sets of services to apply to a given request, you can activate other groups, or turn default groups off, using a query parameter `umlaut.service_group[]=group_name`. Note that it is a Rails-style array param using square brackets; it is repeatable.  In actual literal URLs, the square brackets need to be escaped as `%5B%5D`
 
-You can *add* additional service_groups:  `&service_group%5B%5D=group2` => Will run services in group2 for this request, not normally on by defualt, but turned on with the service_group[] parameter. 
+You can *add* additional service_groups:  `&umlaut.service_group%5B%5D=group2` => Will run services in group2 for this request, not normally on by default, but turned on with the umlaut.service_group[] parameter. 
 
-You can turn *off* default service groups with a minus sign followed by the group name:  `&service_group%5B%5D=-group1` => De-activates the `group`, ordinarily on by default. 
+You can turn *off* default service groups with a minus sign followed by the group name:  `&umlaut.service_group%5B%5D=-group1` => De-activates the `group`, ordinarily on by default. 
 
-And you can combine these:  `&service_group%5B%5D=-default&service_group%5B%5D=-group1&service_group%5B%5D=group2`.  Turns off both the default groups, and turns on group2, so only services in group2 will be run for this request. 
+And you can combine these:  `&umlaut.service_group%5B%5D=-default&umlaut.service_group%5B%5D=-group1&umlaut.service_group%5B%5D=group2`.  Turns off both the default groups, and turns on group2, so only services in group2 will be run for this request. 
 
 
 ### Umlaut request caching and umlaut.service_group
