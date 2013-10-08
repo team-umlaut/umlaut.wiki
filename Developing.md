@@ -84,15 +84,24 @@ There's some stuff to figure out, yeah.
 VCR offers a configuration method to [filter sensitive data](https://www.relishapp.com/vcr/vcr/docs/configuration/filter-sensitive-data). Since Umlaut configures VCR 
 in [test_helper](https://github.com/team-umlaut/umlaut/blob/master/test/test_helper.rb#L80), you'll want to add your filter there.
 
-Then you need to deal with your sensitive data. One way to handle this, well, sensitively is via environment variables. Instead of having to edit your sensitive data in/out of source before committing, just stick it in your environment, and have the source do
+Then you need to deal with your sensitive data. One way to handle this, well, sensitively is via environment variables. Instead of having to edit your sensitive data in/out of source before committing, just stick it in your environment, and have the test do
 
       token = ENV['SOME_SERVICE_TOKEN'] || "DUMMY_TOKEN"
+      # Awesome tests using the token
+      ... 
+
+and have your test_helper filter do
+
+      VCR.configure do |c|
+          ...
+          c.filter_sensitive_data("DUMMY_TOKEN") { ENV['SOME_SERVICE_TOKEN'] }
+      end
 
 Then set your token in your environment
 
       export SOME_SERVICE_TOKEN="your real token"
 
-Now you can run my tests, and it picks up the password from your shell environment, but it never needs to be in source, so no chance of forgetting to edit it out, AND no need to be always going and editing it.
+Now you can run your tests, and it picks up the password from your shell environment, but it never needs to be in source, so no chance of forgetting to edit it out, AND no need to be always going and editing it.
 
 If you really must write tests that require private api keys or access to private servers to pass, 
 then I guess that's better than no tests at all, but figure out a way to:
