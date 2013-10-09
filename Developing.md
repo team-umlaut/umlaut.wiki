@@ -55,7 +55,7 @@ Please use straight Test::Unit and/or Minitest.  Please do not use rspec, cucumb
 
 ### Tests should pass locally for everyone
 
-Tests should pass for everyone with a straight umlaut checkout without modifying any files but adding a database.yml. 
+Tests should pass for everyone with a straight umlaut checkout without modifying any files but adding a database.yml. To run tests, call `bundle exec rake test` from the test directory. Note that some Umlaut users have experienced problems running tests on a Windows machine. In this case, try moving the line `gem 'mysql2', "~> 0.3.11"` outside the block `platforms :ruby do...` and re-running the tests.
 
 Please don't add tests that raise or fail without a private API key or access to a private server. 
 We've started to use the [VCR](https://github.com/myronmarston/vcr) gem to record HTTP responses to provide deterministic testing results.
