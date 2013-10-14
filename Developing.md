@@ -32,7 +32,7 @@ See also [[Writing a Service Plugin]]
 
 ## (Automated) Testing
 
-Sorry, Umlaut doesn't contain much in the way of automated testing, and what is there may or may not be passing. This is unfortunate, we know. 
+Sorry, Umlaut doesn't contain much in the way of automated testing.
 
 This situation comes about through a combination of: Umlaut's long history, including beginnings with no tests and many major architectural (such as through Rails versions since 1.x!) that broke the tests that were there; general developer laziness; and some genuine difficulty in figuring out how to easily test something like Umlaut that relies on so many localized external services (Umlaut doesn't do much at all by itself, it just calls out to various things that are local or require private API keys). 
 
