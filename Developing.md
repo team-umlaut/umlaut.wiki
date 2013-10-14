@@ -21,8 +21,7 @@ Two ways:
 *   The umlaut source comes with a very basic dummy app in `./test/dummy`.  There's no database.yml though. Create one, pointing to a local mysql database, run `rake db:migrate`, and you can just start the dummy app running against the checkout of umlaut in the directory that contains it. Edit the `./config/umlaut_services.yml` if you want, etc. 
 
     This dummy app was actually created by the `rails plugin new` generator for purpose of running automated tests against, see below. 
-
-**Note**: Until we cut over, Umlaut 3.x is in the github repo in `umlaut3dev` branch, master is still umlaut 2.x at the moment. 
+ 
 
 See also [[Writing a Service Plugin]]
 
