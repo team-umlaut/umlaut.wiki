@@ -114,7 +114,8 @@ Note that the default layout includes some debugging links in footer already, tr
 
 * `test_resolve_base` ("[T]" link to configured test resolver for current page)
 * `sfx.sfx_base_url` ("[S]" link to native SFX results for current page)
-    
+  
+In addition, note that you can add a custom help section to the resolve page. To do this, simply overwrite the help view partial and remove the line `visibility :responses_exist` for the help section in UmlautConfigurable.  
 
 ## 'Section' configuration
 
