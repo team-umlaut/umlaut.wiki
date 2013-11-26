@@ -114,8 +114,7 @@ Note that the default layout includes some debugging links in footer already, tr
 
 * `test_resolve_base` ("[T]" link to configured test resolver for current page)
 * `sfx.sfx_base_url` ("[S]" link to native SFX results for current page)
-  
-In addition, note that you can add a custom help section to the resolve page. To do this, simply overwrite the help view partial and remove the line `visibility :responses_exist` for the help section in UmlautConfigurable.  
+ 
 
 ## 'Section' configuration
 
@@ -144,6 +143,8 @@ You can customize the section configuration in UmlautController, by editing the 
 
 * Add new sections (advanced topic, probably only needed if you are writing custom service plugins, and maybe not even then)
 * Change over configuration regarding visibility logic and others. For complete documentation of options available, see [generated docs for SectionRenderer](http://rubydoc.info/github/team-umlaut/umlaut/master/SectionRenderer)
+
+In addition, note that you can add a custom help section to the resolve page. To do this, simply overwrite the help view partial and remove the line `visibility :responses_exist` for the help section in UmlautConfigurable.  
 
 ## Write custom local service plugin
 
