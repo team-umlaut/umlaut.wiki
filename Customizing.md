@@ -87,7 +87,21 @@ Umlaut provides header and footer in [`./app/views/umlaut/_header.html.erb`](htt
 
 You can provide your own local overrides of these partials, just add a file in your local app at `./app/views/umlaut/_header.html.erb` or `_footer.html.erb`. You might want to copy the original Umlaut source to start with, to see some Umlaut utility functions that may be useful to you. 
 
-**Note** The header and footer are used on 'resolve' menu pages, as well as search pages and other Umlaut pages. Any logic involving resolve-specific data or instance variables needs to be guarded  by conditionals that recognize the iVars may not be there. 
+**Note** The header and footer are used on 'resolve' menu pages, as well as search pages and other Umlaut pages. Any logic involving resolve-specific data or instance variables needs to be guarded  by conditionals that recognize the iVars may not be there.
+
+## Custom static pages
+
+Many use cases will involve displaying custom static pages on the resolve page (for example a link to a help page). It is very easy to configure Umlaut to do this, through modifications to UmlautConfigurable. In the resolve_sections part of UmlautConfigurable, add another `add_resolve_sections` block. Here you can specify a partial that will be rendered. If you change `visibility` to true, it will be displayed no matter what. `html_area` specifies where in the view it should be rendered. You will then need to create or override the partial within the resolve folder in your app, with your own code. See [the SectionRenderer documentation](http://rubydoc.info/github/team-umlaut/umlaut/master/SectionRenderer) for a full description of the options available.
+
+      add_resolve_sections! do
+        div_id "help"
+        html_area :sidebar
+        bg_update false
+        partial "help"
+        show_heading false
+        show_spinner false
+        visibility true
+      end
 
 ## Local Rails layout
 
@@ -143,8 +157,6 @@ You can customize the section configuration in UmlautController, by editing the 
 
 * Add new sections (advanced topic, probably only needed if you are writing custom service plugins, and maybe not even then)
 * Change over configuration regarding visibility logic and others. For complete documentation of options available, see [generated docs for SectionRenderer](http://rubydoc.info/github/team-umlaut/umlaut/master/SectionRenderer)
-
-In addition, note that you can add a custom help section to the resolve page. To do this, simply overwrite the help view partial in your local app and change visibility to true for the help section in UmlautConfigurable.  
 
 ## Write custom local service plugin
 
