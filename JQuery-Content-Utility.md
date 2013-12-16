@@ -65,11 +65,11 @@ You need to instantiate an Umlaut.HtmlUpdater, and tell it your Umlaut base url,
 
 ```javascript
   //inside a jQuery ready()
-  var ctx = "sid=google&auinit=N&aulast=Chomsky&title=Aspects+of+the+Theory+of+Syntax&genre=book&isbn=0262530074&date=1965"
+  var ctx = "auinit=N&aulast=Chomsky&title=Aspects+of+the+Theory+of+Syntax&genre=book&isbn=0262530074&date=1965"
   var updater = new Umlaut.HtmlUpdater($UMLAUT_BASE,  ctx  );
 ```
 
-
+OpenURL can be a somewhat tricky standard, if you haven't worked with it before you may want to do some research so you understand what the various options are for query parameters in your OpenURL and what they mean. Unfortunately, I don't have good documentations or a good guide available to recommend, the docs for OpenURL are not very good. 
 
 ## Configure HtmlUpdater
 
