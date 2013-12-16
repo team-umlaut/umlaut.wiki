@@ -4,6 +4,8 @@ This javascript code uses the Umlaut [[HTML Snippet API Response]] under the hoo
 
 The helper will update your page at DOM locations you specify (via JQuery selectors), and keep polling Umlaut for new results, continuing to re-update your page until Umlaut is finished. 
 
+**Note**: This utility was written assuming one call to Umlaut per host page -- for instance on a single 'item detail' page, **not** on a search results page with multiple items. Performance of the underlying SFX server is generally so slow that the author didn't think it would be feasible to call multiple times on a search result page. This utility may have some baked in assumptions that prevent calling multiple times on a host page, it may need additional development to work in that context. 
+
 
 ## Requirements
 
