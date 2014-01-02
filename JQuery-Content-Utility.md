@@ -41,8 +41,7 @@ If JQuery isn't already loaded on the page, you need to load it. The Google CDN 
 
 ## Optionally, load Umlaut Javascript UI Behaviors
 
-**Note: No longer recommended/supported. Jan 2014.** It was too hard to make this work reliably
-regardless of context. The only behavior really included here was expand/contract. For the moment you're on your own figuring out how to enable that for embedded umlaut content; the umlaut content already does have data-X attributes for Bootstrap collapsible (2 or 3), but you may want to consult [Umlaut's js code (https://github.com/team-umlaut/umlaut/blob/master/app/assets/javascripts/umlaut/expand_contract_toggle.js) for a model of preventing href from being followed and switching labels/icon.
+**Note: No longer recommended/supported. Jan 2014.** It was too hard to make this work reliably regardless of context. The only behavior really included here was expand/contract. For the moment you're on your own figuring out how to enable that for embedded umlaut content; the umlaut content already does have data-X attributes for Bootstrap collapsible (2 or 3), but you may want to consult [Umlaut's js code (https://github.com/team-umlaut/umlaut/blob/master/app/assets/javascripts/umlaut/expand_contract_toggle.js) for a model of preventing href from being followed and switching labels/icon.
 ------------------
 
 HTML loaded in by the HtmlUpdater may include javascript behaviors when displayed in Umlaut, such as expand/contract toggles.   You can choose to load JS files providing those behaviors into your local app. If you don't, certain links will degrade to linking out to Umlaut, but everything should still work fine. 
