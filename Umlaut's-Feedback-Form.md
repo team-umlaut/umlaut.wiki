@@ -42,8 +42,9 @@ You also should set the default umlaut email 'from' address, if you haven't alre
 
 Still in your UmlautController's `umlaut_config.configure` block:
 
+Yeah, a little bit hacky for now, sorry. 
 ~~~ruby
-# Use Umlaut's built-in feedback instead of SFX's
+      # Use Umlaut's built-in feedback instead of SFX's
       # First remove the current default 'help' view section
       resolve_sections.delete_if {|section| section[:div_id] == "help"}
       # Then add in the one for Umlaut's internal feedback
