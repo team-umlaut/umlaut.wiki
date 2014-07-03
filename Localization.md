@@ -31,6 +31,9 @@ Since Umlaut is so extensible and constantly changing, it might be hard for othe
 
      config.i18n.fallbacks =[:en]
 
+## Special Areas of the Translation Files
+
+TBD
 
 ## Database Setup/Correction
 
