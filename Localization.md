@@ -1,14 +1,40 @@
-Localisation is currently only available as an [unstable branch](https://github.com/ronan-mch/umlaut/tree/localisation) on a ronan-mch's Umlaut fork. This page is a placeholder and contains some notes which may be useful if you want to experiment with it.
+Umlaut (as of version 4.0) provides support for localization -- displaying in different languages -- via [Rails' standard i18n feature](http://guides.rubyonrails.org/i18n.html). Umlaut localization was originally contributed by @ronan-mch of the Royal Library of Denmark.  
 
-Localisation is accomplished through Rails' [I18n API](http://guides.rubyonrails.org/i18n.html). At present, translation files only exist for English and Danish. There are likely to be errors in the Danish translation file as it has been translated by a proficient but non-native speaker. 
+Umlaut is an expansive and very extensible application; not all areas may as of yet been localized. If you discover an area or a particular service which is not yet localized but which you would like to be, please let us know. However, the Royal Library of Denmark is already using Danish-localized Umlaut, so it is sufficiently complete for at least some real use cases. 
 
-Localisation is set by the `umlaut.locale` URL parameter rather than a session variable or cookie. This ensures that URLs can be shared between users without losing language data.
+# Providing new translations
 
-To enable localisation, set `localisation_enabled true` in umlaut_controller.rb. Remove the comments from `set_locale` and `default_url_options` in umlaut_controller.rb. 
+At present, only Danish translation is built-into Umlaut; you can create additional translation files in your local app, or better yet contribute them back to Umlaut. In order to make a new translation, copy Umlaut's English translation file at https://github.com/team-umlaut/umlaut/blob/master/config/locales/en.yml to a new language abbreviation in your local app (eg `./config/locales/fr.yml`), and translate all values. 
 
-In order to contribute a new translation, copy one of the existing files in config/locales and replace the text values with your own translation. Add the name of your language with its abbreviation to all the other language files so that it can be referenced properly by the locale selector (e.g. da: Dansk). 
+A local translation file can also be used to change textual labels used in Umlaut even in English, overriding specified labels from Umlaut's distribution translation file. You can copy only parts of the original translation file, and override them locally, and the distribution values will be used for other keys you do not override. 
 
-Migration
+## umlaut.locale URL param specifies locale
+The current locale is specified by the `umlaut.locale` URL parameter, for instance, in a URL: `/resolve?title=something&umlaut.locale=da`. 
+
+If no locale is present in the URL, the setting of `I18n.default_locale` will be used. 
+
+In the future, we might make locale-specifying URL's prettier, maybe something like `/en/resolve?title=`, *but this is not operative at present.* Let us know if it's important for your use case. 
+
+## Enabling i18n localization
+
+You don't need to do anything to turn on localization, it's already on, and will be activated if `umlaut.locale` is present as a query param. 
+
+However, you may wish to set `I18n.default_locale` in your `config/application.rb` file. You may also wish to specify which locales your app allows and supports by setting eg `config.i18n.available_locales = [:en, :da]`. 
+
+If you'd like a UI element for changing the locale to show up, add `show_localization_selector true` to your local `app/controllers/umlaut_controller.rb` config block. But you can also customize your Umlaut header to provide your own locale selection UI.  You can use Umlaut's default as a guide if you like. 
+
+## Localization fallback feature
+
+Standard Rails I18n provides a feature where you can specify 'fallbacks' -- if the Spanish locale is selected, but a translation is not available in Spanish, you might want to fallback to the English translation. 
+
+Since Umlaut is so extensible and constantly changing, it might be hard for other translations to keep up with English, and if this is an acceptable fallback for your context it might be wise. In your `config/application.rb`, specify for instance:
+
+     config.i18n.fallbacks =[:en]
+
+
+## Database Setup/Correction
+
+(TODO: Provide Umlaut migration that does this?)
 
 Using localisation may cause problems if your collation is not set to UTF8 in your MySQL database. The problem arises when using the locale selector dropdown; Rails will force UTF8 when sending a form, which will cause a collations error if the Umlaut database has not been created with a UTF8 collation (latin1_swedish_ci is the default). In order to update your collation you can run the following SQL statements, replacing umlaut_db with the name of your umlaut db:
 
