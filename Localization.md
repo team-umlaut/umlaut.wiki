@@ -2,7 +2,7 @@ Umlaut (as of version 4.0) provides support for localization -- displaying in di
 
 Umlaut is an expansive and very extensible application; not all areas may as of yet been localized. If you discover an area or a particular service which is not yet localized but which you would like to be, please let us know. However, the Royal Library of Denmark is already using Danish-localized Umlaut, so it is sufficiently complete for at least some real use cases. 
 
-# Providing new translations
+## Providing new translations
 
 At present, only Danish translation is built-into Umlaut; you can create additional translation files in your local app, or better yet contribute them back to Umlaut. In order to make a new translation, copy Umlaut's English translation file at https://github.com/team-umlaut/umlaut/blob/master/config/locales/en.yml to a new language abbreviation in your local app (eg `./config/locales/fr.yml`), and translate all values. 
 
