@@ -161,6 +161,8 @@ And then our Service would implement:
 ~~~
 def transform_view_data(hash) 
   hash[:display_text] = self.translate("display_text", :count => hash[:count])
+
+  return hash
 end
 ~~~
 
