@@ -31,9 +31,58 @@ Since Umlaut is so extensible and constantly changing, it might be hard for othe
 
      config.i18n.fallbacks =[:en]
 
-## Special Areas of the Translation Files
+## Special Cases in the Translation Files
 
-TBD
+There are some cases where the translation files are organized and used systematically to deal with Umlaut's flexibility and pluggability. 
+
+### Display section names
+
+The titles and optional prompts of sections of the Umlaut resolve menu screen are controlled by I18n translation files, in a way organized by the section's `div_id`.  To find out a section's div_id, you can look at the [source code](https://github.com/team-umlaut/umlaut/blob/master/app/controllers/umlaut_configurable.rb#L281) where default configuration for display sections is done. 
+
+Or you can use a web browser's dev tools to look for the `id` attribute on the `div` wrapping a given umlaut_section (a bit messier HTML than it could be sorry):
+
+~~~
+<div id="excerpts">
+     <div class="umlaut" style="">
+          <div class="umlaut-section excerpts">
+~~~
+
+So for umlaut display section with div_id `excerpts`, the title and prompt are configured in the i18n translation file like:
+
+~~~
+en:
+  umlaut:
+    display_sections:
+      excerpts:
+         title: Limited Excerpts
+         prompt: "A limited preview which may include table of contents, index, and other selected pages."
+~~~
+
+You can of course look at the existing Umlaut translation file to find a key you want to override here too. You can create a local file at `./config/locales/en.yml` and over-ride just certain keys in it. 
+
+The `title` key actually may not be specified in the translation file, because as a default Umlaut will use the name of the ServiceTypeValue that is handled by the display section. 
+
+### ServiceTypeValue names
+
+Umlaut ServiceResponses are categorized into types, or as they are called in Umlaut (for unfortunate historical reasons) ServiceTypeValue's.  For instance, `fulltext`, `excerpts`, `document_delivery`,  `highlighted_links` ("see also" links) -- are all identifiers for ServiceTypeValues. 
+
+Sometimes Umlaut needs to refer to responses of a certain type by name, when creating UI. For instance "Full text links" or "request services".  These names are also used as the default titles of a display section -- a display section that only displays `fulltext` will by default use the name of the `fulltext` ServiceTypeValue as it's title heading. 
+
+These names are controlled in the i18n translation file too, under `umlaut.service_type_names`, and using standard Rails i18n pluralization functionality to specify a singular and plural name:
+
+~~~
+en:
+  umlaut:
+    service_type_names:
+      fulltext:
+        one: fulltext link
+        other: fulltext links
+      table_of_contents:
+        one: table of contents
+        other: tables of contents
+~~~
+
+### Services and their generated ServiceResponses
 
 ## Database Setup/Correction
 
