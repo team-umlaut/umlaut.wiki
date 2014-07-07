@@ -167,11 +167,11 @@ end
 * Use the `translate` method that Umlaut gives to all services, this will look up scoped by serviceID, then by service class name. 
 * Store placeholder parameters you might need in the ServiceResponse, you can use whatever arbitrary key names you want, they'll be waiting for you. 
 * Use `transform_view_data` to add in the localized text on demand and on display. Do **not** do this:
-  *         ~~~
+            ```
             request.add_service_response(
               :display_text => I18n.t("something", :count => something),
               :display_text => translate("something", :count => something)
-            ~~~
+            ```
   *  Why? Because services run in threads, and it's difficult to ensure the right I18n.locale is set in the bg thread when the service is running. And even if it were, this would fix the language in the ServiceResponse, and not let the user switch back and forth between languages without regenerating service responses. 
 
 
