@@ -84,6 +84,97 @@ en:
 
 ### Services and their generated ServiceResponses
 
+The core of Umlaut funcationality is Service plugins that create ServiceResponses, individual elements of generated content that usually display on the screen. 
+
+If a Service simply generates a ServiceResponse with fixed strings, of course it can not be translated into other langauges/locales:
+
+~~~
+# not internationalized:
+request.add_service_response(
+  :service => self,
+  :service_type_value => :fulltext,
+  :display_text => "A link to great things",
+  :notes => "Click here to get great things", 
+  :url => "http://greatthings.example.org"
+)
+~~~
+
+For basic cases, to make this i18n-able (translatable), the service can include keys `display_text_i18n` and `notes_i18n`, whose values are *keys* to be looked up in a translation file. The literal `display_text` and `notes` values can be left as defaults:
+
+~~~
+request.add_service_response(
+   :service => self,
+   :service_type_value => :fulltext,
+   :display_text => "A link to great things", 
+   :display_text_i18n => "display_text",
+   :notes => "Click here to get great things", 
+   :notes_i18n => "notes",
+   :url => "..."
+)
+~~~
+
+The values of `display_text_i18n` and `notes_i18n` are *keys* that will be looked up in in a Rails i18n translation file, _under a scope defined by the service name_. 
+
+Let's say this service is defined by a class called GreatThings.  `:display_text_i18n => 'display_text'` means to look up the key `display_text` in the scope `umlaut.services.great_things` (underscore/lowercase version of class name).  
+
+~~~
+en:
+  umlaut:
+    services:
+      great_things:
+        display_text: A link to great things
+~~~
+
+Actually, the translation lookup will try two keys, one scoped as `umlaut.services.%{service_id}`, and if not found, then as `umlaut.services.%{service_class_name_with_underscores}` as above.  This lets apps over-ride keys for a specific configured service, when multiple services of the same class are configured. 
+
+#### More complex i18n lookup, with placeholders
+
+The above works fine if you want to use a single static i18n lookup for display_text or notes, but what if you need to call an i18n translation with placeholders, or otherwise do something more complicated?
+
+The Service architecture lets a service define a method `transform_view_data(hash)` to transform the ServiceResponse hash on demand at display time, using custom logic. 
+
+Let's say we want to count the number of great things, and name the link eg "8 Great Things". 
+
+We might have an i18n translation key like:
+
+~~~
+en:
+  umlaut:
+    services:
+      great_things:
+        display_text: %{count} Great Things
+~~~
+
+Then in our GreatThings service plugin, we might create the ServiceResponse with no display text at all, but saving the 'count' in the ServiceResponse for later:
+
+~~~
+request.add_service_response(
+   :service => self,
+   :count => some_count,
+   :service_type_value => :fulltext,
+   :url => "..."
+)
+~~~
+
+And then our Service would implement:
+
+~~~
+def transform_view_data(hash) 
+  hash[:display_text] = self.translate("display_text", :count => hash[:count])
+end
+~~~
+
+* Use the `translate` method that Umlaut gives to all services, this will look up scoped by serviceID, then by service class name. 
+* Store placeholder parameters you might need in the ServiceResponse, you can use whatever arbitrary key names you want, they'll be waiting for you. 
+* Use `transform_view_data` to add in the localized text on demand and on display. Do **not** do this:
+  *         ~~~
+            request.add_service_response(
+              :display_text => I18n.t("something", :count => something),
+              :display_text => translate("something", :count => something)
+            ~~~
+  *  Why? Because services run in threads, and it's difficult to ensure the right I18n.locale is set in the bg thread when the service is running. And even if it were, this would fix the language in the ServiceResponse, and not let the user switch back and forth between languages without regenerating service responses. 
+
+
 ## Database Setup/Correction
 
 (TODO: Provide Umlaut migration that does this?)
