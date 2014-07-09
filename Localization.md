@@ -175,7 +175,7 @@ end
               :display_text => I18n.t("something", :count => something),
               :display_text => translate("something", :count => something)
             ```
-  *  Why? Because services run in threads, and it's difficult to ensure the right I18n.locale is set in the bg thread when the service is running. And even if it were, this would fix the language in the ServiceResponse, and not let the user switch back and forth between languages without regenerating service responses. 
+  *  Why? Because services run in threads, and it's difficult to ensure the right I18n.locale is set in the bg thread when the service is running. And even if it were, this would freeze the language in the ServiceResponse; we'd rather let the user switch back and forth between languages without regenerating service responses. 
 
 
 ## Database Setup/Correction
