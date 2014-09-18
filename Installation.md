@@ -1,3 +1,5 @@
+**These are instructions for Umlaut 4.x, which is currently in beta release. But we do recommend starting with Umlaut 4.x anyway**  Run `gem install umlaut --pre` to get the latest beta. 
+
 Umlaut is a ruby gem (re-useable library) that functions as a Rails engine. 
 
 This guide includes as an audience people newish to ruby. Installation and Getting Started. 
@@ -10,58 +12,25 @@ This means that you will have a local Rails app unique to you, and that app will
 
 * Umlaut is developed for unix/linux, it is unlikely to work on a Windows server. 
 
-* Your system needs ruby installed -- ruby 1.9.3 is recommended, but it works under 1.8.7 too. [rvm](http://beginrescueend.com/) is one easy way to install ruby. Some people prefer [rbenv](https://github.com/sstephenson/rbenv) these days. 
+* Your system needs ruby installed -- while Umlaut will work with ruby 1.9.3+, ruby 1.9 is approaching end of life and we recommend starting with ruby 2.0 or 2.1. We have had good experiences with [chruby](https://github.com/postmodern/chruby) for managing ruby installs different from that that comes with your system, and ruby-build for compiling them (instructions on chruby page). 
 
-* You will need 'rubygems' installed; 1.9.x should come with rubygems, for 1.8.7 you may need to install it seperate. After installing (or if it came with your installation), you probably want to ensure you have an up-to-date rubygems utility by running `sudo gem update --system`
+* After installing a new ruby, it's a good idea to ensure you have an up-to-date rubygems utility by running `sudo gem update --system`
 
 * Umlaut is developed for mysql. It may work with other databases, but Umlaut's use of threaded concurrency causes problems with some ruby database adapter code not written for concurrency. mysql seems to be working. The 'sqlite3' database probably won't work, _even under development_ -- sqlite3 via ruby does not tolerate threaded concurrency well (or it may depend on how sqlite3 or it's ruby adapter were compiled, but I haven't had much luck with it). 
 
-Here are [some instructions from someone else](https://github.com/sstephenson/rbenv) you may find useful in getting ruby and rails installed on a new machine. However, I disagree with their advise to use rvm 'gemsets' feature, it should not be neccessary. 
-
 ## Install
 
-Install the rails gem (rails 3.1+ required). Create a new empty rails app using mysql database setup template.  Name it anything you like, but do _not_ name it `umlaut`, that name will end up conflicting with the umlaut gem. 
+Install the umlaut gem:
 
-```bash
-    $ gem install rails
-        # 'sudo' in front of 'gem install rails' may be needed for a non-rvm install of ruby
-    $ rails new my_app_name -d mysql
-```
+    $ gem install umlaut
 
-`cd my_app_name` into your newly created blank Rails app, all further commands will be from there. 
+Umlaut comes with an application generator which will install a Rails app with Umlaut installed into it. Just run:
 
-You need to delete the default static front page Rails generates, because it gets in the way:
+    $ umlaut name_of_my_app
 
-```bash
-    $ rm public/index.html
-```
+([What's this doing?](#installer_more_info))
 
-Edit the ['./Gemfile'](http://gembundler.com/gemfile.html) in your new app to include Umlaut
-
-    # inside ./Gemfile
-    gem "umlaut"
-
-
-On Linux, you also need to add a Javascript runtime gem to your Gemfile. (Rails 3.1 [asset pipeline feature](http://guides.rubyonrails.org/asset_pipeline.html) needs a JS runtime. On Windows or OSX, Rails can usually find an OS-provided one. On Linux, you usually need to add one, therubyracer is a popular way to do it. Oddly, you seem to need the JS runtime even to run generators, as in the Umlaut install generator in the next step). 
-
-    # inside ./Gemfile
-    gem 'therubyracer'
-
-Now install your all the dependencies newly listed in your Gemfile (including Umlaut) with bundler:
-
-```sh
-    $ cd my_app_name
-    $ bundle install
-```
-
-Now run the install 'generator' script built into Umlaut. This script will add a couple files to your app, as well as make some modifications to several files that were already there in your empty rails app. If you want to see exactly what it does, consider adding your blank app to a source control repo before running the install generator, then you can diff!
-
-```bash       
-    # still with working directory my_app_name
-    $ rails generate umlaut:install
-```
-
-You now have a basic Umlaut installed, but you'll need to at least set up a database, and may want to configure more. 
+`cd name_of_my_app` into your newly created blank Rails app, for further configuration. 
 
 ## Initial Configuration
 
@@ -126,15 +95,14 @@ No downtime or interruption to users are intended to occur during nightly_mainte
 
 # Upgrading/Updating Umlaut
 
-(For upgrading from Umlaut 2.x to 3.0, see [[Upgrading From Umlaut 2.x]])
-
-To upgrade your local app to use the latest version of Umlaut, simply run:
+To upgrade your local app to use the latest patch version of Umlaut, simply run:
 
 ```bash
     $ bundle update umlaut
 ```
 
-Assuming your Gemfile listed umlaut as a dependency with no version constraints, your local `Gemfile.lock` will be updated to the latest umlaut release, and your app will use that. (You may also want to lock umlaut dependency to [version constraints](http://docs.rubygems.org/read/chapter/16#page74) in your Gemfile instead, to require explicit changes to Gemfile before [`bundle update`](http://gembundler.com/man/bundle-update.1.html)  will install an arbitrary latest release)
+If a new major version of Umlaut is out, you may need to adjust your version specification in your Gemfile. 
+We recommend locking umlaut dependency to [version constraints](http://docs.rubygems.org/read/chapter/16#page74) in your Gemfile locked to major version, eg `"~> 4.0"` allowing any 4.x but not 5.0. 
 
 Okay, now your app is using the latest version of Umlaut, but what if the new version of Umlaut needs changes to your database, or other changes in your local file?
 
