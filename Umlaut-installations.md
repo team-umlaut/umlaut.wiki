@@ -1,4 +1,3 @@
-This page lists currently active Umlaut installations.
 
 Installation | Google Scholar| Notes | Repo | Status
 ----|------|----|----|---|
