@@ -32,39 +32,6 @@ Umlaut comes with an application generator which will install a Rails app with U
 
 `cd name_of_my_app` into your newly created blank Rails app, for further configuration. 
 
-You need to delete the default static front page Rails generates, because it gets in the way:
-
-```bash
-    $ rm public/index.html
-```
-
-Edit the ['./Gemfile'](http://gembundler.com/gemfile.html) in your new app to include Umlaut
-
-    # inside ./Gemfile
-    gem "umlaut"
-
-
-On Linux, you also need to add a Javascript runtime gem to your Gemfile. (Rails 3.1 [asset pipeline feature](http://guides.rubyonrails.org/asset_pipeline.html) needs a JS runtime. On Windows or OSX, Rails can usually find an OS-provided one. On Linux, you usually need to add one, therubyracer is a popular way to do it. Oddly, you seem to need the JS runtime even to run generators, as in the Umlaut install generator in the next step). 
-
-    # inside ./Gemfile
-    gem 'therubyracer'
-
-Now install your all the dependencies newly listed in your Gemfile (including Umlaut) with bundler:
-
-```sh
-    $ cd my_app_name
-    $ bundle install
-```
-
-Now run the install 'generator' script built into Umlaut. This script will add a couple files to your app, as well as make some modifications to several files that were already there in your empty rails app. If you want to see exactly what it does, consider adding your blank app to a source control repo before running the install generator, then you can diff!
-
-```bash       
-    # still with working directory my_app_name
-    $ rails generate umlaut:install
-```
-
-You now have a basic Umlaut installed, but you'll need to at least set up a database, and may want to configure more. 
-
 ## Initial Configuration
 
 
@@ -128,15 +95,14 @@ No downtime or interruption to users are intended to occur during nightly_mainte
 
 # Upgrading/Updating Umlaut
 
-(For upgrading from Umlaut 2.x to 3.0, see [[Upgrading From Umlaut 2.x]])
-
-To upgrade your local app to use the latest version of Umlaut, simply run:
+To upgrade your local app to use the latest patch version of Umlaut, simply run:
 
 ```bash
     $ bundle update umlaut
 ```
 
-Assuming your Gemfile listed umlaut as a dependency with no version constraints, your local `Gemfile.lock` will be updated to the latest umlaut release, and your app will use that. (You may also want to lock umlaut dependency to [version constraints](http://docs.rubygems.org/read/chapter/16#page74) in your Gemfile instead, to require explicit changes to Gemfile before [`bundle update`](http://gembundler.com/man/bundle-update.1.html)  will install an arbitrary latest release)
+If a new major version of Umlaut is out, you may need to adjust your version specification in your Gemfile. 
+We recommend locking umlaut dependency to [version constraints](http://docs.rubygems.org/read/chapter/16#page74) in your Gemfile locked to major version, eg `"~> 4.0"` allowing any 4.x but not 5.0. 
 
 Okay, now your app is using the latest version of Umlaut, but what if the new version of Umlaut needs changes to your database, or other changes in your local file?
 
