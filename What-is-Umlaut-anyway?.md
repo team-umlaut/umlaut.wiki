@@ -1,7 +1,8 @@
 Umlaut is software for libraries (you know the kind with books), which deals with advertising services for specific known citations. It runs as Ruby on Rails application via an engine gem. 
 
 ## tl;dr
-Try out an app running the latest Umlaut [master](http://umlaut-master.herokuapp.com/) [branch](http://umlaut-master.herokuapp.com/go/1) on Heroku!
+Try out an app running the latest[*](#nudge_scot) [Umlaut](http://umlaut-master.herokuapp.com/) [release](http://umlaut-master.herokuapp.com/go/1) on Heroku!  
+<a name="nudge_scot">*</a> Actually, it may not be the latest release. Nudge [scotdalton](/scotdalton) to make sure it's up to date.
 
 # What is Umlaut?
 Umlaut could be called an 'open source front-end for a link resolver' -- Umlaut accepts requests in [OpenURL](http://en.wikipedia.org/wiki/OpenURL) format, commonly used in academic licensed databases -- but has no knowledge base of it's own, it can be used as a front-end for an [existing knowledge base](http://en.wikipedia.org/wiki/OpenURL_knowledge_base). (Currently SFX, but other plugins can be written). 
