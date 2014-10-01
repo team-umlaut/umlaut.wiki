@@ -65,3 +65,11 @@ By default, this is only on in development, but you can turn it on or off altoge
 It will be output with ansi terminal colors, as yellow, to make finding it in the logs easier -- by default only when Rails app standard `config.colorize_logging` is true, which is generally in development and not production. 
 
 **SEE ALSO** An interactive report of recent service errors, in [[Admin Functions]]
+
+# Ansi colors in logging
+
+Umlaut logging uses ansi color sequences, which can make the log files easier to parse when scanning them in the terminal. But depending on your toolchain, you can wind up annoyingly seeing the escape sequences directly instead of colors, which is just a pain. 
+
+Umlaut respects rails `config.colorize_logging` (a Rails config value from Rails which hardly anything in Rails actually uses), just set `config.colorize_logging = false` in your `./config/application.rb`, or a specific ./config/environments/ENV.rb` to turn off. 
+
+It probably ought to be false in production, which probably ought to be the Rails default but isn't, stick it in `./config/environments/production.rb`. (Umlaut4 does this on app generation by default)
