@@ -41,16 +41,34 @@ Nevertheless, we'd love to have some better test coverage. So we can't say that 
 ### Dummy app
 
 We used rails 3.1 `rails plugin new` generator to create a gem plugin skeleton for Umlaut. 
+
 One thing this did was create a `./test/dummy` dummy app in umlaut source. 
-This is meant for running tests against. Tests you write in `/test/*` will run against the dummy app. 
+This is meant for running tests against. Tests you write in `/test/*` will run against the dummy app. We've manually upgraded this dummy app from Rails 3.1 to current latest version tested against. 
+
+
 The dummy app can have configuration customized (with those changes committed) if needed to exercise certain features 
 (although changing config 'live' and temporarily in a test itself would be preferable where feasible). 
 The dummy app doesn't have a `database.yml`, you'll need to add one pointing at a local mysql 
 (not sqlite3, umlaut won't work against sqlite3). 
 
+### Running tests against other Rails versions
+
+We only have one dummy app in source, however by loading different versions of Rails in the gemfile, we can try to run tests against different versions of Rails. We have a line in the local Gemfile that looks at a RAILS_GEM_SPEC env variable, and if found will insist on that version of Rails. This is somewhat experimental and clunky, but you can try:
+
+~~~bash
+$ RAILS_GEM_SPEC="~> 3.2.0" bundle update
+$ RAILS_GEM_SPEC="~> 3.2.0" bundle exec rake test
+~~~
+
+When you are done, you'll probably want to restore your `Gemfile.lock` to latest version of Rails allowed with `$ bundle update` (no RAILS_GEM_SPEC env var). 
+
+We do not currently run against multiple versions of Rails in travis CI, only against the latest allowed with Umlaut. 
+
 ### Test::Unit/Minitest please
 
-Please use straight Test::Unit and/or Minitest.  Please do not use rspec, cucumber, etc. Put tests in `./test`.  There's already a `rake test` to run all tests.
+Please use straight Test::Unit / Minitest.  Please do not use rspec, cucumber, etc. We are interested in moving toward minitest/spec style in the future -- but still with `assert_*` style individual tests. 
+
+Put tests in `./test`.  There's already a `rake test` to run all tests.
 
 ### Tests should pass locally for everyone
 
