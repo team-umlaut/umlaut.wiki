@@ -1,5 +1,3 @@
-**These are instructions for Umlaut 4.x, which is currently in beta release. But we do recommend starting with Umlaut 4.x anyway**  Run `gem install umlaut --pre` to get the latest beta. 
-
 Umlaut is a ruby gem (re-useable library) that functions as a Rails engine. 
 
 This guide includes as an audience people newish to ruby. Installation and Getting Started. 
