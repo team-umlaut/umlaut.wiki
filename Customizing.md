@@ -89,19 +89,6 @@ You can provide your own local overrides of these partials, just add a file in y
 
 **Note** The header and footer are used on 'resolve' menu pages, as well as search pages and other Umlaut pages. Any logic involving resolve-specific data or instance variables needs to be guarded  by conditionals that recognize the iVars may not be there.
 
-## Custom static pages
-
-Many use cases will involve displaying custom static pages on the resolve page (for example a link to a help page). It is very easy to configure Umlaut to do this, through modifications to UmlautConfigurable. In the resolve_sections part of UmlautConfigurable, add another `add_resolve_sections` block. Here you can specify a partial that will be rendered. If you change `visibility` to true, it will be displayed no matter what. `html_area` specifies where in the view it should be rendered. You will then need to create or override the partial within the resolve folder in your app, with your own code. See [the SectionRenderer documentation](http://rubydoc.info/github/team-umlaut/umlaut/master/SectionRenderer) for a full description of the options available.
-
-      add_resolve_sections! do
-        div_id "help"
-        html_area :sidebar
-        bg_update false
-        partial "help"
-        show_heading false
-        show_spinner false
-        visibility true
-      end
 
 ## Local Rails layout
 
@@ -132,7 +119,7 @@ Note that the default layout includes some debugging links in footer already, tr
 
 ## 'Section' configuration
 
-The Umlaut resolve response is formed of individual sections. These sections are used for placing content on the HTML page, and are also used for returning content from Umlaut's [[API]]s and the [[JQuery Content Utility]].
+The Umlaut resolve response is formed of individual sections. These sections are used for placing content on the HTML page, and are also used for returning content from Umlaut's [[API|Data-API-Response]]s and the [[JQuery Content Utility]].
 
 Configuration of these sections is done declaratively, as an array of configuration Hashes, stored in 
 the umlaut_config `resolve_sections` key. 
@@ -162,6 +149,21 @@ The `remove_section` and `insert_section` methods are available on the `resolve_
 * You can add whole new sections (advanced topic, probably only needed if you are writing custom service plugins).
 
 * Change over configuration regarding visibility logic and others. For complete documentation of options available, see [generated docs for SectionRenderer](http://rubydoc.info/github/team-umlaut/umlaut/master/SectionRenderer)
+
+## Custom static pages
+
+Some use cases will involve displaying custom static pages on the resolve page (for example a link to a help page). It is very easy to configure Umlaut to do this, through modifications to UmlautConfigurable. In the resolve_sections part of UmlautConfigurable, add another `add_resolve_sections` block. Here you can specify a partial that will be rendered. If you change `visibility` to true, it will be displayed no matter what. `html_area` specifies where in the view it should be rendered. You will then need to create or override the partial within the resolve folder in your app, with your own code. See [the SectionRenderer documentation](http://rubydoc.info/github/team-umlaut/umlaut/master/SectionRenderer) for a full description of the options available.
+
+      add_resolve_sections! do
+        div_id "help"
+        html_area :sidebar
+        bg_update false
+        partial "help"
+        show_heading false
+        show_spinner false
+        visibility true
+      end
+
 
 ## Write custom local service plugin
 
