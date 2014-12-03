@@ -117,7 +117,7 @@ Note that the default layout includes some debugging links in footer already, tr
 * `sfx.sfx_base_url` ("[S]" link to native SFX results for current page)
  
 
-## 'Section' configuration
+## Display Section configuration
 
 The Umlaut resolve response is formed of individual sections. These sections are used for placing content on the HTML page, and are also used for returning content from Umlaut's [[API|Data-API-Response]]s and the [[JQuery Content Utility]].
 
@@ -131,6 +131,7 @@ You can customize the order of sections, or other section details, by editing th
 For instance, to move the 'search_inside' section from the sidebar to the main area, before the 'fulltext' section (**Umlaut 4.1+**):
 
 ~~~ruby
+# ./app/controllers/umlaut_controller.rb
 class UmlautController < ApplicationController 
    # ....
 
@@ -150,6 +151,32 @@ The `remove_section` and `insert_section` methods are available on the `resolve_
 
 * Change over configuration regarding visibility logic and others. For complete documentation of options available, see [generated docs for SectionRenderer](http://rubydoc.info/github/team-umlaut/umlaut/master/SectionRenderer)
 
+### Per-request resolve section configuration
+
+There is experimental support (Umlaut 4.1+) for applying changes to the resolve_sections configuration on a per-request basis. For an example, you might want to re-order the sections only for book-like requests. 
+
+You do this by defining a helper method `resolve_sections_filter`, that takes two arguments, the Umlaut Request and the resolve_sections array, and then modifies the resolves_sections array. 
+
+~~~ruby
+# ./app/controllers/umlaut_controller.rb
+class UmlautController < ApplicationController
+    # ...
+
+    protected 
+
+    # re-order resolve sections to put copies_in_library below document_delivery,
+    # only for book-type requests
+    def resolve_sections_filter(request, sections)
+      unless MetadataHelper.title_is_serial?(request.referent)
+        holding = sections.remove_section("holding")
+        sections.insert_section(holding, :after => 'document_delivery') if holding
+      end
+    end
+    # Needs to be available to Rails helpers, mark as helper method
+    helper_method :resolve_sections_filter
+end
+
+~~~
 ## Custom static pages
 
 Some use cases will involve displaying custom static pages on the resolve page (for example a link to a help page). It is very easy to configure Umlaut to do this, through modifications to UmlautConfigurable. In the resolve_sections part of UmlautConfigurable, add another `add_resolve_sections` block. Here you can specify a partial that will be rendered. If you change `visibility` to true, it will be displayed no matter what. `html_area` specifies where in the view it should be rendered. You will then need to create or override the partial within the resolve folder in your app, with your own code. See [the SectionRenderer documentation](http://rubydoc.info/github/team-umlaut/umlaut/master/SectionRenderer) for a full description of the options available.
