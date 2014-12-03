@@ -132,30 +132,35 @@ Note that the default layout includes some debugging links in footer already, tr
 
 ## 'Section' configuration
 
-Umlaut uses it's own system for declaratively specifying HTML sections that appear on the resolve page. This is not a standard Rails thing, it's Umlaut's invention. 
+The Umlaut resolve response is formed of individual sections. These sections are used for placing content on the HTML page, and are also used for returning content from Umlaut's [[API]]s and the [[JQuery Content Utility]].
 
-These sections are used for placing content on the HTML page, and are also used for returning content from Umlaut's [[API]]s and the [[JQuery Content Utility]].
+Configuration of these sections is done declaratively, as an array of configuration Hashes, stored in 
+the umlaut_config `resolve_sections` key. 
 
-You can customize the section configuration in UmlautController, by editing the default array to:
+Each hash can configure what area of the screen (main, sidebar, etc) the section shows up in, as well as custom partials used to render the section, custom rules for when to show the section on the screen, custom rules for whether to show the 'updating' spinner, etc.  The order of sections in the array determines the order they will appear on the screen.  Each hash has a `:div_id` value, which is used as the unique identifier for the section. 
 
-*   Change section titles or short description prompts for a section, eg:
+You can customize the order of sections, or other section details, by editing the `resolve_sections` array and it's contents in your local `./app/controller/umlaut_controller.rb`, along with other Umlaut configuration. 
 
-    ```ruby
-    fulltext = resolve_sections.find {|s| s[:div_id] == "fulltext"}
-    fulltext[:section_title] = "Digital Fulltext"
-    fulltext[:section_prompt] = "Available from various sources"
-    ```
+For instance, to move the 'search_inside' section from the sidebar to the main area, before the 'fulltext' section (**Umlaut 4.1+**):
 
-* Delete sections entirely (prob don't need to do this, you might want to change visibility logic instead)
-*   Re-order sections
+~~~ruby
+class UmlautController < ApplicationController 
+   # ....
 
-    A method is provided on the resolve_sections array to re-order sections by :div id. For instance, to make the :document_delivery section come before the :holdings section:
+   umlaut_config.configure do
+      #....
+      search_inside = resolve_sections.remove_section("search_inside")
+      resolve_sections.insert_section(search_inside, :before => "fulltext")
+   end
+end
+~~~
 
-    ```ruby
-    resolve_sections.ensure_order!("document_delivery", "holding")        
-    ```
+The `remove_section` and `insert_section` methods are available on the `resolve_sections` array for adding (Umlaut 4.1+), removing, and re-ordering sections. `insert_section` can take an `:after` argument instead of `:before` as well.
 
-* Add new sections (advanced topic, probably only needed if you are writing custom service plugins, and maybe not even then)
+* Section headings and prompts are supplied via [Rails i18n](http://guides.rubyonrails.org/i18n.html). You can change, add, and remove them by defining just those keys you want to change in a local `./config/locales/en.yml` (or other language) file.  See list of defaults in [Umlaut source](https://github.com/team-umlaut/umlaut/blob/master/config/locales/en.yml)
+
+* You can add whole new sections (advanced topic, probably only needed if you are writing custom service plugins).
+
 * Change over configuration regarding visibility logic and others. For complete documentation of options available, see [generated docs for SectionRenderer](http://rubydoc.info/github/team-umlaut/umlaut/master/SectionRenderer)
 
 ## Write custom local service plugin
