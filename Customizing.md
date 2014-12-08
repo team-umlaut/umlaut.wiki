@@ -157,28 +157,28 @@ The `remove_section` and `insert_section` methods are available on the `resolve_
 
 There is experimental support (Umlaut 4.1+) for applying changes to the resolve_sections configuration on a per-request basis. For an example, you might want to re-order the sections only for book-like requests. 
 
-You do this by defining a helper method `resolve_sections_filter`, that takes two arguments, the Umlaut Request and the resolve_sections array, and then modifies the resolves_sections array. 
+You do this by supplying a ruby lambda/proc to the `resolve_sections_filter` configuration. 
 
 ~~~ruby
 # ./app/controllers/umlaut_controller.rb
 class UmlautController < ApplicationController
     # ...
 
-    protected 
+    umlaut_config.configure do 
+      #...
+      resolve_sections_filter Proc.new {
+        # re-order resolve sections to put copies_in_library below document_delivery,
+        # only for book-type requests
 
-    # re-order resolve sections to put copies_in_library below document_delivery,
-    # only for book-type requests
-    def resolve_sections_filter(request, sections)
-      unless MetadataHelper.title_is_serial?(request.referent)
-        holding = sections.remove_section("holding")
-        sections.insert_section(holding, :after => 'document_delivery') if holding
-      end
-    end
-    # Needs to be available to Rails helpers, mark as helper method
-    helper_method :resolve_sections_filter
-end
-
+        if MetadataHelper.title_is_serial?(request.referent)
+          holding = sections.remove_section("holding")
+          sections.insert_section(holding, :after => 'document_delivery') if holding
+        end
+      }
 ~~~
+
+You have to use `Proc.new` to define your block of custom logic, rather than `lambda` or `proc`, because of some current idiosyncracies in the configuration setup, sorry. 
+
 ## Custom static pages
 
 Some use cases will involve displaying custom static pages on the resolve page (for example a link to a help page). It is very easy to configure Umlaut to do this, through modifications to UmlautConfigurable. In the resolve_sections part of UmlautConfigurable, add another `add_resolve_sections` block. Here you can specify a partial that will be rendered. If you change `visibility` to true, it will be displayed no matter what. `html_area` specifies where in the view it should be rendered. You will then need to create or override the partial within the resolve folder in your app, with your own code. See [the SectionRenderer documentation](http://rubydoc.info/github/team-umlaut/umlaut/master/SectionRenderer) for a full description of the options available.
