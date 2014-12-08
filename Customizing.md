@@ -166,7 +166,7 @@ class UmlautController < ApplicationController
 
     umlaut_config.configure do 
       #...
-      resolve_sections_filter Proc.new {
+      resolve_sections_filter Proc.new { |request, sections|
         # re-order resolve sections to put copies_in_library below document_delivery,
         # only for book-type requests
 
