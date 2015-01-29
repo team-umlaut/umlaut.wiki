@@ -155,7 +155,7 @@ The `remove_section` and `insert_section` methods are available on the `resolve_
 
 ### Per-request resolve section configuration
 
-There is experimental support (Umlaut 4.1+) for applying changes to the resolve_sections configuration on a per-request basis. For an example, you might want to re-order the sections only for book-like requests. 
+There is support **beginning in Umlaut 4.1** for applying changes to the resolve_sections configuration on a per-request basis. For an example, you might want to re-order the sections only for book-like requests. 
 
 You do this by supplying a ruby lambda/proc to the `resolve_sections_filter` configuration. 
 
@@ -166,7 +166,7 @@ class UmlautController < ApplicationController
 
     umlaut_config.configure do 
       #...
-      resolve_sections_filter Proc.new { |request, sections|
+      add_resolve_sections_filter! Proc.new { |request, sections|
         # re-order resolve sections to put copies_in_library below document_delivery,
         # only for book-type requests
 
