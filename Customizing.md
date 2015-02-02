@@ -147,7 +147,7 @@ The `remove_section` and `insert_section` methods are available on the `resolve_
 
 * It may be helpful to look at the default list of `resolve_sections` that you may want to modify. You can find it in Umlaut source code for [UmlautConfigurable](https://github.com/team-umlaut/umlaut/blob/master/app/controllers/umlaut_configurable.rb)  (Should we add a rake task that prints it out? Probably). 
 
-* Section headings and prompts are supplied via [Rails i18n](http://guides.rubyonrails.org/i18n.html). You can change, add, and remove them by defining just those keys you want to change in a local `./config/locales/en.yml` (or other language) file.  See list of defaults in [Umlaut source](https://github.com/team-umlaut/umlaut/blob/master/config/locales/en.yml)
+* Section headings and prompts are supplied via [Rails i18n](http://guides.rubyonrails.org/i18n.html). You can change, add, and remove them by defining just those keys you want to change in a local `./config/locales/en.yml` (or other language) file.  See list of defaults in [Umlaut source](https://github.com/team-umlaut/umlaut/blob/master/config/locales/en.yml). (They can also be supplied as the `section_heading` and `section_prompt` keys in the `resolve_sections` config, which might be useful for dynamically changing them in a `resolve_sections_filter` as described below)
 
 * You can add whole new sections (advanced topic, probably only needed if you are writing custom service plugins).
 
