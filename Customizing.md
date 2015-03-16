@@ -179,6 +179,25 @@ class UmlautController < ApplicationController
 
 You have to use `Proc.new` to define your block of custom logic, rather than `lambda` or `proc`, because of some current idiosyncracies in the configuration setup, sorry. 
 
+### Customize section highlighting
+
+Umlaut highlights a particular section as recommended on the resolve page: For instance, the fulltext section, when fulltext is available. 
+
+You can customize which section(s) receive highlight styling for a given request by passing a logic block in Umlaut configuration. 
+
+~~~ruby
+add_section_highlights_filter! Proc.new { |request, highlighted_section_list| }
+  # The first arg is the Umlaut Request object, the second is an
+  # array of section ID's desigated as highlighted by Umlaut's default
+  # configuration. You can _mutate_ that array, with add/delete/replace
+  # methods, to change what sections get highlighted, based on
+  # the characteristics of the current request
+end
+~~~
+
+Due to some unfortunate technical idiosyncracies, we recommend creating the proc
+object with `Proc.new` and curly braces, as above.
+
 ## Custom static pages
 
 Some use cases will involve displaying custom static pages on the resolve page (for example a link to a help page). It is very easy to configure Umlaut to do this, through modifications to UmlautConfigurable. In the resolve_sections part of UmlautConfigurable, add another `add_resolve_sections` block. Here you can specify a partial that will be rendered. If you change `visibility` to true, it will be displayed no matter what. `html_area` specifies where in the view it should be rendered. You will then need to create or override the partial within the resolve folder in your app, with your own code. See [the SectionRenderer documentation](http://rubydoc.info/github/team-umlaut/umlaut/master/SectionRenderer) for a full description of the options available.
