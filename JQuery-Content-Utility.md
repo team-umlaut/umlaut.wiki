@@ -72,6 +72,18 @@ You need to instantiate an Umlaut.HtmlUpdater, and tell it your Umlaut base url,
 
 OpenURL can be a somewhat tricky standard, if you haven't worked with it before you may want to do some research so you understand what the various options are for query parameters in your OpenURL and what they mean. Unfortunately, I don't have good documentations or a good guide available to recommend, the docs for OpenURL are not very good. 
 
+**Umlaut 4.1+**: In addition to the two-argument HtmlUpdater constructor, there is a version that takes a single object as named arguments, that can be used to pass some additional options. See below at 'More than one citation on a page' for more information on the 'container' argument. 
+
+~~~ruby
+var updater = new Umlaut.HtmlUpdater({
+   umlaut_base: "http://umlaut.example.org/",
+   context_object: "auinit=N&aulast=Chomsky&title=Aspects+of...",
+   // Optional:
+   locale: "en",
+   container: "#foo" # or DOM or JQuery object
+});
+~~~
+
 ## Configure HtmlUpdater
 
 You use the `add_section_target()` method on your updater to tell it which blocks of Umlaut content you'd like to put where on your page. The argument to add_section_target() is a JS object containing options. 
@@ -179,6 +191,40 @@ Complete on a given section is called after there are no more updates for that s
     alert("all content has been fetched!");
   }
 ```
+
+## More than one citation on a page?
+
+This utility was originally designed for an 'item detail' type page, where the page is about a single particular citation, and you want Umlaut services about that single citation on the page. One citation on the page. 
+
+It will probably never be a good idea to embed multiple Umlaut citation responses on an item results page immediately, 10 or 20 or whatever. The API's Umlaut uses are just too slow. If you do want to try this, you should definitely use an app server for Umlaut that supports multi-threaded concurrent request dispatch and/or JRuby. But we do not currently recommend it. 
+
+However, it may work out better to embed Umlaut responses for multiple citations on a single page, when each Umlaut respones is only loaded on demand, for instance in response to a user click explicitly requesting to see Umlaut responses. There is _experimental_ support for making this easier, in the form of the `container` argument to Umlaut.HTMLUpdater. 
+
+The `container` argument specifies a DOM element on the page, whereby the particular HtmlUpdater will be restricted to replacing content within that container. This lets you add section targets with selectors that may match multiple areas of the page, but the HtmlUpdater will restrict itself to selector matches within contents of the container when placing Umlaut content. 
+
+Container can be specified as a JQuery selector, or a JQuery object, or a raw DOM object -- basically anything you can pass to the `jQuery()` function to identify a container on the page. 
+
+~~~ruby
+var updater = new Umlaut.HtmlUpdater({
+   umlaut_base: "http://umlaut.example.org/",
+   context_object: "auinit=N&aulast=Chomsky&title=Aspects+of...",
+   container: "#foo" # or instead:
+   # container: dom_or_jquery_object
+});
+~~~
+
+Additionally, in your section target callbacks, you can receive a third argument with an Umlaut.SectionTarget object, from which you can retrieve the original container set. This can be useful for targetting selectors only within the container, in your own callback code. 
+
+~~~ruby
+updater.add_section_target({
+   umlaut_section_id: "fulltext",
+   selector: ".my_fulltext_area",
+   before_update: function(html, count, section_target) {
+     # remove a 'waiting' message, but only within this updater's container
+     section_target.container.find(".umlaut-waiting").hide();
+   }
+});
+~~~
 
 # Complete Example
 
