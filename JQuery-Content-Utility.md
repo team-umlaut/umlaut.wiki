@@ -72,7 +72,7 @@ You need to instantiate an Umlaut.HtmlUpdater, and tell it your Umlaut base url,
 
 OpenURL can be a somewhat tricky standard, if you haven't worked with it before you may want to do some research so you understand what the various options are for query parameters in your OpenURL and what they mean. Unfortunately, I don't have good documentations or a good guide available to recommend, the docs for OpenURL are not very good. 
 
-**Umlaut 4.1+**: In addition to the two-argument HtmlUpdater constructor, there is a version that takes a single object as named arguments, that can be used to pass some additional options. See below at 'More than one citation on a page' for more information on the 'container' argument. 
+**Umlaut 4.1+**: In addition to the two-argument HtmlUpdater constructor, there is a version that takes a single object as named arguments, that can be used to pass some additional options. See below at [More than one citation on a page](#more-than-one-citation-on-a-page) for more information on the 'container' argument. 
 
 ~~~ruby
 var updater = new Umlaut.HtmlUpdater({
