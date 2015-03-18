@@ -6,7 +6,7 @@ First, note that you may not have to for local customization. The most common th
 
 Or you may just want to explore the source and maybe even edit it experimentally, that's cool. 
 
-**Please note:** You can edit Umlaut code to contribute a patch back to Umlaut, or experimentally. But you should not need to run your application live against locally edited Umlaut source code. If you do so, you have locally forked Umlaut, and it will make upgrading to future versions of Umlaut difficult. It should be possible to make any local changes you need with local configuration or over-rides located in your local app, *but still using the shared Umlaut gem*.  If there's something that needs to be easier... well, that's indeed a reason to fix Umlaut to make it easier and contribute your fix back to Umlaut!
+**Please note:** You can edit Umlaut code to contribute a patch back to Umlaut, or experimentally. But you should not need to run your application live against locally edited Umlaut source code. If you do so, you have locally forked Umlaut, and it will make upgrading to future versions of Umlaut difficult. It should be possible to make any local changes you need with local configuration or over-rides located in your local app, **but still using the shared Umlaut gem**.  If there's something that needs to be easier or which you can't figure out how to change locally... well, that's indeed a reason to fix Umlaut to make it easier and contribute your fix back to Umlaut! Please feel free to contact us for questions or guidance. 
 
 
 
