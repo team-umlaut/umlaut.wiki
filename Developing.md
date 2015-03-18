@@ -1,10 +1,16 @@
 So you want to write code in Umlaut gem itself. 
 
-First, note that you may not have to for localization. The most common thing you'd want to do is add a new Service Plugin. You can add a new service plugin solely in your local app, and reference it in your umlaut_services.yml.  However, if it's possibly useful to someone else, it would be great if you contributed it back to Umlaut, and that would require editing Umlaut source. 
+## When to write Umlaut code
+
+First, note that you may not have to for local customization. The most common thing you'd want to do is add a new Service Plugin. You can add a new service plugin solely in your local app, and reference it in your umlaut_services.yml.  However, if it's possibly useful to someone else, it would be great if you contributed it back to Umlaut, and that would require editing Umlaut source. See also [[Writing a Service Plugin]]
 
 Or you may just want to explore the source and maybe even edit it experimentally, that's cool. 
 
-(**Please note:** You can edit Umlaut code to contribute a patch back to Umlaut, or experimentally. But you should not need to run your application live against locally edited Umlaut source code. If you do so, you have locally forked Umlaut, and it will make upgrading to future versions of Umlaut difficult. It should be possible to make any local changes you need with local configuration or over-rides located in your local app. If there's something that needs to be easier... well, that's indeed a reason to fix Umlaut to make it easier and contribute your fix back to Umlaut!)
+**Please note:** You can edit Umlaut code to contribute a patch back to Umlaut, or experimentally. But you should not need to run your application live against locally edited Umlaut source code. If you do so, you have locally forked Umlaut, and it will make upgrading to future versions of Umlaut difficult. It should be possible to make any local changes you need with local configuration or over-rides located in your local app, *but still using the shared Umlaut gem*.  If there's something that needs to be easier... well, that's indeed a reason to fix Umlaut to make it easier and contribute your fix back to Umlaut!
+
+
+
+## Local copy of Umlaut
 
 So ordinarily when you install Umlaut into a local app, the actual Umlaut source is off in your system (or rvm, etc) gem repository, which is not a place you'd want to edit it. 
 
@@ -21,9 +27,7 @@ Two ways:
 *   The umlaut source comes with a very basic dummy app in `./test/dummy`.  There's no database.yml though. Create one, pointing to a local mysql database, run `rake db:migrate`, and you can just start the dummy app running against the checkout of umlaut in the directory that contains it. Edit the `./config/umlaut_services.yml` if you want, etc. 
 
     This dummy app was actually created by the `rails plugin new` generator for purpose of running automated tests against, see below. 
- 
 
-See also [[Writing a Service Plugin]]
 
 ## Coding standards
 
@@ -32,13 +36,26 @@ See also [[Writing a Service Plugin]]
 
 ## (Automated) Testing
 
-Sorry, Umlaut doesn't contain much in the way of automated testing.
+Automated testing is challenging in umlaut. Because of Umlaut's legacy architecture originally written without tests (Umlaut is over 8 years old!); because testing in Rails is hard to begin with, especially Rails engines; because Umlaut's use of multi-threaded concurrency sometimes causes additional problems for Rails' testing assumptions; and Umlaut's extensive use of external HTTP API's doesn't help. 
 
-This situation comes about through a combination of: Umlaut's long history, including beginnings with no tests and many major architectural (such as through Rails versions since 1.x!) that broke the tests that were there; general developer laziness; and some genuine difficulty in figuring out how to easily test something like Umlaut that relies on so many localized external services (Umlaut doesn't do much at all by itself, it just calls out to various things that are local or require private API keys). 
+But test coverage has gotten pretty decent, and we're working to improve test coverage and tools to make it easy to write tests. In general, any new code committed should come with tests. 
 
-Nevertheless, we'd love to have some better test coverage. So we can't say that tests are really required for commits, but they're definitely a good idea. 
+### Running Umlaut Tests
 
-### Dummy app
+Umlaut doesn't work against the sqlite3 database, it requires MySQL (or experimentally Postgres). So you need to create a MySQL (or experimentally Postgres) database to run the tests against, in order to run the tests. It should not be the same database you use for any production activities, it will be altered and sometimes wiped out by the tests. 
+
+1. Create or identify MySQL user, and decide what database name you will use. 
+1. In Umlaut source, copy `./test/dummy/config/database.yml.example` to `./test/dummy/config/database.yml`. Fill out your new copy of `database.yml` with your database details.
+1. Create the database in MySQL, or, from the Umlaut source code directory, run `RAILS_ENV=test bundle exec rake db:create` to create the database you specified in database.yml. 
+1. Run `RAILS_ENV=test bundle exec rake db:migrate` to set up the database. 
+1. Run `bundle exec rake test` to run tests. 
+
+
+### Writing tests
+
+VCR, transactional fixtures, Umlaut::TestHelp. 
+
+### Note on the dummy app
 
 We used rails 3.1 `rails plugin new` generator to create a gem plugin skeleton for Umlaut. 
 
