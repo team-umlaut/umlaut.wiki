@@ -53,7 +53,7 @@ Umlaut doesn't work against the sqlite3 database, it requires MySQL (or experime
 
 ### Writing tests
 
-VCR, transactional fixtures, Umlaut::TestHelp. 
+VCR, transactional fixtures, Umlaut::TestHelp. ResolveContoller bg_thread
 
 ### Note on the dummy app
 
