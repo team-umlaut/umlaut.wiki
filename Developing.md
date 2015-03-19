@@ -50,6 +50,13 @@ Umlaut doesn't work against the sqlite3 database, it requires MySQL (or experime
 1. Run `RAILS_ENV=test bundle exec rake db:migrate` to set up the database. 
 1. Run `bundle exec rake test` to run tests. 
 
+You can run a single test file with:
+
+     bundle exec ruby -Ilib:test ./test/path/to/test_file.rb
+
+You can try to run a single test in a file by using the `-n` argument standard ruby test:unit, with a regex matching the name of one or more tests. It sort of usually works. Eg:
+
+     bundle exec ruby -Ilib:test test/unit/scopus2_test.rb -n /non_doi_query/
 
 ### Writing tests
 
