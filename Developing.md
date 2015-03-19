@@ -40,7 +40,7 @@ Automated testing is challenging in umlaut. Because of Umlaut's legacy architect
 
 But test coverage has gotten pretty decent, and we're working to improve test coverage and tools to make it easy to write tests. In general, any new code committed should come with tests. 
 
-### Running Umlaut Tests
+## Running Umlaut Tests
 
 Umlaut doesn't work against the sqlite3 database, it requires MySQL (or experimentally Postgres). So you need to create a MySQL (or experimentally Postgres) database to run the tests against, in order to run the tests. It should not be the same database you use for any production activities, it will be altered and sometimes wiped out by the tests. 
 
@@ -58,9 +58,64 @@ You can try to run a single test in a file by using the `-n` argument standard r
 
      bundle exec ruby -Ilib:test test/unit/scopus2_test.rb -n /non_doi_query/
 
-### Writing tests
+## Writing Umlaut tests
 
-VCR, transactional fixtures, Umlaut::TestHelp. ResolveContoller bg_thread
+Advice and standards for writing tests in Umlaut itself; the same advice can largely be applied to writing tests in a local application or plugin gem that uses Umlaut functionality as well, and we'll touch on that where appropriate. 
+
+Umlaut's own tests are written with standard test-unit-style tests, as demo'd in the [Rails Guide to Testing](http://guides.rubyonrails.org/testing.html).  Getting testing to work with Umlaut was hard enough for us, it seemed safest to avoid fighting with a third-party tool and just get the tests out there. And because jrochkind prefers assertion-style to expectation-style (although now you can do assertion-style with minitest-spec and even with rspec). 
+
+In your own code in a local app or plugin that uses Umlaut, you could try using minitest-spec or even rspec, but you'll be on your own adapting this advice to those tools.
+
+### Use VCR to record third party HTTP transactions
+
+A lot of Umlaut functionality interacts with third party HTTP API's. We use [vcr](https://github.com/vcr/vcr) to 'record' these transactions in the tests, and tests can be played back based on recorded transactions without actually contacting the remote servers. This allows tests to be run quicker without needing to contact the servers live; it also allows tests to be run by people who don't have API keys for the third party API's tested. 
+
+Umlaut provides the `TestWithCassette` mix-in and helper method to make it easy to use VCR with test-unit style:
+
+~~~ruby
+class GoogleBookSearchTest < ActiveSupport::TestCase  
+  extend TestWithCassette
+
+  # Create a test wrapped in VCR recording, to provide a deterministic GBS search. 
+  test_with_cassette("frankenstein by OCLC number", :google_book_search) do
+    hashified_response = @gbs_default.do_query('OCLC2364071', requests(:frankenstein))
+    assert_not_nil hashified_response
+    assert_not_nil hashified_response["totalItems"]
+    assert_operator hashified_response["totalItems"], :>, 0 
+  end
+end
+~~~
+
+If the test needs an API key, you should use VCR's `filter_sensitive_data` feature to keep the API key out of the recorded transactions which end up in the git repo. Here's how we do it:
+
+~~~ruby
+class Scopus2Test < ActiveSupport::TestCase
+   # Set @@api_key class var to environmental variable if present, otherwise
+   # dummy value. When running without recorded VCR cassette, you'll need ENV var. 
+   @@api_key = (ENV["SCOPUS_KEY"] || "DUMMY_API_KEY")
+   # Tell VCR to keep the API key, which might be real, from being recorded     
+   VCR.configure do |c|
+     c.filter_sensitive_data("DUMMY_API_KEY", :scopus) { @@api_key }
+   end
+   # ...
+   # Now when writing code that needs an API key, use the @@api_key var...
+   service = Scopus2.new('service_id' => 'test_scopus2', 'api_key' => @@api_key, 'priority' => 0)
+   # ...
+end
+~~~
+
+**All tests committed to Umlaut should pass for anyone, locally, without needing an API key. Usually by using VCR.**
+
+### Avoid fixtures
+
+It's better to avoid the Rails 'fixtures' function. Just create the ActiveRecord objects
+you need for a test, the ordinary way. See TestHelp module below for some helpers there. 
+
+### Disable Transactional fixtures sometimes
+
+### Wait for ResolveController bg threads
+
+### Umlaut::TestHelp helper methods
 
 ### Note on the dummy app
 
@@ -69,13 +124,7 @@ We used rails 3.1 `rails plugin new` generator to create a gem plugin skeleton f
 One thing this did was create a `./test/dummy` dummy app in umlaut source. 
 This is meant for running tests against. Tests you write in `/test/*` will run against the dummy app. We've manually upgraded this dummy app from Rails 3.1 to current latest version tested against. 
 
-
-The dummy app can have configuration customized (with those changes committed) if needed to exercise certain features 
-(although changing config 'live' and temporarily in a test itself would be preferable where feasible). 
-The dummy app doesn't have a `database.yml`, you'll need to add one pointing at a local mysql 
-(not sqlite3, umlaut won't work against sqlite3). 
-
-### Running tests against other Rails versions
+## Running tests against other Rails versions
 
 We only have one dummy app in source, however by loading different versions of Rails in the gemfile, we can try to run tests against different versions of Rails. We have a line in the local Gemfile that looks at a RAILS_GEM_SPEC env variable, and if found will insist on that version of Rails. This is somewhat experimental and clunky, but you can try:
 
@@ -88,72 +137,7 @@ When you are done, you'll probably want to restore your `Gemfile.lock` to latest
 
 We do not currently run against multiple versions of Rails in travis CI, only against the latest allowed with Umlaut. 
 
-### Test::Unit/Minitest please
-
-Please use straight Test::Unit / Minitest.  Please do not use rspec, cucumber, etc. We are interested in moving toward minitest/spec style in the future -- but still with `assert_*` style individual tests. 
-
-Put tests in `./test`.  There's already a `rake test` to run all tests.
-
-### Tests should pass locally for everyone
-
-Tests should pass for everyone with a straight umlaut checkout without modifying any files but adding a database.yml. To run tests, call `bundle exec rake test` from the test directory. Note that some Umlaut users have experienced problems running tests on a Windows machine. In this case, try moving the line `gem 'mysql2', "~> 0.3.11"` outside the block `platforms :ruby do...` and re-running the tests.
-
-Please don't add tests that raise or fail without a private API key or access to a private server. 
-We've started to use the [VCR](https://github.com/myronmarston/vcr) gem to record HTTP responses to provide deterministic testing results.
-VCR "cassettes" are committed to the repo in `./test/vcr_cassettes/<module>`.
-To run VCR tests, you can leverage the `TestWithCassette` support module following the example below.
-
-    class GoogleBookSearchTest < ActiveSupport::TestCase  
-      extend TestWithCassette
-
-      # Use VCR to provide a deterministic GBS search. 
-      test_with_cassette("frankenstein by OCLC number", :google_book_search) do
-        hashified_response = @gbs_default.do_query('OCLC2364071', requests(:frankenstein))
-        assert_not_nil hashified_response
-        assert_not_nil hashified_response["totalItems"]
-        assert_operator hashified_response["totalItems"], :>, 0 
-      end
-    end
-    
-We still want to figure out a way for someone with access to the necessary third party platforms to 
-choose to run against 'live' too (for only specified services?) 
-(and then commit the new versions of the responses back to repo if they want). 
-There's some stuff to figure out, yeah.
-
-
-### Private API keys, tokens, etc.
-VCR offers a configuration method to [filter sensitive data](https://www.relishapp.com/vcr/vcr/docs/configuration/filter-sensitive-data). Since Umlaut configures VCR 
-in [test_helper](https://github.com/team-umlaut/umlaut/blob/master/test/test_helper.rb#L80), you'll want to add your filter there.
-
-Then you need to deal with your sensitive data. One way to handle this, well, sensitively is via environment variables. Instead of having to edit your sensitive data in/out of source before committing, just stick it in your environment, and have the test do
-
-      token = ENV['SOME_SERVICE_TOKEN'] || "DUMMY_TOKEN"
-      # Awesome tests using the token
-      ... 
-
-and have your test_helper filter do
-
-      VCR.configure do |c|
-          ...
-          c.filter_sensitive_data("DUMMY_TOKEN") { ENV['SOME_SERVICE_TOKEN'] }
-      end
-
-Then set your token in your environment
-
-      export SOME_SERVICE_TOKEN="your real token"
-
-Now you can run your tests, and it picks up the password from your shell environment, but it never needs to be in source, so no chance of forgetting to edit it out, AND no need to be always going and editing it.
-
-If you really must write tests that require private api keys or access to private servers to pass, 
-then I guess that's better than no tests at all, but figure out a way to:
-
-* Clearly document where the developer should put those private api keys or local server URLs to get tests to pass. 
-* Keep from interfering with running the rest of the test suite for a developer who does not have that private information filled out. 
-  Ideally tests that require it would output a clear 'skipped' or 'pending' message 
-  (explaining what needs to be configured to run them_ rather than failing.)
-  **In no cases should they raise exceptions in such a way that prevents the rest of the test suite from continuing.**
-
-### Test should pass on Travis, too
+## Test should pass on Travis, too
 
 [Travis](http://travis-ci.org) is a continuous integration service for the open source community that Umlaut leverages to run tests.
 One reason to use Test::Unit/Minitest is that [Travis](https://travis-ci.org/#!/team-umlaut/umlaut) will automatically run your tests.
