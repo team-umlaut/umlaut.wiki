@@ -106,16 +106,30 @@ end
 
 **All tests committed to Umlaut should pass for anyone, locally, without needing an API key. Usually by using VCR.**
 
+To run a previously recorded test against the remote server(s) live, just delete the appropriate one or more VCR cassettes in `./test/cassettes`, and re-run tests. Commit the changed cassettes if desired. 
+
+You have access to TestWithCassette in an app or gem that depends on Umlaut, just `require 'umlaut/test_help'` and it comes with. See below. 
+
+### Umlaut::TestHelp helper methods
+
+The[ Umlaut::TestHelp](https://github.com/team-umlaut/umlaut/blob/master/lib/umlaut/test_help.rb) module has some convenience methods to make testing Umlaut easier. It is available to you in Umlaut tests, and can be require'd and include'd into your tests in an app or gem that depends on umlaut. 
+
+* `umlaut_request = fake_umlaut_request("au=Smith&title=Foo&etc")`
+* `with_service_config` lets you wrap a test in a temporary specificied umlaut_services.yml hash
+* `assert_dispatched` -- assert that a particular request has a dispatch recorded for a certain service, in a certain dispatch state
+* `assert_service_responses` -- assert that service responses matching certain criteria have been recorded on a given request
+
+Maybe more in the future. The TestWithCassette module is defined in this file too, so you get it when you require this file in an app or gem that depends on Umlaut.
+
 ### Avoid fixtures
 
 It's better to avoid the Rails 'fixtures' function. Just create the ActiveRecord objects
-you need for a test, the ordinary way. See TestHelp module below for some helpers there. 
+you need for a test, the ordinary way. See Umlaut::TestHelp for some helpers there. 
 
 ### Disable Transactional fixtures sometimes
 
 ### Wait for ResolveController bg threads
 
-### Umlaut::TestHelp helper methods
 
 ### Note on the dummy app
 
