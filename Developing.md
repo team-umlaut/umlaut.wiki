@@ -128,8 +128,17 @@ you need for a test, the ordinary way. See Umlaut::TestHelp for some helpers the
 
 ### Disable Transactional fixtures sometimes
 
+Rails ["transactional fixtures"](http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html) doesn't always play well with Umlaut's multi-threaded concurrency. Contrary to the implication of the name, it effects more than just fixtures, it makes Rails try to use a separate db transaction for each test in general, which does odd things if your test winds up trigger multi-threaded concurrency in Umlaut. 
+
+It's best to turn off transactional fixtures in your tests, especially if you are seeing odd unreproducible issues. We probably should turn it off globally in Umlaut but haven't yet. 
+
 ### Wait for ResolveController bg threads
 
+If you are testing the ResolveController#index method, with a service configuration involving background waves, then the action launches some threads that keep going even after the action completes. 
+
+This means those threads might keep going even after the test ends, which can lead to extreme weirdness. 
+
+Either use a service configuration with no background threads, or in any test that may be subject to this, call `@controller.bg_thread.wait` before the end of the test, to wait on all bg threads to complete. The `bg_thread` method in ResolveController is pretty much just there for this case of supporting testing. 
 
 ### Note on the dummy app
 
