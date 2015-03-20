@@ -205,7 +205,7 @@ So you're not an Umlaut committer, but you'd like to submit a change back to Uml
 
 * Please feel free to ask for feedback on the umlaut listserv on your general approach before embarking on a massive change, to make sure you're working in a direction likely to be accepted. 
 
-Once you've contributed a quality change or two to Umlaut, odds are we'll make you a committer. 
+Once you've contributed a quality change or two to Umlaut, odds are we'll make you a committer -- but the pull request process should still be used for code review of anything significant. 
 
 ## Releasing an Umlaut gem
 
