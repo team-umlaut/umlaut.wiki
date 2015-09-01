@@ -112,6 +112,9 @@ You have access to TestWithCassette in an app or gem that depends on Umlaut, jus
 
 ### Umlaut::TestHelp helper methods
 
+    require 'umlaut/test_help'
+    include Umlaut::TestHelp
+
 The[ Umlaut::TestHelp](https://github.com/team-umlaut/umlaut/blob/master/lib/umlaut/test_help.rb) module has some convenience methods to make testing Umlaut easier. It is available to you in Umlaut tests, and can be require'd and include'd into your tests in an app or gem that depends on umlaut. 
 
 * `umlaut_request = fake_umlaut_request("au=Smith&title=Foo&etc")`
